@@ -1,0 +1,853 @@
+// Romance Gay+ — nova área de membros (frontend estático)
+// Supabase JS v2 via CDN (UMD, carregado no index.html).
+// PDF.js via CDN (versão fixada 4.10.38).
+//
+// Contrato com o backend (outro agente):
+//   - Edge Functions: open-book (POST {slug} -> {url, title, author}),
+//     sync-mercadopago (POST -> {total, authorized, removed, syncedAt});
+//     admin-stats, admin-accounts e admin-subscribers são GET no backend
+//     (ver README). admin-subscribers devolve {sync, subscribers} — é a
+//     única via de leitura de subscribers/sync_state (sem policy de
+//     leitura para o cliente).
+//   - Tabela books: slug, title, author, tagline, synopsis, files_ready.
+//   - A linha de profiles é criada pelo frontend logo após o cadastro
+//     (ver loadProfile): sem ela, is_admin() é sempre false e o painel
+//     admin nunca aparece.
+//   - O bloqueio de e-mail não pago é feito pelo Auth Hook no servidor;
+//     aqui só exibimos a mensagem de erro devolvida.
+
+// PDF.js via CDN (versão fixada 4.10.38), com fallback para o unpkg:
+// o jsDelivr devolveu 403 intermitente para estes arquivos durante a
+// construção (provável rate-limit do IP desta VM), então o import tenta o
+// jsDelivr primeiro e cai para o unpkg se falhar.
+const PDFJS_CDNS = [
+  "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38",
+  "https://unpkg.com/pdfjs-dist@4.10.38",
+];
+let pdfjsLib = null;
+
+async function loadPdfjs() {
+  if (pdfjsLib) return pdfjsLib;
+  let lastErr = null;
+  for (const base of PDFJS_CDNS) {
+    try {
+      const mod = await import(`${base}/build/pdf.min.mjs`);
+      mod.GlobalWorkerOptions.workerSrc = `${base}/build/pdf.worker.min.mjs`;
+      pdfjsLib = mod;
+      return mod;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error("Não foi possível carregar o leitor de PDF.");
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error(`Falha ao carregar ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
+const MONTHLY_PRICE = 9.9;
+const TZ = "America/Sao_Paulo";
+const LAST_SYNC_KEY = "rgplus_last_sync";
+
+// ---- Mensagens exatas do briefing ----
+const MSG_UNPAID =
+  "Este e-mail ainda não consta como assinante pago do clube. Para criar sua conta, primeiro assine o Romance Gay+ no Mercado Pago (R$ 9,90 por mês) usando este mesmo e-mail. Depois que o pagamento for confirmado, a liberação da conta é automática — a confirmação pode levar até 15 minutos, então, se você acabou de assinar, aguarde um pouco e tente de novo.";
+const MSG_ALREADY_REGISTERED =
+  "Este e-mail já tem uma conta. Entre com sua senha ou use outro e-mail.";
+const MSG_WRONG_LOGIN = "E-mail ou senha incorretos.";
+const MSG_SESSION_EXPIRED = "Sessão expirada. Entre novamente.";
+const MSG_NAME_MIN = "Digite seu nome (mínimo de 2 letras).";
+const MSG_PASSWORD_MIN = "A senha precisa ter no mínimo 8 caracteres.";
+const MSG_WRONG_CURRENT_PASSWORD = "A senha atual está incorreta.";
+const MSG_BOOK_LOAD_FAIL =
+  "Não foi possível carregar o livro. Verifique sua conexão e tente de novo.";
+const MSG_PAGE_FAIL = "Não foi possível mostrar esta página.";
+const MSG_NO_READINGS =
+  "Ainda não houve leituras. O romance mais lido aparece aqui assim que os membros começarem a ler os livros.";
+const MSG_NO_PAID =
+  "Nenhum assinante na lista ainda. Os e-mails pagos aparecem aqui depois da primeira sincronização com o Mercado Pago.";
+
+// ---- Catálogo (ordem alfabética; espelha catalogo-site.json + seed do banco) ----
+// A capa de cada livro é assets/capa-<slug>.jpg. files_ready vem da tabela
+// books; se o banco não responder, o catálogo local é usado com
+// files_ready = false ("Livro em preparação").
+const CATALOG = [
+  { slug: "a-sociedade-dos-desejos", title: "A Sociedade dos Desejos", author: "Milo Andrade", tagline: "Muitas alianças. Poucas verdades.", synopsis: "Nos Jardins, em São Paulo, o clube O Círculo recebe apenas convidados: homens que trocam alianças, segredos e desejos longe dos olhares do mundo. É lá que Heitor, Artur, Fernando e Cláudio se cruzam entre festas, acordos e paixões proibidas — um jogo em que cada aliança tem um preço e poucas verdades sobrevivem à noite." },
+  { slug: "amor-em-tempo-de-carnaval", title: "Amor em Tempo de Carnaval", author: "Luca Vasconcelos", tagline: "No carnaval, tudo é permitido. Até se apaixonar.", synopsis: "Caio, jornalista paulistano, chega ao Rio para viver o Carnaval pela primeira vez — e Enzo, dançarino baiano, veio só para a festa. Eles se encontram no meio de um bloco, se perdem na multidão, mas o destino insiste em colocá-los no mesmo caminho: na praia, na Lapa e, por fim, no alto de um carro alegórico na Sapucaí. Entre beijos e uma madrugada que muda tudo, os dois precisam decidir se um amor nascido no Carnaval sobrevive à Quarta-feira de Cinzas." },
+  { slug: "amor-por-hora", title: "Amor por Hora", author: "Theo Lemos", tagline: "Ele vendia prazer por hora. Até que alguém pagou para ficar.", synopsis: "Leonardo, 26 anos, é um garoto de programa de luxo em São Paulo que conhece todos os segredos da profissão. Alexandre, 34, empresário, o contrata para uma noite — e não esperava se apaixonar. Entre desejo, ciúme e confissões, os dois tentam o impossível: transformar um amor pago por hora em um relacionamento de verdade." },
+  { slug: "desejo-proibido", title: "Desejo Proibido", author: "Theo Lemos", tagline: "O desejo não escolhe hora, lugar — nem estado civil.", synopsis: "Rodrigo, 38 anos, engenheiro civil casado e pai de dois filhos, tinha a vida que todos invejavam — até o novo vizinho, Thiago, 36, personal trainer, se mudar para o apartamento ao lado, num condomínio em Barreirinhas, no Maranhão. Entre treinos na academia, olhares na piscina e noites roubadas, os dois descobrem um desejo que não pede permissão. Com brigas, traição e a dor dos filhos no caminho, eles precisam decidir: viver a mentira ou lutar pelo amor que os une." },
+  { slug: "do-odio-ao-desejo", title: "Do Ódio ao Desejo", author: "Luca Vasconcelos", tagline: "Odiava ele de dia. Desejava ele de noite.", synopsis: "De dia, eles não se suportam: trocam farpas, disputam tudo e fazem questão de deixar claro o quanto se odeiam. Mas quando a noite cai, o ódio dá lugar a um desejo impossível de esconder — e cada encontro vira uma batalha entre o orgulho e a vontade de se entregar." },
+  { slug: "entre-o-vento-e-o-mar", title: "Entre o Vento e o Mar", author: "Dante Ribeiro", tagline: "O vento traz. O mar leva.", synopsis: "Ethan, engenheiro americano de 38 anos, chega a Touros para trabalhar no parque eólico — e conhece Davi, dono de um bar na praia. Entre o vento das turbinas e o mar, os dois vivem um amor intenso e carnal — mas o prazo acaba, Ethan tem que voltar para os Estados Unidos, e lá uma surpresa espera: ele é casado com um cara." },
+  { slug: "entre-quatro", title: "Entre Quatro", author: "Milo Andrade", tagline: "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.", synopsis: "Após doze anos de casamento, Marcelo e Rafael percebem que a estabilidade já não basta para manter viva a paixão. Conhecem Henrique e Lucas, um casal aberto a novas experiências, e aceitam passar um fim de semana numa casa de campo em Bonito (PE), com um pacto de troca de parceiros — mas o coração desconhece as regras do desejo, e um segredo do passado revela que o encontro talvez nunca tenha sido uma coincidência." },
+  { slug: "entre-tres-desejos", title: "Entre Três Desejos", author: "Milo Andrade", tagline: "Quando amar dois homens deixa de ser uma escolha.", synopsis: "Lucas Montenegro, 23, estudante de Arquitetura, Gabriel Azevedo, 24, de Psicologia, e Rafael Vasconcelos, 25, de Direito, passam a dividir um apartamento perto do campus, em Porto Alegre. O que devia ser só convivência estudantil vira uma relação intensa de atração, intimidade e paixão: Lucas deseja Gabriel, Gabriel se sente atraído por Rafael, e Rafael quer os dois. Entre festas universitárias, encontros secretos, noites de intimidade e crises de ciúmes, os três estabelecem uma relação que desafia as convenções — e descobrem que compartilhar o desejo pode ser muito mais do que prazer." },
+  { slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir." },
+  { slug: "naufragos-do-destino", title: "Náufragos do Destino", author: "Dante Ribeiro", tagline: "Quando o mundo desaparece, o amor se torna a única esperança.", synopsis: "O iate afunda no meio do oceano, e Gabriel e Rafael acordam sozinhos numa ilha deserta, sem sinal, sem resgate e sem ninguém além um do outro. Entre a luta para sobreviver e as noites sob as estrelas, o medo dá lugar a um desejo que nenhum dos dois consegue mais esconder — e a ilha vira o único mundo onde esse amor pode existir." },
+  { slug: "nosso-segredo", title: "Nosso Segredo", author: "Milo Andrade", tagline: "Três homens. Um amor escondido. Uma verdade impossível de silenciar.", synopsis: "Victor, 38, empresário influente, e Daniel, 34, advogado bem-sucedido, estão juntos há quatro anos — até conhecerem Nicolas, 28, modelo fotográfico determinado a viver sem esconder os sentimentos, e a atração virar uma conexão intensa entre os três. Longe dos olhares da sociedade, constroem um universo particular onde podem amar livremente. Mas quando uma fotografia dos três ameaça tornar público o relacionamento, precisam decidir se arriscam tudo para viver o amor que escolheram." },
+  { slug: "o-amor-que-eu-escondia", title: "O Amor que Eu Escondia", author: "Luca Vasconcelos", tagline: "O primeiro amor não se escolhe. Ele chega — e muda tudo.", synopsis: "Matheus, 19 anos, nunca namorou e nunca entendeu o que sentia — até perceber que o que sente pelo melhor amigo, Pedro, não é só amizade. Entre a descoberta da própria sexualidade, o medo da família evangélica e a primeira balada, os dois precisam decidir se o amor que escondiam pode, enfim, viver às claras." },
+  { slug: "o-amor-que-nao-podemos-viver", title: "O Amor que Não Podemos Viver", author: "Milo Andrade", tagline: "O desejo não conhece fronteiras — nem as do sangue.", synopsis: "Gabriel e Rafael são dois irmãos unidos por uma ligação que ultrapassa os limites da convivência familiar. Tentam seguir suas vidas, envolvem-se com outros homens, vivem novas paixões — mas quando permanecer no Brasil se torna insustentável, atravessam o oceano e reconstroem suas vidas em Portugal, onde passam a morar juntos." },
+  { slug: "o-jogo-da-pegacao", title: "O Jogo da Pegação", author: "Theo Lemos", tagline: "Quem pega por esporte, um dia é pego.", synopsis: "Diego, DJ e promotor de festas no Rio Vermelho, tem um jogo: pegar homens por esporte, marcar ponto num placar no bar do melhor amigo e nunca, nunca se apegar. Salvador é o tabuleiro dele — as boates, o dark room, a praia do Porto da Barra de madrugada. Mas aí aparece André, um arquiteto de São Paulo que não cai no jogo. Entre uma suruba, uma aposta final e um rival que quer tomar o trono dele, Diego descobre que quem pega por esporte, um dia é pego." },
+  { slug: "o-terceiro-de-nos-dois", title: "O Terceiro de Nós Dois", author: "Hugo Barros", tagline: "O amor não segue regras. Ele cria as próprias.", synopsis: "Maurício e Renato estão juntos há quinze anos e vivem um casamento aberto. Durante uma viagem ao Rio, conhecem Bruno, um arquiteto de 35 anos — e o que parecia uma experiência passageira vira a possibilidade de um relacionamento a três, enfrentando o julgamento familiar, os ciúmes e os desafios de construir uma relação fora dos padrões." },
+  { slug: "o-ultimo-segredo-de-nos-dois", title: "O Último Segredo de Nós Dois", author: "Dante Ribeiro", tagline: "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", synopsis: "Aos 42 anos, Gabriel acreditava ter aprendido a viver sozinho — até conhecer Miguel, fotógrafo de 38 anos, em Pipa. A atração vira uma relação intensa, mas uma fotografia antiga, uma carta escondida e uma promessa feita quinze anos antes revelam que Gabriel pode estar vivendo o maior amor da vida — ou sendo usado para completar uma vingança." },
+  { slug: "o-verao-de-nos-tres", title: "O Verão de Nós Três", author: "Hugo Barros", tagline: "Alguns amores duram um verão — e ficam para sempre.", synopsis: "Bruno, 30 anos, chegou a Pipa para esquecer um término — e encontrou Gustavo, dono de uma pousada, e Felipe, instrutor de surfe. Entre festas, beijos ardentes e noites de verão, os três vivem um trisal intenso — mas o verão acaba, o ciúme chega, e nem todo amor é feito para durar." },
+  { slug: "onde-o-amor-cabe-em-tres", title: "Onde o Amor Cabe em Três", author: "Hugo Barros", tagline: "O amor não se divide. Ele se multiplica.", synopsis: "Davi e Luan vivem um amor de cinco anos em Boa Viagem, no Recife — até Théo voltar à cidade e entrar na vida dos dois. Entre beijos, noites a três, verdades difíceis e um susto no hospital, os três descobrem que o amor não precisa caber em dois corações." },
+  { slug: "quando-nossos-corpos-mentem", title: "Quando Nossos Corpos Mentem", author: "Dante Ribeiro", tagline: "Há desejos que a boca nega, mas o corpo insiste em revelar.", synopsis: "Henrique Valença sempre acreditou que o desejo poderia ser controlado. Até conhecer Gabriel Montenegro durante uma exposição fotográfica no Recife. Entre encontros secretos, noites de sedução e confissões incompletas, os dois mergulham numa relação na qual a atração é tão intensa quanto a desconfiança — até que uma carta escrita há oito anos revela que o homem que Henrique amou morreu num acidente numa noite de chuva, e que Gabriel carrega a culpa desde aquela noite." },
+  { slug: "tres-homens-e-uma-cama", title: "Três Homens e Uma Cama", author: "Hugo Barros", tagline: "O desejo os aproximou. O amor os manteve juntos.", synopsis: "Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos." },
+];
+
+// ---- Estado ----
+const cfg = window.RGPLUS_CONFIG || {};
+const CONFIGURED =
+  cfg.SUPABASE_URL &&
+  cfg.SUPABASE_ANON_KEY &&
+  !String(cfg.SUPABASE_URL).includes("SEU-PROJETO") &&
+  !String(cfg.SUPABASE_ANON_KEY).includes("SUA-ANON-KEY");
+
+let supabase = null; // criado no init(), após garantir que a lib carregou
+
+let currentUser = null;
+let currentProfile = null;
+let books = [];
+let readerDoc = null;
+let readerPage = 1;
+let readerNumPages = 0;
+let readerLoading = false;
+
+// ---- Atalhos de DOM ----
+const $ = (id) => document.getElementById(id);
+const views = ["auth", "library", "reader", "profile", "admin"];
+
+function showView(name) {
+  for (const v of views) $("view-" + v).hidden = v !== name;
+  document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
+    b.classList.toggle("is-active", b.dataset.nav === name);
+  });
+  window.scrollTo({ top: 0 });
+}
+
+function fmtDateTime(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return new Intl.DateTimeFormat("pt-BR", {
+    timeZone: TZ,
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(d);
+}
+
+function fmtBRL(value) {
+  return Number(value || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+}
+
+function escapeHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// ---- Erros de auth ----
+function showAuthError(message, showMpButton) {
+  const box = $("auth-error");
+  box.textContent = message;
+  box.hidden = false;
+  $("auth-error-action").hidden = !showMpButton;
+}
+function hideAuthError() {
+  $("auth-error").hidden = true;
+  $("auth-error-action").hidden = true;
+}
+
+function classifySignupError(message) {
+  const m = String(message || "").toLowerCase();
+  if (
+    m.includes("already registered") ||
+    m.includes("already exists") ||
+    m.includes("user already")
+  ) {
+    return { text: MSG_ALREADY_REGISTERED, mp: false };
+  }
+  if (
+    m.includes("assinante") ||
+    m.includes("pagamento") ||
+    m.includes("mercado pago") ||
+    m.includes("subscriber") ||
+    m.includes("payment")
+  ) {
+    return { text: MSG_UNPAID, mp: true };
+  }
+  return { text: message || "Não foi possível criar a conta. Tente de novo.", mp: false };
+}
+
+// ---- Chamadas às Edge Functions (com JWT do usuário) ----
+async function callFunction(name, { method = "GET", body = null } = {}) {
+  const { data } = await supabase.auth.getSession();
+  const token = data.session?.access_token;
+  if (!token) throw new Error(MSG_SESSION_EXPIRED);
+  const res = await fetch(`${cfg.SUPABASE_URL}/functions/v1/${name}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      apikey: cfg.SUPABASE_ANON_KEY,
+      "Content-Type": "application/json",
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const json = await res.json().catch(() => ({}));
+  if (res.status === 401) throw new Error(MSG_SESSION_EXPIRED);
+  if (!res.ok) throw new Error(json.message || json.error || `Erro ${res.status}.`);
+  return json;
+}
+
+// ---- Sessão / perfil ----
+async function loadProfile() {
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("id, name, email, is_admin")
+    .eq("id", currentUser.id)
+    .single();
+  if (!error && data) {
+    currentProfile = data;
+    return;
+  }
+  // Linha de perfil ainda não existe (o cadastro não a criou): cria agora
+  // com os dados do Auth. A policy profiles_insert_own permite inserir a
+  // própria linha (id = auth.uid()). Sem essa linha, is_admin() é sempre
+  // false e o painel admin nunca aparece — e o passo 9 do DEPLOY.md
+  // (update ... set is_admin = true) não afetaria nenhuma linha.
+  const name = currentUser.user_metadata?.name || "";
+  const { data: inserted, error: insertError } = await supabase
+    .from("profiles")
+    .upsert(
+      {
+        id: currentUser.id,
+        email: currentUser.email,
+        name,
+        accepted_18plus_at:
+          currentUser.user_metadata?.accepted_18plus_at || null,
+      },
+      { onConflict: "id" },
+    )
+    .select("id, name, email, is_admin")
+    .single();
+  if (!insertError && inserted) {
+    currentProfile = inserted;
+    return;
+  }
+  // Sem linha de perfil (ou RLS): segue com os dados do Auth.
+  currentProfile = {
+    id: currentUser.id,
+    name,
+    email: currentUser.email,
+    is_admin: false,
+  };
+}
+
+async function enterApp() {
+  const { data } = await supabase.auth.getSession();
+  currentUser = data.session?.user || null;
+  if (!currentUser) {
+    currentProfile = null;
+    $("topbar").hidden = true;
+    showView("auth");
+    return;
+  }
+  await loadProfile();
+  $("topbar").hidden = false;
+  $("nav-admin").hidden = !currentProfile?.is_admin;
+  showView("library");
+  loadBooks();
+}
+
+async function handleSessionExpired() {
+  await supabase.auth.signOut().catch(() => {});
+  currentUser = null;
+  currentProfile = null;
+  $("topbar").hidden = true;
+  showView("auth");
+  showAuthError(MSG_SESSION_EXPIRED, false);
+}
+
+// ---- Abas Entrar / Criar conta ----
+function setTab(mode) {
+  const login = mode === "login";
+  $("tab-login").classList.toggle("is-active", login);
+  $("tab-signup").classList.toggle("is-active", !login);
+  $("tab-login").setAttribute("aria-selected", String(login));
+  $("tab-signup").setAttribute("aria-selected", String(!login));
+  $("form-login").hidden = !login;
+  $("form-signup").hidden = login;
+  hideAuthError();
+}
+$("tab-login").addEventListener("click", () => setTab("login"));
+$("tab-signup").addEventListener("click", () => setTab("signup"));
+
+// ---- Colagem de capas (tela de acesso) ----
+(function buildCollage() {
+  const wrap = $("collage");
+  for (const b of CATALOG) {
+    const img = document.createElement("img");
+    img.src = `assets/capa-${b.slug}.jpg`;
+    img.alt = `Capa do romance ${b.title}`;
+    img.loading = "lazy";
+    wrap.appendChild(img);
+  }
+})();
+
+// ---- Cadastro ----
+$("form-signup").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideAuthError();
+  const name = $("signup-name").value.trim();
+  const email = $("signup-email").value.trim().toLowerCase();
+  const password = $("signup-password").value;
+  if (name.length < 2) return showAuthError(MSG_NAME_MIN, false);
+  if (password.length < 8) return showAuthError(MSG_PASSWORD_MIN, false);
+  const btn = $("btn-signup");
+  btn.disabled = true;
+  btn.textContent = "Aguarde…";
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          name,
+          accepted_18plus_at: new Date().toISOString(),
+        },
+      },
+    });
+    if (error) {
+      const mapped = classifySignupError(error.message);
+      return showAuthError(mapped.text, mapped.mp);
+    }
+    if (data.session?.user) {
+      await enterApp();
+      return;
+    }
+    // Conta criada, mas sem sessão imediata (ex.: confirmação por e-mail
+    // ativa no projeto): orienta a entrar com a senha criada.
+    showAuthError(
+      "Conta criada. Agora entre com seu e-mail e a senha que você acabou de criar.",
+      false,
+    );
+    setTab("login");
+    $("login-email").value = email;
+  } catch (err) {
+    showAuthError(err.message || "Não foi possível criar a conta. Tente de novo.", false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Criar minha conta";
+  }
+});
+
+// ---- Login ----
+$("form-login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideAuthError();
+  const email = $("login-email").value.trim().toLowerCase();
+  const password = $("login-password").value;
+  const btn = $("btn-login");
+  btn.disabled = true;
+  btn.textContent = "Aguarde…";
+  try {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return showAuthError(MSG_WRONG_LOGIN, false);
+    await enterApp();
+  } catch (err) {
+    showAuthError(err.message || MSG_WRONG_LOGIN, false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Entrar na área de membros";
+  }
+});
+
+// ---- Logout / navegação ----
+$("btn-logout").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  currentUser = null;
+  currentProfile = null;
+  $("topbar").hidden = true;
+  setTab("login");
+  showView("auth");
+});
+$("brand-home").addEventListener("click", (e) => {
+  e.preventDefault();
+  if (currentUser) showView("library");
+});
+document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
+  b.addEventListener("click", () => {
+    const target = b.dataset.nav;
+    if (target === "profile") loadProfileView();
+    if (target === "admin") loadAdmin();
+    showView(target);
+  });
+});
+
+// ---- Biblioteca ----
+async function loadBooks() {
+  const grid = $("books-grid");
+  grid.innerHTML = "<p>Carregando os livros…</p>";
+  let rows = null;
+  try {
+    const { data, error } = await supabase
+      .from("books")
+      .select("slug, title, author, tagline, synopsis, files_ready")
+      .order("title", { ascending: true });
+    if (!error && data) rows = data;
+  } catch {
+    rows = null;
+  }
+  if (!rows) {
+    // Sem acesso à tabela (ex.: config incompleta): catálogo local.
+    rows = CATALOG.map((b) => ({ ...b, files_ready: false }));
+  }
+  // Garante a ordem alfabética e completa com o catálogo local se o banco
+  // devolver menos de 20 livros.
+  const bySlug = new Map(rows.map((r) => [r.slug, r]));
+  books = CATALOG.map((b) => {
+    const row = bySlug.get(b.slug);
+    return row ? { ...b, ...row } : { ...b, files_ready: false };
+  });
+  $("library-count").textContent =
+    `${books.length} romances inclusos na sua assinatura — leitura online`;
+  renderBooks();
+}
+
+function renderBooks() {
+  const grid = $("books-grid");
+  grid.innerHTML = "";
+  for (const b of books) {
+    const card = document.createElement("article");
+    card.className = "book-card";
+    card.innerHTML = `
+      <img src="assets/capa-${escapeHtml(b.slug)}.jpg" alt="Capa do romance ${escapeHtml(b.title)}" loading="lazy">
+      <div class="book-body">
+        <h3>${escapeHtml(b.title)}</h3>
+        <p class="book-author">${escapeHtml(b.author)}</p>
+        <p class="book-tagline">${escapeHtml(b.tagline || "")}</p>
+        <p class="book-synopsis">${escapeHtml(b.synopsis || "")}</p>
+        ${b.files_ready
+          ? `<button type="button" class="btn btn--primary" data-read="${escapeHtml(b.slug)}">Ler agora</button>`
+          : `<p class="book-not-ready">Livro em preparação — volte em alguns minutos.</p>`}
+      </div>`;
+    grid.appendChild(card);
+  }
+  grid.querySelectorAll("[data-read]").forEach((btn) => {
+    btn.addEventListener("click", () => openBook(btn.dataset.read));
+  });
+}
+
+// ---- Leitor (PDF.js, sem download, sem link direto ao arquivo) ----
+$("btn-back-library").addEventListener("click", () => {
+  closeReader();
+  showView("library");
+});
+$("reader-canvas").addEventListener("contextmenu", (e) => e.preventDefault());
+
+function closeReader() {
+  if (readerDoc) {
+    readerDoc.destroy().catch(() => {});
+    readerDoc = null;
+  }
+  readerLoading = false;
+}
+
+async function openBook(slug) {
+  const book = books.find((b) => b.slug === slug);
+  if (!book) return;
+  closeReader();
+  $("reader-title").textContent = book.title;
+  $("reader-author").textContent = book.author;
+  $("reader-status").textContent = "Carregando o livro…";
+  $("reader-status").hidden = false;
+  $("reader-page").textContent = "Página — de —";
+  $("btn-prev-page").disabled = true;
+  $("btn-next-page").disabled = true;
+  showView("reader");
+  readerLoading = true;
+  try {
+    const res = await callFunction("open-book", {
+      method: "POST",
+      body: { slug },
+    });
+    if (!res.url) throw new Error(MSG_BOOK_LOAD_FAIL);
+    const pdfjs = await loadPdfjs();
+    const task = pdfjs.getDocument({ url: res.url });
+    readerDoc = await task.promise;
+    readerNumPages = readerDoc.numPages;
+    readerPage = 1;
+    $("reader-status").hidden = true;
+    await renderReaderPage();
+  } catch (err) {
+    readerLoading = false;
+    $("reader-status").hidden = false;
+    // Preserva as mensagens específicas do backend (409 livro em
+    // preparação, 403 assinatura inativa); o resto cai na mensagem
+    // genérica de falha de carregamento.
+    const msg = err.message || "";
+    if (msg === MSG_SESSION_EXPIRED) {
+      $("reader-status").textContent = MSG_SESSION_EXPIRED;
+      handleSessionExpired();
+    } else if (
+      msg.startsWith("Este livro ainda está sendo preparado") ||
+      msg.startsWith("Sua assinatura não está ativa")
+    ) {
+      $("reader-status").textContent = msg;
+    } else {
+      $("reader-status").textContent = MSG_BOOK_LOAD_FAIL;
+    }
+  }
+}
+
+async function renderReaderPage() {
+  if (!readerDoc) return;
+  readerPage = Math.min(Math.max(readerPage, 1), readerNumPages);
+  $("reader-page").textContent = `Página ${readerPage} de ${readerNumPages}`;
+  $("btn-prev-page").disabled = readerPage <= 1;
+  $("btn-next-page").disabled = readerPage >= readerNumPages;
+  try {
+    const page = await readerDoc.getPage(readerPage);
+    const wrap = document.querySelector(".reader-canvas-wrap");
+    const maxWidth = Math.min(wrap.clientWidth || 800, 900);
+    const base = page.getViewport({ scale: 1 });
+    const scale = Math.min(maxWidth / base.width, 2);
+    const viewport = page.getViewport({ scale });
+    const canvas = $("reader-canvas");
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    const ctx = canvas.getContext("2d");
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    readerLoading = false;
+  } catch {
+    readerLoading = false;
+    $("reader-status").hidden = false;
+    $("reader-status").textContent = MSG_PAGE_FAIL;
+  }
+}
+
+$("btn-prev-page").addEventListener("click", () => {
+  if (readerDoc && readerPage > 1) {
+    readerPage -= 1;
+    renderReaderPage();
+  }
+});
+$("btn-next-page").addEventListener("click", () => {
+  if (readerDoc && readerPage < readerNumPages) {
+    readerPage += 1;
+    renderReaderPage();
+  }
+});
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  if (!$("view-reader").hidden && readerDoc && !readerLoading) {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderReaderPage, 200);
+  }
+});
+
+// ---- Perfil ----
+function loadProfileView() {
+  hideProfileMessages();
+  $("profile-email").textContent = currentProfile?.email || currentUser?.email || "";
+  $("profile-name").value = currentProfile?.name || "";
+  $("password-current").value = "";
+  $("password-new").value = "";
+}
+function hideProfileMessages() {
+  $("profile-error").hidden = true;
+  $("profile-ok").hidden = true;
+}
+function showProfileError(msg) {
+  $("profile-error").textContent = msg;
+  $("profile-error").hidden = false;
+  $("profile-ok").hidden = true;
+}
+function showProfileOk(msg) {
+  $("profile-ok").textContent = msg;
+  $("profile-ok").hidden = false;
+  $("profile-error").hidden = true;
+}
+
+$("form-name").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideProfileMessages();
+  const name = $("profile-name").value.trim();
+  if (name.length < 2) return showProfileError(MSG_NAME_MIN);
+  try {
+    const { error } = await supabase
+      .from("profiles")
+      .update({ name })
+      .eq("id", currentUser.id);
+    if (error) throw new Error(error.message);
+    await supabase.auth.updateUser({ data: { name } }).catch(() => {});
+    currentProfile.name = name;
+    showProfileOk("Nome atualizado.");
+  } catch (err) {
+    if (String(err.message).includes("JWT") || String(err.message).includes("expired")) {
+      handleSessionExpired();
+    } else {
+      showProfileError(err.message || "Não foi possível salvar o nome. Tente de novo.");
+    }
+  }
+});
+
+$("form-password").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideProfileMessages();
+  const current = $("password-current").value;
+  const next = $("password-new").value;
+  if (next.length < 8) return showProfileError(MSG_PASSWORD_MIN);
+  try {
+    // Confere a senha atual entrando de novo com ela.
+    const { error: signInError } = await supabase.auth.signInWithPassword({
+      email: currentUser.email,
+      password: current,
+    });
+    if (signInError) return showProfileError(MSG_WRONG_CURRENT_PASSWORD);
+    const { error } = await supabase.auth.updateUser({ password: next });
+    if (error) throw new Error(error.message);
+    $("password-current").value = "";
+    $("password-new").value = "";
+    showProfileOk("Senha trocada.");
+  } catch (err) {
+    if (String(err.message).includes("JWT") || String(err.message).includes("expired")) {
+      handleSessionExpired();
+    } else {
+      showProfileError(err.message || "Não foi possível trocar a senha. Tente de novo.");
+    }
+  }
+});
+
+// ---- Administração ----
+const STATUS_LABELS = {
+  authorized: { text: "Ativa", cls: "seal--ok" },
+  paused: { text: "Pausada", cls: "seal--warn" },
+  cancelled: { text: "Cancelada", cls: "seal--off" },
+  pending: { text: "Pendente", cls: "seal--warn" },
+};
+
+async function loadAdmin() {
+  if (!currentProfile?.is_admin) {
+    $("admin-restricted").hidden = false;
+    $("admin-panels").hidden = true;
+    return;
+  }
+  $("admin-restricted").hidden = true;
+  $("admin-panels").hidden = false;
+  $("admin-error").hidden = true;
+  await Promise.all([
+    loadAdminStats(),
+    loadAdminAccounts(),
+    loadAutomationAndPaid(),
+  ]);
+}
+
+async function loadAdminStats() {
+  try {
+    const s = await callFunction("admin-stats", { method: "GET" });
+    $("stat-total-members").textContent = s.totalMembers ?? 0;
+    $("stat-members-month").textContent = s.membersThisMonth ?? 0;
+    const growth = s.growth;
+    $("stat-growth").textContent =
+      typeof growth === "number"
+        ? `${growth > 0 ? "+" : ""}${growth.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+        : "—";
+    $("stat-total-readings").textContent = s.totalReadings ?? 0;
+    $("stat-readings-month").textContent = s.readingsThisMonth ?? 0;
+    $("stat-revenue").textContent = fmtBRL(
+      s.estimatedMonthlyRevenue ?? (s.totalMembers ?? 0) * MONTHLY_PRICE,
+    );
+    $("stat-most-read").textContent = s.mostRead
+      ? `${s.mostRead.title} — ${s.mostRead.author} (${s.mostRead.readings} leitura${s.mostRead.readings === 1 ? "" : "s"})`
+      : MSG_NO_READINGS;
+    const ranking = $("stat-ranking");
+    ranking.innerHTML = "";
+    const items = Array.isArray(s.ranking) ? s.ranking : [];
+    if (items.length === 0) {
+      ranking.innerHTML = `<li>${MSG_NO_READINGS}</li>`;
+    } else {
+      for (const item of items) {
+        const li = document.createElement("li");
+        li.innerHTML = `${escapeHtml(item.title)} — ${escapeHtml(item.author)} <span class="rank-count">(${item.readings} leitura${item.readings === 1 ? "" : "s"})</span>`;
+        ranking.appendChild(li);
+      }
+    }
+    $("stat-books-ready").textContent =
+      `Livros da biblioteca prontos para ler online: ${s.booksReady ?? 0} de 20 livros`;
+  } catch (err) {
+    if (err.message === MSG_SESSION_EXPIRED) return handleSessionExpired();
+    $("admin-error").textContent =
+      err.message || "Não foi possível carregar as estatísticas.";
+    $("admin-error").hidden = false;
+  }
+}
+
+async function loadAdminAccounts() {
+  try {
+    const res = await callFunction("admin-accounts", { method: "GET" });
+    const list = $("accounts-list");
+    list.innerHTML = "";
+    const accounts = Array.isArray(res.accounts) ? res.accounts : [];
+    $("accounts-empty").hidden = accounts.length > 0;
+    for (const a of accounts) {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span class="account-email">${escapeHtml(a.email)}</span>
+        ${a.is_admin ? `<span class="seal seal--admin">Administrador</span>` : ""}
+        <span class="account-name">${escapeHtml(a.name || "")}</span>
+        <span class="account-meta">Criada em ${escapeHtml(fmtDateTime(a.created_at))}</span>`;
+      list.appendChild(li);
+    }
+  } catch (err) {
+    if (err.message === MSG_SESSION_EXPIRED) return handleSessionExpired();
+    $("admin-error").textContent =
+      err.message || "Não foi possível carregar as contas criadas.";
+    $("admin-error").hidden = false;
+  }
+}
+
+// Assinantes pagos + status da automação.
+//
+// As tabelas subscribers e sync_state NÃO têm policy de leitura para o
+// cliente (ver README): a única via é a Edge Function admin-subscribers
+// (GET, só admin), que devolve {sync, subscribers}. Nenhuma leitura
+// direta dessas tabelas pelo navegador.
+async function loadAutomationAndPaid() {
+  let payload = null;
+  try {
+    payload = await callFunction("admin-subscribers", { method: "GET" });
+  } catch (err) {
+    if (err.message === MSG_SESSION_EXPIRED) return handleSessionExpired();
+    $("admin-error").textContent =
+      err.message || "Não foi possível carregar os assinantes pagos.";
+    $("admin-error").hidden = false;
+  }
+
+  const syncRow = payload?.sync || null;
+  if (syncRow) {
+    if (syncRow.token_configured && syncRow.last_success_at) {
+      $("sync-status").textContent = "Automação ligada.";
+    } else if (syncRow.token_configured) {
+      $("sync-status").textContent =
+        "Token configurado, mas ainda sem nenhuma sincronização bem-sucedida.";
+    } else {
+      $("sync-status").textContent = "Automação desligada.";
+    }
+    $("sync-last").textContent =
+      `Última sincronização: ${fmtDateTime(syncRow.last_success_at || syncRow.last_attempt_at)}.`;
+    if (syncRow.last_error) {
+      $("sync-note").textContent = `Último erro da sincronização: ${syncRow.last_error}`;
+      $("sync-note").hidden = false;
+    } else {
+      $("sync-note").hidden = true;
+    }
+  } else {
+    $("sync-status").textContent =
+      "Não foi possível verificar o status da automação por aqui.";
+    const saved = localStorage.getItem(LAST_SYNC_KEY);
+    $("sync-last").textContent = saved
+      ? `Última sincronização: ${fmtDateTime(saved)}.`
+      : "Última sincronização: —";
+    $("sync-note").hidden = true;
+  }
+
+  renderPaidList(payload ? payload.subscribers : null);
+}
+
+function renderPaidList(rows) {
+  const list = $("paid-list");
+  list.innerHTML = "";
+  const items = Array.isArray(rows) ? rows : [];
+  $("paid-title").textContent = `Assinantes pagos (${items.length})`;
+  $("paid-empty").hidden = items.length > 0;
+  if (items.length === 0) {
+    $("paid-empty").textContent = MSG_NO_PAID;
+    return;
+  }
+  for (const s of items) {
+    const label = STATUS_LABELS[s.status] || { text: s.status, cls: "seal--off" };
+    const li = document.createElement("li");
+    li.innerHTML = `
+      <span class="account-email">${escapeHtml(s.email)}</span>
+      <span class="seal ${label.cls}">${escapeHtml(label.text)}</span>
+      <span class="account-meta">Sincronizado em ${escapeHtml(fmtDateTime(s.last_synced_at))}</span>
+      ${s.mp_preapproval_id ? `<span class="account-meta">Assinatura MP: ${escapeHtml(s.mp_preapproval_id)}</span>` : ""}`;
+    list.appendChild(li);
+  }
+}
+
+$("btn-sync").addEventListener("click", async () => {
+  const btn = $("btn-sync");
+  const result = $("sync-result");
+  result.hidden = true;
+  btn.disabled = true;
+  btn.textContent = "Sincronizando…";
+  try {
+    const res = await callFunction("sync-mercadopago", { method: "POST", body: {} });
+    const syncedAt = res.syncedAt || new Date().toISOString();
+    localStorage.setItem(LAST_SYNC_KEY, syncedAt);
+    result.textContent =
+      `Sincronização concluída: ${res.total ?? 0} assinante(s) na lista de pagos.`;
+    result.hidden = false;
+    await Promise.all([loadAdminStats(), loadAutomationAndPaid()]);
+  } catch (err) {
+    if (err.message === MSG_SESSION_EXPIRED) return handleSessionExpired();
+    result.textContent = err.message || "A sincronização falhou. Tente de novo.";
+    result.hidden = false;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Sincronizar agora";
+  }
+});
+
+// ---- Inicialização ----
+(async function init() {
+  if (!CONFIGURED) {
+    showAuthError(
+      "Área de membros em configuração. Volte em instantes.",
+      false,
+    );
+    return;
+  }
+  if (!window.supabase) {
+    // Fallback: o jsDelivr devolveu 403 intermitente durante a construção;
+    // tenta o mesmo arquivo no unpkg antes de desistir.
+    try {
+      await loadScript(
+        "https://unpkg.com/@supabase/supabase-js@2.43.4/dist/umd/supabase.js",
+      );
+    } catch {
+      // segue para o erro abaixo
+    }
+  }
+  if (!window.supabase) {
+    showAuthError(
+      "Não foi possível carregar a área de membros. Verifique sua conexão e recarregue a página.",
+      false,
+    );
+    return;
+  }
+  supabase = window.supabase.createClient(
+    cfg.SUPABASE_URL,
+    cfg.SUPABASE_ANON_KEY,
+  );
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (!session && currentUser) handleSessionExpired();
+  });
+  await enterApp();
+})();

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romance Gay+ — Área de membros</title>
+<meta name="description" content="Área de membros do clube Romance Gay+: um romance novo toda semana, para ler online.">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<!-- Supabase JS v2 (UMD, versão fixada; arquivo real do pacote, sem .min.js gerado) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar" hidden>
+  <a class="brand" href="#" id="brand-home">ROMANCE GAY<span class="brand-plus">+</span></a>
+  <nav class="topnav" aria-label="Navegação da área de membros">
+    <button type="button" class="nav-btn" data-nav="library">Biblioteca</button>
+    <button type="button" class="nav-btn" data-nav="profile">Perfil</button>
+    <button type="button" class="nav-btn" data-nav="admin" id="nav-admin" hidden>Administração</button>
+    <button type="button" class="nav-btn nav-btn--exit" id="btn-logout">Sair</button>
+  </nav>
+</header>
+
+<main class="container">
+
+  <!-- ============ 1. ACESSO (deslogado) ============ -->
+  <section id="view-auth" class="view" aria-label="Acesso à área de membros">
+    <div class="collage" id="collage" aria-hidden="true"></div>
+
+    <h1 class="hero-title">ROMANCE GAY<span class="brand-plus">+</span></h1>
+    <p class="hero-sub">O clube de romances gays: um romance novo toda semana, para ler online aqui na área de membros.</p>
+
+    <div class="adult-box">
+      <span class="seal-18" aria-label="Conteúdo para maiores de 18 anos">18+</span>
+      <p>Conteúdo adulto. Os romances deste clube têm cenas de sexo explícito e são destinados apenas a maiores de 18 anos. Ao entrar ou criar sua conta, você confirma que tem 18 anos ou mais.</p>
+    </div>
+
+    <div class="how">
+      <h2>Como funciona</h2>
+      <ol class="steps">
+        <li><strong>1.</strong> Assine o clube no Mercado Pago — são R$ 9,90 por mês e você cancela quando quiser.</li>
+        <li><strong>2.</strong> Volte aqui e crie sua conta usando o mesmo e-mail do pagamento.</li>
+        <li><strong>3.</strong> Entre e leia os livros aqui mesmo, na biblioteca — a leitura é online, com o seu e-mail, sem baixar arquivos.</li>
+      </ol>
+      <p class="mp-link-line">Ainda não é assinante? <a href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Toque aqui para assinar por R$ 9,90/mês no Mercado Pago</a> e depois crie sua conta aqui com o mesmo e-mail da assinatura.</p>
+    </div>
+
+    <div class="auth-card">
+      <div class="tabs" role="tablist" aria-label="Entrar ou criar conta">
+        <button type="button" class="tab is-active" id="tab-login" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" class="tab" id="tab-signup" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+
+      <div class="auth-error" id="auth-error" role="alert" hidden></div>
+      <div class="auth-error__action" id="auth-error-action" hidden>
+        <a class="btn btn--mp" href="https://mpago.la/2sb6sEB" target="_blank" rel="noopener">Assinar no Mercado Pago — R$ 9,90/mês</a>
+      </div>
+
+      <!-- Entrar -->
+      <form id="form-login" novalidate>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="login-email" autocomplete="email" placeholder="voce@exemplo.com" required>
+        </label>
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="Sua senha" required>
+        </label>
+        <button type="submit" class="btn btn--primary" id="btn-login">Entrar na área de membros</button>
+        <p class="forgot">Esqueceu a senha? Como a confirmação das contas é feita pelo administrador do clube, fale com ele para recuperar o acesso.</p>
+      </form>
+
+      <!-- Criar conta -->
+      <form id="form-signup" novalidate hidden>
+        <label class="field">
+          <span>Seu nome</span>
+          <input type="text" id="signup-name" autocomplete="name" placeholder="Como podemos te chamar?" required>
+        </label>
+        <label class="field">
+          <span>E-mail</span>
+          <input type="email" id="signup-email" autocomplete="email" placeholder="voce@exemplo.com" required>
+          <small class="hint">Use o mesmo e-mail da sua assinatura no Mercado Pago.</small>
+        </label>
+        <label class="field">
+          <span>Senha</span>
+          <input type="password" id="signup-password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+          <small class="hint">Mínimo de 8 caracteres</small>
+        </label>
+        <button type="submit" class="btn btn--primary" id="btn-signup">Criar minha conta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ 2. BIBLIOTECA (logado) ============ -->
+  <section id="view-library" class="view" aria-label="Biblioteca" hidden>
+    <h1 class="page-title">Biblioteca</h1>
+    <p class="page-sub" id="library-count">20 romances inclusos na sua assinatura — leitura online</p>
+    <div class="books-grid" id="books-grid"></div>
+    <p class="library-foot">A leitura é feita aqui dentro, com a sua conta: é só tocar em Ler agora no livro que você quer. Como nada é baixado para o aparelho, a leitura precisa de internet.</p>
+  </section>
+
+  <!-- ============ 3. LEITOR ============ -->
+  <section id="view-reader" class="view" aria-label="Leitor" hidden>
+    <button type="button" class="btn btn--ghost" id="btn-back-library">← Voltar para a biblioteca</button>
+    <h1 class="page-title reader-title" id="reader-title"></h1>
+    <p class="page-sub" id="reader-author"></p>
+    <p class="reader-status" id="reader-status" role="status">Carregando o livro…</p>
+    <div class="reader-canvas-wrap">
+      <canvas id="reader-canvas"></canvas>
+    </div>
+    <div class="reader-controls">
+      <button type="button" class="btn btn--ghost" id="btn-prev-page">Página anterior</button>
+      <span class="reader-page" id="reader-page">Página — de —</span>
+      <button type="button" class="btn btn--ghost" id="btn-next-page">Próxima página</button>
+    </div>
+  </section>
+
+  <!-- ============ 4. PERFIL ============ -->
+  <section id="view-profile" class="view" aria-label="Perfil" hidden>
+    <h1 class="page-title">Perfil</h1>
+    <p class="page-sub" id="profile-email"></p>
+    <div class="profile-error" id="profile-error" role="alert" hidden></div>
+    <p class="profile-ok" id="profile-ok" role="status" hidden></p>
+
+    <form id="form-name" class="panel" novalidate>
+      <h2>Seu nome</h2>
+      <label class="field">
+        <span>Nome</span>
+        <input type="text" id="profile-name" autocomplete="name" placeholder="Como podemos te chamar?" required>
+      </label>
+      <button type="submit" class="btn btn--primary">Salvar nome</button>
+    </form>
+
+    <form id="form-password" class="panel" novalidate>
+      <h2>Trocar senha</h2>
+      <label class="field">
+        <span>Senha atual</span>
+        <input type="password" id="password-current" autocomplete="current-password" placeholder="Sua senha atual" required>
+      </label>
+      <label class="field">
+        <span>Nova senha</span>
+        <input type="password" id="password-new" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+        <small class="hint">Mínimo de 8 caracteres</small>
+      </label>
+      <button type="submit" class="btn btn--primary">Trocar senha</button>
+    </form>
+
+    <div class="panel">
+      <h2>Assinatura</h2>
+      <p>A sua assinatura do clube Romance Gay+ custa <strong>R$ 9,90 por mês</strong> e a cobrança é feita pelo Mercado Pago. Para cancelar, basta encerrar o plano por lá.</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. ADMINISTRAÇÃO ============ -->
+  <section id="view-admin" class="view" aria-label="Administração" hidden>
+    <h1 class="page-title">Administração</h1>
+    <p class="admin-restricted" id="admin-restricted" hidden>Área restrita ao administrador.</p>
+
+    <div id="admin-panels" hidden>
+      <div class="admin-error" id="admin-error" role="alert" hidden></div>
+
+      <div class="panel">
+        <h2>Estatísticas do negócio</h2>
+        <dl class="stats" id="admin-stats">
+          <div><dt>Total de membros</dt><dd id="stat-total-members">—</dd></div>
+          <div><dt>Membros neste mês</dt><dd id="stat-members-month">—</dd></div>
+          <div><dt>Crescimento vs mês passado</dt><dd id="stat-growth">—</dd></div>
+          <div><dt>Total de leituras</dt><dd id="stat-total-readings">—</dd></div>
+          <div><dt>Leituras neste mês</dt><dd id="stat-readings-month">—</dd></div>
+          <div><dt>Receita mensal estimada</dt><dd id="stat-revenue">—</dd></div>
+        </dl>
+        <p class="fineprint">A receita é uma estimativa: total de contas criadas × R$ 9,90 da assinatura. Quem está com o pagamento em dia se confere na aba 'Clientes' do Mercado Pago.</p>
+        <h3>Romance mais lido</h3>
+        <p id="stat-most-read">Ainda não houve leituras. O romance mais lido aparece aqui assim que os membros começarem a ler os livros.</p>
+        <h3>Ranking de leituras</h3>
+        <ol class="ranking" id="stat-ranking"></ol>
+        <p id="stat-books-ready">Livros da biblioteca prontos para ler online: — de 20 livros</p>
+      </div>
+
+      <div class="panel">
+        <h2>Automação do cadastro</h2>
+        <p id="sync-status">Verificando o status da automação…</p>
+        <p id="sync-last">Última sincronização: —</p>
+        <p class="fineprint" id="sync-note" hidden></p>
+        <button type="button" class="btn btn--primary" id="btn-sync">Sincronizar agora</button>
+        <p class="sync-result" id="sync-result" role="status" hidden></p>
+      </div>
+
+      <div class="panel">
+        <h2>Como confirmar quem pagou</h2>
+        <p>Com a automação ligada, a confirmação é automática: a lista de assinantes pagos acima vem do Mercado Pago e libera os cadastros novos. A conferência manual continua como apoio: a assinatura é cobrada pelo Mercado Pago, e na aba 'Clientes' dos Planos de assinatura você confere quem está com o pagamento em dia e compara com as contas criadas abaixo. Quem criou a conta aqui com o mesmo e-mail da assinatura é assinante. Contas que já existiam continuam entrando normalmente — o bloqueio vale só para cadastros novos.</p>
+      </div>
+
+      <div class="panel">
+        <h2 id="paid-title">Assinantes pagos (0)</h2>
+        <ul class="account-list" id="paid-list"></ul>
+        <p class="empty" id="paid-empty">Nenhum assinante na lista ainda. Os e-mails pagos aparecem aqui depois da primeira sincronização com o Mercado Pago.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Contas criadas</h2>
+        <ul class="account-list" id="accounts-list"></ul>
+        <p class="empty" id="accounts-empty" hidden>Nenhuma conta criada ainda.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
