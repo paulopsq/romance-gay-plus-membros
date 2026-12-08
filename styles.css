@@ -173,13 +173,15 @@ a:hover { color: #ffa8d2; }
 .reader-status { color: var(--muted); }
 .reader-canvas-wrap {
   background: #000; border: 1px solid var(--line); border-radius: var(--radius);
-  overflow: hidden; display: grid; place-items: center; min-height: 200px;
+  overflow: auto; min-height: 200px; text-align: center;
 }
-.reader-canvas-wrap canvas { max-width: 100%; height: auto; display: block; }
+.reader-canvas-wrap canvas { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 .reader-controls {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-top: 14px; flex-wrap: wrap;
 }
+.reader-zoom-controls { justify-content: center; }
+.reader-zoom-label { color: var(--muted); }
 .reader-page { font-weight: 700; }
 
 /* ---------- Perfil / Admin ---------- */

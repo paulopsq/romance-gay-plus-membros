@@ -118,6 +118,7 @@ let readerDoc = null;
 let readerPage = 1;
 let readerNumPages = 0;
 let readerLoading = false;
+let readerZoom = 1; // 1 = 100%; passos de 0,25, de 75% a 300%
 
 // ---- Atalhos de DOM ----
 const $ = (id) => document.getElementById(id);
@@ -491,6 +492,8 @@ async function openBook(slug) {
     readerDoc = await task.promise;
     readerNumPages = readerDoc.numPages;
     readerPage = 1;
+    readerZoom = 1;
+    updateZoomLabel();
     $("reader-status").hidden = true;
     await renderReaderPage();
   } catch (err) {
@@ -525,11 +528,22 @@ async function renderReaderPage() {
     const wrap = document.querySelector(".reader-canvas-wrap");
     const maxWidth = Math.min(wrap.clientWidth || 800, 900);
     const base = page.getViewport({ scale: 1 });
-    const scale = Math.min(maxWidth / base.width, 2);
+    const baseScale = Math.min(maxWidth / base.width, 2);
+    const scale = baseScale * readerZoom;
     const viewport = page.getViewport({ scale });
     const canvas = $("reader-canvas");
     canvas.width = Math.floor(viewport.width);
     canvas.height = Math.floor(viewport.height);
+    // Com zoom, a página fica mais larga que a tela: mostra no tamanho
+    // real e deixa rolar para os lados; sem zoom, volta a caber na tela.
+    if (readerZoom > 1) {
+      canvas.style.width = Math.floor(viewport.width) + "px";
+      canvas.style.maxWidth = "none";
+    } else {
+      canvas.style.width = "";
+      canvas.style.maxWidth = "";
+    }
+    updateZoomLabel();
     const ctx = canvas.getContext("2d");
     await page.render({ canvasContext: ctx, viewport }).promise;
     readerLoading = false;
@@ -539,6 +553,22 @@ async function renderReaderPage() {
     $("reader-status").textContent = MSG_PAGE_FAIL;
   }
 }
+
+function updateZoomLabel() {
+  const label = $("reader-zoom-label");
+  if (label) label.textContent = Math.round(readerZoom * 100) + "%";
+}
+
+$("btn-zoom-in").addEventListener("click", () => {
+  if (!readerDoc) return;
+  readerZoom = Math.min(readerZoom + 0.25, 3);
+  renderReaderPage();
+});
+$("btn-zoom-out").addEventListener("click", () => {
+  if (!readerDoc) return;
+  readerZoom = Math.max(readerZoom - 0.25, 0.75);
+  renderReaderPage();
+});
 
 $("btn-prev-page").addEventListener("click", () => {
   if (readerDoc && readerPage > 1) {
