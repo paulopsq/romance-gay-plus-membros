@@ -79,6 +79,7 @@ const MSG_NO_PAID =
 // books; se o banco não responder, o catálogo local é usado com
 // files_ready = false ("Livro em preparação").
 const CATALOG = [
+  { slug: "a-melhor-idade-para-amar", title: "A Melhor Idade para Amar", author: "Theo Lemos", tagline: "Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar.", synopsis: "Após 30 anos de casamento, Augusto se divorcia e viaja sozinho para São Miguel do Gostoso, onde conhece Marcelo na pousada — e descobre o amor quando menos esperava. Mas o retorno de Ricardo Teixeira, antigo amor de Marcelo, põe tudo em jogo." },
   { slug: "a-sociedade-dos-desejos", title: "A Sociedade dos Desejos", author: "Milo Andrade", tagline: "Muitas alianças. Poucas verdades.", synopsis: "Nos Jardins, em São Paulo, o clube O Círculo recebe apenas convidados: homens que trocam alianças, segredos e desejos longe dos olhares do mundo. É lá que Heitor, Artur, Fernando e Cláudio se cruzam entre festas, acordos e paixões proibidas — um jogo em que cada aliança tem um preço e poucas verdades sobrevivem à noite." },
   { slug: "amor-em-tempo-de-carnaval", title: "Amor em Tempo de Carnaval", author: "Luca Vasconcelos", tagline: "No carnaval, tudo é permitido. Até se apaixonar.", synopsis: "Caio, jornalista paulistano, chega ao Rio para viver o Carnaval pela primeira vez — e Enzo, dançarino baiano, veio só para a festa. Eles se encontram no meio de um bloco, se perdem na multidão, mas o destino insiste em colocá-los no mesmo caminho: na praia, na Lapa e, por fim, no alto de um carro alegórico na Sapucaí. Entre beijos e uma madrugada que muda tudo, os dois precisam decidir se um amor nascido no Carnaval sobrevive à Quarta-feira de Cinzas." },
   { slug: "amor-por-hora", title: "Amor por Hora", author: "Theo Lemos", tagline: "Ele vendia prazer por hora. Até que alguém pagou para ficar.", synopsis: "Leonardo, 26 anos, é um garoto de programa de luxo em São Paulo que conhece todos os segredos da profissão. Alexandre, 34, empresário, o contrata para uma noite — e não esperava se apaixonar. Entre desejo, ciúme e confissões, os dois tentam o impossível: transformar um amor pago por hora em um relacionamento de verdade." },
@@ -99,6 +100,7 @@ const CATALOG = [
   { slug: "onde-o-amor-cabe-em-tres", title: "Onde o Amor Cabe em Três", author: "Hugo Barros", tagline: "O amor não se divide. Ele se multiplica.", synopsis: "Davi e Luan vivem um amor de cinco anos em Boa Viagem, no Recife — até Théo voltar à cidade e entrar na vida dos dois. Entre beijos, noites a três, verdades difíceis e um susto no hospital, os três descobrem que o amor não precisa caber em dois corações." },
   { slug: "quando-nossos-corpos-mentem", title: "Quando Nossos Corpos Mentem", author: "Dante Ribeiro", tagline: "Há desejos que a boca nega, mas o corpo insiste em revelar.", synopsis: "Henrique Valença sempre acreditou que o desejo poderia ser controlado. Até conhecer Gabriel Montenegro durante uma exposição fotográfica no Recife. Entre encontros secretos, noites de sedução e confissões incompletas, os dois mergulham numa relação na qual a atração é tão intensa quanto a desconfiança — até que uma carta escrita há oito anos revela que o homem que Henrique amou morreu num acidente numa noite de chuva, e que Gabriel carrega a culpa desde aquela noite." },
   { slug: "tres-homens-e-uma-cama", title: "Três Homens e Uma Cama", author: "Hugo Barros", tagline: "O desejo os aproximou. O amor os manteve juntos.", synopsis: "Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos." },
+  { slug: "um-amor-de-peso", title: "Um Amor de Peso", author: "Theo Lemos", tagline: "Eles tinham beleza, músculos e confiança. Ele tinha o coração que os dois queriam conquistar.", synopsis: "Felipe Albuquerque, confeiteiro, levava uma vida tranquila até que Leonardo e Rafael — dois homens lindos e antigos rivais de faculdade — entram em sua vida ao mesmo tempo e se apaixonam por ele. Felipe impõe uma regra: quem quiser seu coração terá de mostrar muito mais do que beleza." },
 ];
 
 // ---- Estado ----
@@ -718,7 +720,7 @@ async function loadAdminStats() {
       }
     }
     $("stat-books-ready").textContent =
-      `Livros da biblioteca prontos para ler online: ${s.booksReady ?? 0} de 20 livros`;
+      `Livros da biblioteca prontos para ler online: ${s.booksReady ?? 0} de 22 livros`;
   } catch (err) {
     if (err.message === MSG_SESSION_EXPIRED) return handleSessionExpired();
     $("admin-error").textContent =
