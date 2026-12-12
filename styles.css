@@ -168,6 +168,29 @@ a:hover { color: #ffa8d2; }
 }
 .library-foot { color: var(--muted); margin-top: 22px; }
 
+/* ---------- Trilogias ---------- */
+.trilogy-block { margin-bottom: 22px; }
+.trilogy-title { font-size: 1.4rem; margin: 0 0 4px; }
+.trilogy-intro { color: var(--muted); margin: 0 0 14px; }
+.trilogy-grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+.trilogy-item {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden;
+  position: relative; display: flex; flex-direction: column;
+}
+.trilogy-item img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+.trilogy-soon img { filter: grayscale(1) brightness(.45); }
+.trilogy-badge {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: #111; font-weight: 700; font-size: .8rem;
+  letter-spacing: .08em; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+.trilogy-book { margin: 10px 12px 2px; font-size: 1rem; line-height: 1.3; font-weight: 600; }
+.trilogy-status { margin: 0 12px 12px; color: var(--muted); font-size: .9rem; }
+
 /* ---------- Leitor ---------- */
 .reader-title { margin-top: 14px; }
 .reader-status { color: var(--muted); }
