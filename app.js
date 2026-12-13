@@ -86,9 +86,73 @@ const MSG_NO_PAID =
 // books; se o banco não responder, o catálogo local é usado com
 // files_ready = false ("Livro em preparação").
 const CATALOG = [
-  { slug: "a-melhor-idade-para-amar", title: "A Melhor Idade para Amar", author: "Theo Lemos", tagline: "Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar.", synopsis: "Após 30 anos de casamento, Augusto se divorcia e viaja sozinho para São Miguel do Gostoso, onde conhece Marcelo na pousada — e descobre o amor quando menos esperava. Mas o retorno de Ricardo Teixeira, antigo amor de Marcelo, põe tudo em jogo." },
-  { slug: "a-parte-de-mim-que-faltava", title: "A Parte de Mim que Faltava", author: "Theo Lemos", tagline: "Às vezes, é preciso abandonar a vida que imaginamos para descobrir quem realmente somos.", synopsis: "Aos 38 anos, Henrique Vasconcelos acredita conhecer perfeitamente a si mesmo. Engenheiro bem-sucedido, casado há doze anos e admirado pelos amigos, construiu uma vida aparentemente perfeita — mas carrega um vazio que nunca conseguiu explicar. Tudo muda quando, durante uma separação temporária da esposa, ele começa a frequentar uma academia e conhece Nicolas, fotógrafo de 29 anos, espontâneo, provocador e assumidamente gay. Um convite para passar um fim de semana numa casa de praia transforma definitivamente a relação entre os dois. Dividido entre o casamento, as expectativas familiares e uma paixão inesperada, Henrique precisará descobrir se está apenas vivendo uma experiência ou finalmente reconhecendo uma parte de si mesmo. Nicolas, por sua vez, não aceita ser o segredo de ninguém." },
-  { slug: "a-sociedade-dos-desejos", title: "A Sociedade dos Desejos", author: "Milo Andrade", tagline: "Muitas alianças. Poucas verdades.", synopsis: "Nos Jardins, em São Paulo, o clube O Círculo recebe apenas convidados: homens que trocam alianças, segredos e desejos longe dos olhares do mundo. É lá que Heitor, Artur, Fernando e Cláudio se cruzam entre festas, acordos e paixões proibidas — um jogo em que cada aliança tem um preço e poucas verdades sobrevivem à noite." },
+  {
+    slug: "a-melhor-idade-para-amar", title: "A Melhor Idade para Amar", author: "Theo Lemos", tagline: "Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar.", synopsis: "Após 30 anos de casamento, Augusto se divorcia e viaja sozinho para São Miguel do Gostoso, onde conhece Marcelo na pousada — e descobre o amor quando menos esperava. Mas o retorno de Ricardo Teixeira, antigo amor de Marcelo, põe tudo em jogo.",
+    // Áudio aprovado por Paulo em 13/12/2026 (voz romântica 1,
+    // mesmo padrão de Maré de Desejo abaixo).
+    audio: {
+      bucket: "audios",
+      chapters: [
+        { id: "prologo", label: "Prólogo — Trinta anos", path: "a-melhor-idade-para-amar/prologo.mp3", duration: 615 },
+        { id: "capitulo-01", label: "Capítulo 1 — A chegada", path: "a-melhor-idade-para-amar/capitulo-01.mp3", duration: 949 },
+        { id: "capitulo-02", label: "Capítulo 2 — O funcionário da manutenção", path: "a-melhor-idade-para-amar/capitulo-02.mp3", duration: 964 },
+        { id: "capitulo-03", label: "Capítulo 3 — Café da manhã", path: "a-melhor-idade-para-amar/capitulo-03.mp3", duration: 989 },
+        { id: "capitulo-04", label: "Capítulo 4 — O mar de São Miguel", path: "a-melhor-idade-para-amar/capitulo-04.mp3", duration: 991 },
+        { id: "capitulo-05", label: "Capítulo 5 — A primeira noite", path: "a-melhor-idade-para-amar/capitulo-05.mp3", duration: 1028 },
+        { id: "capitulo-06", label: "Capítulo 6 — De mãos dadas", path: "a-melhor-idade-para-amar/capitulo-06.mp3", duration: 1049 },
+        { id: "capitulo-07", label: "Capítulo 7 — A volta de Ricardo", path: "a-melhor-idade-para-amar/capitulo-07.mp3", duration: 976 },
+        { id: "capitulo-08", label: "Capítulo 8 — Dois homens", path: "a-melhor-idade-para-amar/capitulo-08.mp3", duration: 994 },
+        { id: "capitulo-09", label: "Capítulo 9 — O segredo", path: "a-melhor-idade-para-amar/capitulo-09.mp3", duration: 971 },
+        { id: "capitulo-10", label: "Capítulo 10 — A escolha", path: "a-melhor-idade-para-amar/capitulo-10.mp3", duration: 997 },
+        { id: "capitulo-11", label: "Capítulo 11 — Família escolhida", path: "a-melhor-idade-para-amar/capitulo-11.mp3", duration: 1170 },
+        { id: "capitulo-12", label: "Capítulo 12 — A melhor idade", path: "a-melhor-idade-para-amar/capitulo-12.mp3", duration: 1079 },
+      ],
+    },
+  },
+  {
+    slug: "a-parte-de-mim-que-faltava", title: "A Parte de Mim que Faltava", author: "Theo Lemos", tagline: "Às vezes, é preciso abandonar a vida que imaginamos para descobrir quem realmente somos.", synopsis: "Aos 38 anos, Henrique Vasconcelos acredita conhecer perfeitamente a si mesmo. Engenheiro bem-sucedido, casado há doze anos e admirado pelos amigos, construiu uma vida aparentemente perfeita — mas carrega um vazio que nunca conseguiu explicar. Tudo muda quando, durante uma separação temporária da esposa, ele começa a frequentar uma academia e conhece Nicolas, fotógrafo de 29 anos, espontâneo, provocador e assumidamente gay. Um convite para passar um fim de semana numa casa de praia transforma definitivamente a relação entre os dois. Dividido entre o casamento, as expectativas familiares e uma paixão inesperada, Henrique precisará descobrir se está apenas vivendo uma experiência ou finalmente reconhecendo uma parte de si mesmo. Nicolas, por sua vez, não aceita ser o segredo de ninguém.",
+    // Áudio aprovado por Paulo em 13/12/2026 (voz romântica 1,
+    // mesmo padrão de Maré de Desejo abaixo).
+    audio: {
+      bucket: "audios",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A vida que imaginei", path: "a-parte-de-mim-que-faltava/prologo.mp3", duration: 637 },
+        { id: "capitulo-01", label: "Capítulo 1 — O engenheiro", path: "a-parte-de-mim-que-faltava/capitulo-01.mp3", duration: 950 },
+        { id: "capitulo-02", label: "Capítulo 2 — A academia", path: "a-parte-de-mim-que-faltava/capitulo-02.mp3", duration: 967 },
+        { id: "capitulo-03", label: "Capítulo 3 — Amizade", path: "a-parte-de-mim-que-faltava/capitulo-03.mp3", duration: 996 },
+        { id: "capitulo-04", label: "Capítulo 4 — O convite", path: "a-parte-de-mim-que-faltava/capitulo-04.mp3", duration: 987 },
+        { id: "capitulo-05", label: "Capítulo 5 — O primeiro beijo", path: "a-parte-de-mim-que-faltava/capitulo-05.mp3", duration: 1213 },
+        { id: "capitulo-06", label: "Capítulo 6 — O susto", path: "a-parte-de-mim-que-faltava/capitulo-06.mp3", duration: 942 },
+        { id: "capitulo-07", label: "Capítulo 7 — A negação", path: "a-parte-de-mim-que-faltava/capitulo-07.mp3", duration: 1049 },
+        { id: "capitulo-08", label: "Capítulo 8 — O reencontro", path: "a-parte-de-mim-que-faltava/capitulo-08.mp3", duration: 1279 },
+        { id: "capitulo-09", label: "Capítulo 9 — A família", path: "a-parte-de-mim-que-faltava/capitulo-09.mp3", duration: 1125 },
+        { id: "capitulo-10", label: "Capítulo 10 — A escolha", path: "a-parte-de-mim-que-faltava/capitulo-10.mp3", duration: 1255 },
+        { id: "capitulo-11", label: "Capítulo 11 — A conversa", path: "a-parte-de-mim-que-faltava/capitulo-11.mp3", duration: 1023 },
+        { id: "capitulo-12", label: "Capítulo 12 — A parte que faltava", path: "a-parte-de-mim-que-faltava/capitulo-12.mp3", duration: 1255 },
+      ],
+    },
+  },
+  {
+    slug: "a-sociedade-dos-desejos", title: "A Sociedade dos Desejos", author: "Milo Andrade", tagline: "Muitas alianças. Poucas verdades.", synopsis: "Nos Jardins, em São Paulo, o clube O Círculo recebe apenas convidados: homens que trocam alianças, segredos e desejos longe dos olhares do mundo. É lá que Heitor, Artur, Fernando e Cláudio se cruzam entre festas, acordos e paixões proibidas — um jogo em que cada aliança tem um preço e poucas verdades sobrevivem à noite.",
+    // Áudio aprovado por Paulo em 13/12/2026 (voz romântica 1,
+    // mesmo padrão de Maré de Desejo abaixo).
+    audio: {
+      bucket: "audios",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A porta sem placa", path: "a-sociedade-dos-desejos/prologo.mp3", duration: 280 },
+        { id: "capitulo-01", label: "Capítulo 1 — O convite", path: "a-sociedade-dos-desejos/capitulo-01.mp3", duration: 1240 },
+        { id: "capitulo-02", label: "Capítulo 2 — A primeira noite", path: "a-sociedade-dos-desejos/capitulo-02.mp3", duration: 1226 },
+        { id: "capitulo-03", label: "Capítulo 3 — As máscaras", path: "a-sociedade-dos-desejos/capitulo-03.mp3", duration: 776 },
+        { id: "capitulo-04", label: "Capítulo 4 — O sedutor", path: "a-sociedade-dos-desejos/capitulo-04.mp3", duration: 1287 },
+        { id: "capitulo-05", label: "Capítulo 5 — O segredo de Cláudio", path: "a-sociedade-dos-desejos/capitulo-05.mp3", duration: 1114 },
+        { id: "capitulo-06", label: "Capítulo 6 — A pergunta", path: "a-sociedade-dos-desejos/capitulo-06.mp3", duration: 704 },
+        { id: "capitulo-07", label: "Capítulo 7 — O conflito", path: "a-sociedade-dos-desejos/capitulo-07.mp3", duration: 1163 },
+        { id: "capitulo-08", label: "Capítulo 8 — A verdade", path: "a-sociedade-dos-desejos/capitulo-08.mp3", duration: 678 },
+        { id: "capitulo-09", label: "Capítulo 9 — A escolha", path: "a-sociedade-dos-desejos/capitulo-09.mp3", duration: 1155 },
+        { id: "capitulo-10", label: "Capítulo 10 — O círculo aberto", path: "a-sociedade-dos-desejos/capitulo-10.mp3", duration: 721 },
+      ],
+    },
+  },
   { slug: "entre-quatro", title: "A Troca", author: "Milo Andrade", tagline: "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.", synopsis: "Após doze anos de casamento, Marcelo e Rafael percebem que a estabilidade já não basta para manter viva a paixão. Conhecem Henrique e Lucas, um casal aberto a novas experiências, e aceitam passar um fim de semana numa casa de campo em Bonito (PE), com um pacto de troca de parceiros e regras claras. Mas o coração desconhece as regras do desejo — e quando quatro homens se entregam a um fim de semana sem freios, quem garante que na segunda-feira cada um volta para a sua vida...?" },
   { slug: "amor-em-tempo-de-carnaval", title: "Amor em Tempo de Carnaval", author: "Luca Vasconcelos", tagline: "No carnaval, tudo é permitido. Até se apaixonar.", synopsis: "Caio, jornalista paulistano, chega ao Rio para viver o Carnaval pela primeira vez — e Enzo, dançarino baiano, veio só para a festa. Eles se encontram no meio de um bloco, se perdem na multidão, mas o destino insiste em colocá-los no mesmo caminho: na praia, na Lapa e, por fim, no alto de um carro alegórico na Sapucaí. Entre beijos e uma madrugada que muda tudo, os dois precisam decidir se um amor nascido no Carnaval sobrevive à Quarta-feira de Cinzas." },
   { slug: "colecionador-de-encontros", title: "Colecionador de Encontros", author: "Theo Lemos", tagline: "Ele colecionava encontros. Até aprender a ficar.", synopsis: "Eduardo, 49 anos, colecionava encontros — balada, sauna, festas, viagens — mas não sabia como construir uma história de amor. Durante um ano, ele escreve um diário sobre suas experiências afetivas e sexuais. Ao revisitar cada encontro, começa a compreender suas escolhas, seus desejos e sua dificuldade de criar vínculos. Uma narrativa confessional sobre liberdade sexual, envelhecimento, prazer e autoconhecimento — e sobre aprender, enfim, a ficar." },
