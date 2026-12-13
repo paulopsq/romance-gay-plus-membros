@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Romance Gay+ — Área de membros</title>
 <meta name="description" content="Área de membros do clube Romance Gay+: um romance novo toda semana, para ler online.">
-<link rel="stylesheet" href="styles.css?v=20261213a">
+<link rel="stylesheet" href="styles.css?v=20261213b">
 <script src="config.js"></script>
 <!-- Supabase JS v2 (UMD, versão fixada; arquivo real do pacote, sem .min.js gerado) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
@@ -119,7 +119,7 @@
       </div>
     </div>
     <div class="books-grid" id="books-grid"></div>
-    <p class="library-foot">A leitura é feita aqui dentro, com a sua conta: é só tocar em Ler agora no livro que você quer. Como nada é baixado para o aparelho, a leitura precisa de internet.</p>
+    <p class="library-foot">A leitura é feita aqui dentro, com a sua conta: é só tocar em Ler agora no livro que você quer. Nos livros com áudio, toque em Ouvir para escutar capítulo a capítulo. Como nada é baixado para o aparelho, a leitura e a escuta precisam de internet.</p>
   </section>
 
   <!-- ============ 3. LEITOR ============ -->
@@ -142,6 +142,56 @@
       <span class="reader-page" id="reader-zoom-label">100%</span>
       <button type="button" class="btn btn--ghost" id="btn-zoom-in" aria-label="Aumentar o zoom">A+</button>
     </div>
+  </section>
+
+  <!-- ============ 3b. PLAYER DE ÁUDIO (Ouvir) ============ -->
+  <section id="view-audio" class="view" aria-label="Player de áudio" hidden>
+    <button type="button" class="btn btn--ghost" id="btn-back-library-audio">← Voltar para a biblioteca</button>
+
+    <div class="audio-head">
+      <img class="audio-cover" id="audio-cover" src="" alt="">
+      <div class="audio-head-text">
+        <h1 class="page-title audio-title" id="audio-title"></h1>
+        <p class="page-sub audio-author" id="audio-author"></p>
+        <p class="audio-chapter-now" id="audio-chapter-now"></p>
+        <p class="audio-resume" id="audio-resume" hidden></p>
+      </div>
+    </div>
+
+    <p class="audio-status" id="audio-status" role="status" hidden></p>
+
+    <!-- Sem controles nativos e sem link de download: a escuta é online,
+         capítulo a capítulo, pela URL assinada temporária do bucket
+         privado. controlsList é só uma trava extra caso os controles
+         nativos apareçam em algum navegador. -->
+    <audio id="audio-element" preload="metadata" controlsList="nodownload"></audio>
+
+    <div class="audio-progress">
+      <span class="audio-time" id="audio-time-current">0:00</span>
+      <input type="range" id="audio-seek" min="0" max="1000" step="1" value="0"
+             aria-label="Progresso do capítulo">
+      <span class="audio-time" id="audio-time-duration">0:00</span>
+    </div>
+
+    <div class="audio-controls">
+      <button type="button" class="btn btn--ghost audio-skip" id="btn-audio-back15"
+              aria-label="Voltar 15 segundos">−15s</button>
+      <button type="button" class="btn btn--primary audio-play" id="btn-audio-play"
+              aria-label="Ouvir">▶ Ouvir</button>
+      <button type="button" class="btn btn--ghost audio-skip" id="btn-audio-fwd15"
+              aria-label="Avançar 15 segundos">+15s</button>
+    </div>
+
+    <div class="audio-speed" role="group" aria-label="Velocidade da narração">
+      <span class="audio-speed-label">Velocidade:</span>
+      <button type="button" class="btn btn--ghost audio-speed-btn is-active" data-speed="1">1×</button>
+      <button type="button" class="btn btn--ghost audio-speed-btn" data-speed="1.25">1,25×</button>
+      <button type="button" class="btn btn--ghost audio-speed-btn" data-speed="1.5">1,5×</button>
+    </div>
+
+    <h2 class="audio-chapters-title">Capítulos</h2>
+    <ol class="audio-chapters" id="audio-chapters"></ol>
+    <p class="library-foot">A escuta é feita aqui dentro, com a sua conta, capítulo a capítulo — nada é baixado para o aparelho, então precisa de internet. O player lembra onde você parou neste aparelho.</p>
   </section>
 
   <!-- ============ 4. PERFIL ============ -->
@@ -236,6 +286,6 @@
 
 </main>
 
-<script type="module" src="app.js?v=20261213a"></script>
+<script type="module" src="app.js?v=20261213b"></script>
 </body>
 </html>

@@ -4,6 +4,11 @@
 //
 // Contrato com o backend (outro agente):
 //   - Edge Functions: open-book (POST {slug} -> {url, title, author}),
+//     open-audio (POST {slug, chapter} -> {url, title, author}), que
+//     espelha o open-book para o bucket privado `audios`: confere a
+//     assinatura, valida slug+capítulo contra uma lista permitida no
+//     servidor (o caminho do arquivo NUNCA vem do cliente) e devolve a
+//     signed URL temporária daquele capítulo. Sem download no frontend.
 //     sync-mercadopago (POST -> {total, authorized, removed, syncedAt});
 //     admin-stats, admin-accounts e admin-subscribers são GET no backend
 //     (ver README). admin-subscribers devolve {sync, subscribers} — é a
@@ -69,6 +74,8 @@ const MSG_WRONG_CURRENT_PASSWORD = "A senha atual está incorreta.";
 const MSG_BOOK_LOAD_FAIL =
   "Não foi possível carregar o livro. Verifique sua conexão e tente de novo.";
 const MSG_PAGE_FAIL = "Não foi possível mostrar esta página.";
+const MSG_AUDIO_FAIL =
+  "Não foi possível carregar o áudio. Verifique sua conexão e tente de novo.";
 const MSG_NO_READINGS =
   "Ainda não houve leituras. O romance mais lido aparece aqui assim que os membros começarem a ler os livros.";
 const MSG_NO_PAID =
@@ -89,7 +96,33 @@ const CATALOG = [
   { slug: "do-odio-ao-desejo", title: "Do Ódio ao Desejo", author: "Luca Vasconcelos", tagline: "Odiava ele de dia. Desejava ele de noite.", synopsis: "De dia, eles não se suportam: trocam farpas, disputam tudo e fazem questão de deixar claro o quanto se odeiam. Mas quando a noite cai, o ódio dá lugar a um desejo impossível de esconder — e cada encontro vira uma batalha entre o orgulho e a vontade de se entregar." },
   { slug: "entre-dois-espelhos", title: "Entre Dois Espelhos", author: "Hugo Barros", tagline: "Um amor que desafia todas as convenções.", synopsis: "Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos." },
   { slug: "entre-o-vento-e-o-mar", title: "Entre o Vento e o Mar", author: "Dante Ribeiro", tagline: "O vento traz. O mar leva.", synopsis: "Ethan, engenheiro americano de 38 anos, chega a Touros para trabalhar no parque eólico — e conhece Davi, dono de um bar na praia. Entre o vento das turbinas e o mar, os dois vivem um amor intenso e carnal — mas o prazo acaba, Ethan tem que voltar para os Estados Unidos, e lá uma surpresa o espera." },
-  { slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir." },
+  {
+    slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir.",
+    // Primeiro livro com áudio (aprovado por Paulo em 13/12/2026).
+    // Para dar áudio a outro livro, basta acrescentar um objeto `audio`
+    // igual a este na entrada dele do CATALOG (e subir os MP3s no bucket
+    // privado `audios`, no caminho <slug>/<arquivo>.mp3, liberando o
+    // slug+capítulos na Edge Function open-audio). `duration` é em
+    // segundos, só para exibição antes de o áudio carregar; `path` é o
+    // caminho dentro do bucket (referência — quem monta a signed URL é
+    // o servidor, a partir de slug+chapter).
+    audio: {
+      bucket: "audios",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A maré", path: "mare-de-desejo/prologo.mp3", duration: 393 },
+        { id: "capitulo-01", label: "Capítulo 1 — A chegada", path: "mare-de-desejo/capitulo-01.mp3", duration: 988 },
+        { id: "capitulo-02", label: "Capítulo 2 — O nativo", path: "mare-de-desejo/capitulo-02.mp3", duration: 1051 },
+        { id: "capitulo-03", label: "Capítulo 3 — A maré sobe", path: "mare-de-desejo/capitulo-03.mp3", duration: 1016 },
+        { id: "capitulo-04", label: "Capítulo 4 — O primeiro beijo", path: "mare-de-desejo/capitulo-04.mp3", duration: 1001 },
+        { id: "capitulo-05", label: "Capítulo 5 — O caso secreto", path: "mare-de-desejo/capitulo-05.mp3", duration: 976 },
+        { id: "capitulo-06", label: "Capítulo 6 — Ela percebe", path: "mare-de-desejo/capitulo-06.mp3", duration: 1015 },
+        { id: "capitulo-07", label: "Capítulo 7 — O passado do Boto", path: "mare-de-desejo/capitulo-07.mp3", duration: 935 },
+        { id: "capitulo-08", label: "Capítulo 8 — A confissão", path: "mare-de-desejo/capitulo-08.mp3", duration: 1004 },
+        { id: "capitulo-09", label: "Capítulo 9 — A partida", path: "mare-de-desejo/capitulo-09.mp3", duration: 1034 },
+        { id: "capitulo-10", label: "Capítulo 10 — Vida nova", path: "mare-de-desejo/capitulo-10.mp3", duration: 1025 },
+      ],
+    },
+  },
   { slug: "naufragos-do-destino", title: "Náufragos do Destino", author: "Dante Ribeiro", tagline: "Quando o mundo desaparece, o amor se torna a única esperança.", synopsis: "O iate afunda no meio do oceano, e Gabriel e Rafael acordam sozinhos numa ilha deserta, sem sinal, sem resgate e sem ninguém além um do outro. Entre a luta para sobreviver e as noites sob as estrelas, o medo dá lugar a um desejo que nenhum dos dois consegue mais esconder — e a ilha vira o único mundo onde esse amor pode existir." },
   { slug: "nosso-segredo", title: "Nosso Segredo", author: "Milo Andrade", tagline: "Três homens. Um amor escondido. Uma verdade impossível de silenciar.", synopsis: "Victor, 38, empresário influente, e Daniel, 34, advogado bem-sucedido, estão juntos há quatro anos — até conhecerem Nicolas, 28, modelo fotográfico determinado a viver sem esconder os sentimentos, e a atração virar uma conexão intensa entre os três. Longe dos olhares da sociedade, constroem um universo particular onde podem amar livremente. Mas um amor vivido às escondidas pode continuar escondido para sempre…?" },
   { slug: "o-amor-que-eu-escondia", title: "O Amor que Eu Escondia", author: "Luca Vasconcelos", tagline: "O primeiro amor não se escolhe. Ele chega — e muda tudo.", synopsis: "Matheus, 19 anos, nunca namorou e nunca entendeu o que sentia — até perceber que o que sente pelo melhor amigo, Pedro, não é só amizade. Entre a descoberta da própria sexualidade, o medo da família evangélica e a primeira balada, os dois precisam decidir se o amor que escondiam pode, enfim, viver às claras." },
@@ -129,9 +162,20 @@ let readerNumPages = 0;
 let readerLoading = false;
 let readerZoom = 1; // 1 = 100%; passos de 0,25, de 75% a 300%
 
+// ---- Estado do player de áudio ----
+let audioBook = null; // livro aberto no player (entrada de `books`)
+let audioChapterIndex = 0;
+let audioLoadedChapterId = null; // capítulo cuja signed URL está no <audio>
+let audioPendingStart = 0; // segundo para retomar quando o capítulo carregar
+let audioLoading = false;
+let audioSeeking = false; // usuário arrastando a barra de progresso
+let audioLastRenewAt = 0; // trava contra loop de renovação de URL expirada
+let audioFinished = false; // terminou o livro: não regravar o progresso limpo
+let audioWantPlay = false; // intenção de tocar (para retomar após renovar a URL)
+
 // ---- Atalhos de DOM ----
 const $ = (id) => document.getElementById(id);
-const views = ["auth", "library", "reader", "profile", "admin"];
+const views = ["auth", "library", "reader", "audio", "profile", "admin"];
 
 function showView(name) {
   for (const v of views) $("view-" + v).hidden = v !== name;
@@ -284,6 +328,7 @@ async function enterApp() {
 }
 
 async function handleSessionExpired() {
+  pauseAudio();
   await supabase.auth.signOut().catch(() => {});
   currentUser = null;
   currentProfile = null;
@@ -388,6 +433,7 @@ $("form-login").addEventListener("submit", async (e) => {
 
 // ---- Logout / navegação ----
 $("btn-logout").addEventListener("click", async () => {
+  pauseAudio();
   await supabase.auth.signOut();
   currentUser = null;
   currentProfile = null;
@@ -397,11 +443,15 @@ $("btn-logout").addEventListener("click", async () => {
 });
 $("brand-home").addEventListener("click", (e) => {
   e.preventDefault();
-  if (currentUser) showView("library");
+  if (currentUser) {
+    pauseAudio();
+    showView("library");
+  }
 });
 document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
   b.addEventListener("click", () => {
     const target = b.dataset.nav;
+    pauseAudio();
     if (target === "profile") loadProfileView();
     if (target === "admin") loadAdmin();
     showView(target);
@@ -434,7 +484,8 @@ async function loadBooks() {
     return row ? { ...b, ...row } : { ...b, files_ready: false };
   });
   $("library-count").textContent =
-    `${books.length} romances inclusos na sua assinatura — leitura online`;
+    `${books.length} romances inclusos na sua assinatura — leitura online` +
+    (books.some((b) => hasAudio(b)) ? " e áudio nos livros marcados" : "");
   renderBooks();
 }
 
@@ -444,21 +495,29 @@ function renderBooks() {
   for (const b of books) {
     const card = document.createElement("article");
     card.className = "book-card";
+    const audio = hasAudio(b);
     card.innerHTML = `
       <img src="assets/capa-${escapeHtml(b.slug)}.jpg" alt="Capa do romance ${escapeHtml(b.title)}" loading="lazy">
       <div class="book-body">
         <h3>${escapeHtml(b.title)}</h3>
         <p class="book-author">${escapeHtml(b.author)}</p>
+        ${audio ? `<p class="book-audio-badge">🎧 Com áudio — ${b.audio.chapters.length} capítulos</p>` : ""}
         <p class="book-tagline">${escapeHtml(b.tagline || "")}</p>
         <p class="book-synopsis">${escapeHtml(b.synopsis || "")}</p>
-        ${b.files_ready
-          ? `<button type="button" class="btn btn--primary" data-read="${escapeHtml(b.slug)}">Ler agora</button>`
+        ${b.files_ready || audio
+          ? `<div class="book-actions">
+               ${b.files_ready ? `<button type="button" class="btn btn--primary" data-read="${escapeHtml(b.slug)}">Ler agora</button>` : ""}
+               ${audio ? `<button type="button" class="btn btn--listen" data-listen="${escapeHtml(b.slug)}">▶ Ouvir</button>` : ""}
+             </div>`
           : `<p class="book-not-ready">Livro em preparação — volte em alguns minutos.</p>`}
       </div>`;
     grid.appendChild(card);
   }
   grid.querySelectorAll("[data-read]").forEach((btn) => {
     btn.addEventListener("click", () => openBook(btn.dataset.read));
+  });
+  grid.querySelectorAll("[data-listen]").forEach((btn) => {
+    btn.addEventListener("click", () => openAudio(btn.dataset.listen));
   });
 }
 
@@ -480,6 +539,7 @@ function closeReader() {
 async function openBook(slug) {
   const book = books.find((b) => b.slug === slug);
   if (!book) return;
+  pauseAudio();
   closeReader();
   $("reader-title").textContent = book.title;
   $("reader-author").textContent = book.author;
@@ -598,6 +658,472 @@ window.addEventListener("resize", () => {
     resizeTimer = setTimeout(renderReaderPage, 200);
   }
 });
+
+// ---- Player de áudio ("Ouvir", capítulo a capítulo, sem download) ----
+//
+// Mesmo mecanismo dos livros: a signed URL temporária de cada capítulo
+// vem da Edge Function open-audio (POST {slug, chapter} -> {url}), que
+// confere a assinatura no servidor antes de assinar o objeto do bucket
+// privado `audios`. O frontend nunca monta caminho de arquivo nem
+// oferece download: só toca a URL recebida no <audio> com controles
+// próprios. A URL é pedida sob demanda (ao dar play / trocar de
+// capítulo) e renovada uma vez se expirar no meio da escuta.
+
+function hasAudio(book) {
+  return Boolean(book?.audio?.chapters?.length);
+}
+
+function fmtDuration(seconds) {
+  const total = Math.max(0, Math.floor(Number(seconds) || 0));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const mm = h > 0 ? String(m).padStart(2, "0") : String(m);
+  const ss = String(s).padStart(2, "0");
+  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+
+function audioEl() {
+  return $("audio-element");
+}
+
+function audioChapters() {
+  return audioBook?.audio?.chapters || [];
+}
+
+function currentChapter() {
+  return audioChapters()[audioChapterIndex] || null;
+}
+
+// Onde parou: localStorage por usuário + livro, neste aparelho.
+function audioProgressKey(slug) {
+  return `rgplus_audio_progress:${currentUser?.id || "anon"}:${slug}`;
+}
+
+function loadAudioProgress(book) {
+  const fallback = { chapterIndex: 0, time: 0, speed: 1 };
+  try {
+    const raw = localStorage.getItem(audioProgressKey(book.slug));
+    if (!raw) return fallback;
+    const saved = JSON.parse(raw);
+    const chapters = book.audio.chapters;
+    let idx = chapters.findIndex((c) => c.id === saved.chapterId);
+    if (idx < 0) idx = Math.min(Math.max(Number(saved.chapterIndex) || 0, 0), chapters.length - 1);
+    const duration = chapters[idx].duration || 0;
+    const time = Math.min(Math.max(Number(saved.time) || 0, 0), duration);
+    const speed = [1, 1.25, 1.5].includes(Number(saved.speed)) ? Number(saved.speed) : 1;
+    // Parou colado no fim do capítulo: recomeça o capítulo do início
+    // (o avanço automático já cuidou de quem ouviu até o fim).
+    return { chapterIndex: idx, time: duration && time > duration - 3 ? 0 : time, speed };
+  } catch {
+    return fallback;
+  }
+}
+
+function saveAudioProgress() {
+  if (!audioBook || !currentChapter() || audioFinished) return;
+  const el = audioEl();
+  const loaded = audioLoadedChapterId === currentChapter().id;
+  const time = loaded && Number.isFinite(el.currentTime) ? el.currentTime : audioPendingStart;
+  try {
+    localStorage.setItem(
+      audioProgressKey(audioBook.slug),
+      JSON.stringify({
+        chapterId: currentChapter().id,
+        chapterIndex: audioChapterIndex,
+        time: Math.floor(time || 0),
+        speed: el.playbackRate || 1,
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+  } catch {
+    // localStorage cheio/indisponível: a escuta segue, só não lembra.
+  }
+}
+
+function clearAudioProgress(book) {
+  try {
+    localStorage.removeItem(audioProgressKey(book.slug));
+  } catch {
+    // idem acima
+  }
+}
+
+function setAudioStatus(message) {
+  const box = $("audio-status");
+  box.textContent = message || "";
+  box.hidden = !message;
+}
+
+function updatePlayButton() {
+  const el = audioEl();
+  const playing = el && !el.paused && !el.ended;
+  const btn = $("btn-audio-play");
+  btn.textContent = audioLoading ? "Carregando…" : playing ? "❚❚ Pausar" : "▶ Ouvir";
+  btn.setAttribute("aria-label", playing ? "Pausar" : "Ouvir");
+  btn.disabled = audioLoading;
+}
+
+function updateSpeedButtons() {
+  const rate = audioEl().playbackRate || 1;
+  document.querySelectorAll(".audio-speed-btn").forEach((b) => {
+    b.classList.toggle("is-active", Number(b.dataset.speed) === rate);
+  });
+}
+
+function chapterDuration(chapter) {
+  const el = audioEl();
+  if (
+    chapter &&
+    audioLoadedChapterId === chapter.id &&
+    Number.isFinite(el.duration) &&
+    el.duration > 0
+  ) {
+    return el.duration;
+  }
+  return chapter?.duration || 0;
+}
+
+function updateProgressUI() {
+  const chapter = currentChapter();
+  if (!chapter) return;
+  const el = audioEl();
+  const loaded = audioLoadedChapterId === chapter.id;
+  const duration = chapterDuration(chapter);
+  const current = loaded && Number.isFinite(el.currentTime) ? el.currentTime : audioPendingStart;
+  $("audio-time-current").textContent = fmtDuration(current);
+  $("audio-time-duration").textContent = fmtDuration(duration);
+  if (!audioSeeking) {
+    $("audio-seek").value = duration > 0 ? String(Math.round((current / duration) * 1000)) : "0";
+  }
+  $("audio-chapter-now").textContent = chapter.label;
+}
+
+function renderChapterList() {
+  const list = $("audio-chapters");
+  list.innerHTML = "";
+  const el = audioEl();
+  const playing = el && !el.paused && !el.ended;
+  audioChapters().forEach((chapter, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "audio-chapter" + (i === audioChapterIndex ? " is-active" : "");
+    btn.innerHTML =
+      `<span class="audio-chapter-label">${i === audioChapterIndex ? (playing ? "❚❚ " : "▶ ") : ""}${escapeHtml(chapter.label)}</span>` +
+      `<span class="audio-chapter-duration">${fmtDuration(chapter.duration)}</span>`;
+    btn.addEventListener("click", () => {
+      if (i === audioChapterIndex && audioLoadedChapterId === chapter.id) {
+        toggleAudio(); // mesmo capítulo: pausa/continua de onde está
+      } else if (i === audioChapterIndex) {
+        playAudio(); // capítulo retomado, ainda sem URL: continua de onde parou
+      } else {
+        selectChapter(i, { startAt: 0, autoplay: true });
+      }
+    });
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+}
+
+function updateMediaSession() {
+  try {
+    if (!("mediaSession" in navigator) || !audioBook || !currentChapter()) return;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: `${currentChapter().label} — ${audioBook.title}`,
+      artist: audioBook.author,
+      album: "Romance Gay+",
+      artwork: [{ src: `assets/capa-${audioBook.slug}.jpg`, type: "image/jpeg" }],
+    });
+    navigator.mediaSession.setActionHandler("play", () => playAudio());
+    navigator.mediaSession.setActionHandler("pause", () => pauseAudio());
+    navigator.mediaSession.setActionHandler("seekbackward", () => skipAudio(-15));
+    navigator.mediaSession.setActionHandler("seekforward", () => skipAudio(15));
+  } catch {
+    // Media Session é enfeite (tela bloqueada); sem ela, o player segue.
+  }
+}
+
+async function fetchChapterUrl(chapter) {
+  const res = await callFunction("open-audio", {
+    method: "POST",
+    body: { slug: audioBook.slug, chapter: chapter.id },
+  });
+  if (!res.url) throw new Error(MSG_AUDIO_FAIL);
+  return res.url;
+}
+
+// Pede a signed URL do capítulo atual se ainda não estiver carregada.
+async function ensureChapterLoaded() {
+  const chapter = currentChapter();
+  if (!chapter) throw new Error(MSG_AUDIO_FAIL);
+  if (audioLoadedChapterId === chapter.id && audioEl().src) return;
+  const url = await fetchChapterUrl(chapter);
+  const el = audioEl();
+  const rate = el.playbackRate || 1;
+  el.src = url;
+  el.playbackRate = rate;
+  audioLoadedChapterId = chapter.id;
+  // audioPendingStart é aplicado no evento loadedmetadata.
+}
+
+function audioErrorMessage(err) {
+  const msg = err?.message || "";
+  if (
+    msg.startsWith("Este livro ainda está sendo preparado") ||
+    msg.startsWith("Sua assinatura não está ativa") ||
+    msg.startsWith("Este áudio ainda está sendo preparado")
+  ) {
+    return msg;
+  }
+  return MSG_AUDIO_FAIL;
+}
+
+async function playAudio() {
+  if (!audioBook || audioLoading) return;
+  audioFinished = false;
+  audioWantPlay = true;
+  setAudioStatus(null);
+  audioLoading = true;
+  updatePlayButton();
+  try {
+    await ensureChapterLoaded();
+    await audioEl().play();
+  } catch (err) {
+    if (err?.message === MSG_SESSION_EXPIRED) {
+      setAudioStatus(MSG_SESSION_EXPIRED);
+      handleSessionExpired();
+    } else if (err?.name !== "AbortError") {
+      // AbortError = play interrompido por pausa/troca de capítulo: normal.
+      setAudioStatus(audioErrorMessage(err));
+    }
+  } finally {
+    audioLoading = false;
+    updatePlayButton();
+    renderChapterList();
+  }
+}
+
+function pauseAudio() {
+  audioWantPlay = false;
+  const el = audioEl();
+  if (el && !el.paused) el.pause();
+  saveAudioProgress();
+  if (audioBook) {
+    updatePlayButton();
+    renderChapterList();
+  }
+}
+
+function toggleAudio() {
+  const el = audioEl();
+  if (el && !el.paused && !el.ended) pauseAudio();
+  else playAudio();
+}
+
+function skipAudio(deltaSeconds) {
+  const chapter = currentChapter();
+  if (!chapter) return;
+  const el = audioEl();
+  const duration = chapterDuration(chapter);
+  if (audioLoadedChapterId === chapter.id && Number.isFinite(el.currentTime)) {
+    el.currentTime = Math.min(Math.max(el.currentTime + deltaSeconds, 0), duration || el.currentTime + deltaSeconds);
+  } else {
+    audioPendingStart = Math.min(Math.max(audioPendingStart + deltaSeconds, 0), duration || audioPendingStart);
+  }
+  updateProgressUI();
+  saveAudioProgress();
+}
+
+async function selectChapter(index, { startAt = 0, autoplay = false } = {}) {
+  const chapters = audioChapters();
+  if (!chapters.length) return;
+  audioFinished = false;
+  audioChapterIndex = Math.min(Math.max(index, 0), chapters.length - 1);
+  audioPendingStart = Math.max(0, startAt || 0);
+  if (audioLoadedChapterId !== currentChapter().id) {
+    // Outro capítulo: solta a URL anterior (pode até já ter expirado);
+    // a nova só é pedida no play, sob demanda.
+    const el = audioEl();
+    const rate = el.playbackRate || 1;
+    el.pause();
+    el.removeAttribute("src");
+    el.load();
+    el.playbackRate = rate; // trocar o src zera a velocidade em alguns navegadores
+    audioLoadedChapterId = null;
+  }
+  setAudioStatus(null);
+  updateProgressUI();
+  updatePlayButton();
+  renderChapterList();
+  updateMediaSession();
+  saveAudioProgress();
+  if (autoplay) await playAudio();
+}
+
+function openAudio(slug) {
+  const book = books.find((b) => b.slug === slug);
+  if (!book || !hasAudio(book)) return;
+  closeReader();
+  const sameBook = audioBook?.slug === slug;
+  audioBook = book;
+  $("audio-cover").src = `assets/capa-${book.slug}.jpg`;
+  $("audio-cover").alt = `Capa do romance ${book.title}`;
+  $("audio-title").textContent = book.title;
+  $("audio-author").textContent = book.author;
+  showView("audio");
+
+  if (sameBook && audioLoadedChapterId) {
+    // Já estava neste livro: mantém capítulo/posição atuais.
+    $("audio-resume").hidden = true;
+    updateProgressUI();
+    updatePlayButton();
+    renderChapterList();
+    return;
+  }
+
+  const saved = loadAudioProgress(book);
+  audioEl().playbackRate = saved.speed;
+  updateSpeedButtons();
+  const resume = $("audio-resume");
+  if (saved.chapterIndex > 0 || saved.time > 5) {
+    resume.textContent =
+      `Você parou em ${book.audio.chapters[saved.chapterIndex].label}, ` +
+      `aos ${fmtDuration(saved.time)}. Toque em Ouvir para continuar de onde parou.`;
+    resume.hidden = false;
+  } else {
+    resume.hidden = true;
+  }
+  selectChapter(saved.chapterIndex, { startAt: saved.time, autoplay: false });
+}
+
+// URL assinada expirada no meio da escuta: pede outra e volta ao mesmo
+// ponto. Trava de 15 s entre renovações para não entrar em loop se o
+// problema for outro (sem internet, arquivo ausente etc.).
+async function renewExpiredUrl() {
+  const chapter = currentChapter();
+  if (!audioBook || !chapter || !audioLoadedChapterId) return;
+  const now = Date.now();
+  if (now - audioLastRenewAt < 15000) {
+    setAudioStatus(MSG_AUDIO_FAIL);
+    return;
+  }
+  audioLastRenewAt = now;
+  const el = audioEl();
+  const position = Number.isFinite(el.currentTime) && el.currentTime > 0
+    ? el.currentTime
+    : audioPendingStart;
+  audioLoadedChapterId = null;
+  audioPendingStart = position;
+  setAudioStatus("Reconectando o áudio…");
+  try {
+    await ensureChapterLoaded();
+    setAudioStatus(null);
+    if (audioWantPlay) await el.play();
+  } catch (err) {
+    if (err?.message === MSG_SESSION_EXPIRED) {
+      setAudioStatus(MSG_SESSION_EXPIRED);
+      handleSessionExpired();
+    } else {
+      setAudioStatus(audioErrorMessage(err));
+    }
+  } finally {
+    updatePlayButton();
+    renderChapterList();
+  }
+}
+
+$("btn-back-library-audio").addEventListener("click", () => {
+  pauseAudio();
+  showView("library");
+});
+$("btn-audio-play").addEventListener("click", toggleAudio);
+$("btn-audio-back15").addEventListener("click", () => skipAudio(-15));
+$("btn-audio-fwd15").addEventListener("click", () => skipAudio(15));
+document.querySelectorAll(".audio-speed-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    audioEl().playbackRate = Number(b.dataset.speed) || 1;
+    updateSpeedButtons();
+    saveAudioProgress();
+  });
+});
+$("audio-element").addEventListener("contextmenu", (e) => e.preventDefault());
+
+let audioLastSaveAt = 0;
+audioEl().addEventListener("timeupdate", () => {
+  updateProgressUI();
+  const now = Date.now();
+  if (now - audioLastSaveAt > 5000) {
+    audioLastSaveAt = now;
+    saveAudioProgress();
+  }
+});
+audioEl().addEventListener("loadedmetadata", () => {
+  const el = audioEl();
+  if (audioPendingStart > 0 && Number.isFinite(el.duration)) {
+    el.currentTime = Math.min(audioPendingStart, Math.max(el.duration - 1, 0));
+  }
+  audioPendingStart = 0;
+  updateProgressUI();
+});
+audioEl().addEventListener("play", () => {
+  $("audio-resume").hidden = true;
+  updatePlayButton();
+  renderChapterList();
+});
+audioEl().addEventListener("pause", () => {
+  saveAudioProgress();
+  updatePlayButton();
+  renderChapterList();
+});
+audioEl().addEventListener("ended", () => {
+  audioWantPlay = false;
+  const chapters = audioChapters();
+  if (audioChapterIndex < chapters.length - 1) {
+    selectChapter(audioChapterIndex + 1, { startAt: 0, autoplay: true });
+  } else {
+    // Terminou o livro: limpa a memória para a próxima escuta começar
+    // do Prólogo.
+    audioFinished = true;
+    if (audioBook) clearAudioProgress(audioBook);
+    audioPendingStart = 0;
+    setAudioStatus("Você terminou este romance em áudio. 💗");
+    updateProgressUI();
+    updatePlayButton();
+    renderChapterList();
+  }
+});
+audioEl().addEventListener("error", () => {
+  if (audioLoadedChapterId) renewExpiredUrl();
+});
+
+// Barra de progresso: arrastar mostra o tempo; soltar pula para lá.
+$("audio-seek").addEventListener("input", (e) => {
+  audioSeeking = true;
+  const chapter = currentChapter();
+  const duration = chapterDuration(chapter);
+  $("audio-time-current").textContent = fmtDuration((Number(e.target.value) / 1000) * duration);
+});
+$("audio-seek").addEventListener("change", (e) => {
+  audioSeeking = false;
+  const chapter = currentChapter();
+  if (!chapter) return;
+  const duration = chapterDuration(chapter);
+  const target = (Number(e.target.value) / 1000) * duration;
+  const el = audioEl();
+  if (audioLoadedChapterId === chapter.id) {
+    el.currentTime = target;
+  } else {
+    audioPendingStart = target;
+  }
+  updateProgressUI();
+  saveAudioProgress();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) saveAudioProgress();
+});
+window.addEventListener("beforeunload", saveAudioProgress);
 
 // ---- Perfil ----
 function loadProfileView() {
