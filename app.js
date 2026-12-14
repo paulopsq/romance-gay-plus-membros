@@ -153,7 +153,30 @@ const CATALOG = [
       ],
     },
   },
-  { slug: "entre-quatro", title: "A Troca", author: "Milo Andrade", tagline: "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.", synopsis: "Após doze anos de casamento, Marcelo e Rafael percebem que a estabilidade já não basta para manter viva a paixão. Conhecem Henrique e Lucas, um casal aberto a novas experiências, e aceitam passar um fim de semana numa casa de campo em Bonito (PE), com um pacto de troca de parceiros e regras claras. Mas o coração desconhece as regras do desejo — e quando quatro homens se entregam a um fim de semana sem freios, quem garante que na segunda-feira cada um volta para a sua vida...?" },
+  {
+    slug: "entre-quatro", title: "A Troca", author: "Milo Andrade", tagline: "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.", synopsis: "Após doze anos de casamento, Marcelo e Rafael percebem que a estabilidade já não basta para manter viva a paixão. Conhecem Henrique e Lucas, um casal aberto a novas experiências, e aceitam passar um fim de semana numa casa de campo em Bonito (PE), com um pacto de troca de parceiros e regras claras. Mas o coração desconhece as regras do desejo — e quando quatro homens se entregam a um fim de semana sem freios, quem garante que na segunda-feira cada um volta para a sua vida...?",
+    // Áudio aprovado por Paulo em 13/12/2026 (voz romântica 1,
+    // mesmo padrão de Maré de Desejo abaixo). Publicação preparada
+    // em 13/12/2026: só A Troca cabe no espaço gratuito restante do
+    // Supabase; Amor em Tempo de Carnaval e Colecionador de
+    // Encontros ficam narrados e guardados (decisão de Paulo).
+    audio: {
+      bucket: "audios",
+      chapters: [
+        { id: "prologo", label: "Prólogo — Doze anos", path: "entre-quatro/prologo.mp3", duration: 355 },
+        { id: "capitulo-01", label: "Capítulo 1 — A rotina", path: "entre-quatro/capitulo-01.mp3", duration: 1082 },
+        { id: "capitulo-02", label: "Capítulo 2 — O encontro", path: "entre-quatro/capitulo-02.mp3", duration: 1201 },
+        { id: "capitulo-03", label: "Capítulo 3 — A atração", path: "entre-quatro/capitulo-03.mp3", duration: 1429 },
+        { id: "capitulo-04", label: "Capítulo 4 — O pacto", path: "entre-quatro/capitulo-04.mp3", duration: 1370 },
+        { id: "capitulo-05", label: "Capítulo 5 — A chegada a Bonito", path: "entre-quatro/capitulo-05.mp3", duration: 1218 },
+        { id: "capitulo-06", label: "Capítulo 6 — A primeira noite", path: "entre-quatro/capitulo-06.mp3", duration: 1126 },
+        { id: "capitulo-07", label: "Capítulo 7 — Além do corpo", path: "entre-quatro/capitulo-07.mp3", duration: 1261 },
+        { id: "capitulo-08", label: "Capítulo 8 — O segredo", path: "entre-quatro/capitulo-08.mp3", duration: 1234 },
+        { id: "capitulo-09", label: "Capítulo 9 — O ciúme", path: "entre-quatro/capitulo-09.mp3", duration: 1106 },
+        { id: "capitulo-10", label: "Capítulo 10 — Até onde ir", path: "entre-quatro/capitulo-10.mp3", duration: 1064 },
+      ],
+    },
+  },
   { slug: "amor-em-tempo-de-carnaval", title: "Amor em Tempo de Carnaval", author: "Luca Vasconcelos", tagline: "No carnaval, tudo é permitido. Até se apaixonar.", synopsis: "Caio, jornalista paulistano, chega ao Rio para viver o Carnaval pela primeira vez — e Enzo, dançarino baiano, veio só para a festa. Eles se encontram no meio de um bloco, se perdem na multidão, mas o destino insiste em colocá-los no mesmo caminho: na praia, na Lapa e, por fim, no alto de um carro alegórico na Sapucaí. Entre beijos e uma madrugada que muda tudo, os dois precisam decidir se um amor nascido no Carnaval sobrevive à Quarta-feira de Cinzas." },
   { slug: "colecionador-de-encontros", title: "Colecionador de Encontros", author: "Theo Lemos", tagline: "Ele colecionava encontros. Até aprender a ficar.", synopsis: "Eduardo, 49 anos, colecionava encontros — balada, sauna, festas, viagens — mas não sabia como construir uma história de amor. Durante um ano, ele escreve um diário sobre suas experiências afetivas e sexuais. Ao revisitar cada encontro, começa a compreender suas escolhas, seus desejos e sua dificuldade de criar vínculos. Uma narrativa confessional sobre liberdade sexual, envelhecimento, prazer e autoconhecimento — e sobre aprender, enfim, a ficar." },
   { slug: "desejo-proibido", title: "Desejo Proibido", author: "Theo Lemos", tagline: "O desejo não escolhe hora, lugar — nem estado civil.", synopsis: "Rodrigo, 38 anos, engenheiro civil casado e pai de dois filhos, tinha a vida que todos invejavam — até o novo vizinho, Thiago, 36, personal trainer, se mudar para o apartamento ao lado, num condomínio em Barreirinhas, no Maranhão. Entre treinos na academia, olhares na piscina e noites roubadas, os dois descobrem um desejo que não pede permissão. Com brigas, traição e a dor dos filhos no caminho, eles precisam decidir: viver a mentira ou lutar pelo amor que os une." },
