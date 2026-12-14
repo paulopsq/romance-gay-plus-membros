@@ -184,7 +184,7 @@ const CATALOG = [
   { slug: "entre-dois-espelhos", title: "Entre Dois Espelhos", author: "Hugo Barros", tagline: "Um amor que desafia todas as convenções.", synopsis: "Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos." },
   { slug: "entre-o-vento-e-o-mar", title: "Entre o Vento e o Mar", author: "Dante Ribeiro", tagline: "O vento traz. O mar leva.", synopsis: "Ethan, engenheiro americano de 38 anos, chega a Touros para trabalhar no parque eólico — e conhece Davi, dono de um bar na praia. Entre o vento das turbinas e o mar, os dois vivem um amor intenso e carnal — mas o prazo acaba, Ethan tem que voltar para os Estados Unidos, e lá uma surpresa o espera." },
   {
-    slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir.",
+    slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech, de São Paulo, e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir.",
     // Primeiro livro com áudio (aprovado por Paulo em 13/12/2026).
     // Para dar áudio a outro livro, basta acrescentar um objeto `audio`
     // igual a este na entrada dele do CATALOG (e subir os MP3s no bucket
@@ -196,17 +196,17 @@ const CATALOG = [
     audio: {
       bucket: "audios",
       chapters: [
-        { id: "prologo", label: "Prólogo — A maré", path: "mare-de-desejo/prologo.mp3", duration: 393 },
-        { id: "capitulo-01", label: "Capítulo 1 — A chegada", path: "mare-de-desejo/capitulo-01.mp3", duration: 988 },
-        { id: "capitulo-02", label: "Capítulo 2 — O nativo", path: "mare-de-desejo/capitulo-02.mp3", duration: 1051 },
-        { id: "capitulo-03", label: "Capítulo 3 — A maré sobe", path: "mare-de-desejo/capitulo-03.mp3", duration: 1016 },
-        { id: "capitulo-04", label: "Capítulo 4 — O primeiro beijo", path: "mare-de-desejo/capitulo-04.mp3", duration: 1001 },
-        { id: "capitulo-05", label: "Capítulo 5 — O caso secreto", path: "mare-de-desejo/capitulo-05.mp3", duration: 976 },
-        { id: "capitulo-06", label: "Capítulo 6 — Ela percebe", path: "mare-de-desejo/capitulo-06.mp3", duration: 1015 },
-        { id: "capitulo-07", label: "Capítulo 7 — O passado do Boto", path: "mare-de-desejo/capitulo-07.mp3", duration: 935 },
-        { id: "capitulo-08", label: "Capítulo 8 — A confissão", path: "mare-de-desejo/capitulo-08.mp3", duration: 1004 },
-        { id: "capitulo-09", label: "Capítulo 9 — A partida", path: "mare-de-desejo/capitulo-09.mp3", duration: 1034 },
-        { id: "capitulo-10", label: "Capítulo 10 — Vida nova", path: "mare-de-desejo/capitulo-10.mp3", duration: 1025 },
+        { id: "prologo", label: "Prólogo — A maré", path: "mare-de-desejo/prologo.mp3", duration: 399 },
+        { id: "capitulo-01", label: "Capítulo 1 — A chegada", path: "mare-de-desejo/capitulo-01.mp3", duration: 993 },
+        { id: "capitulo-02", label: "Capítulo 2 — O nativo", path: "mare-de-desejo/capitulo-02.mp3", duration: 1048 },
+        { id: "capitulo-03", label: "Capítulo 3 — A maré sobe", path: "mare-de-desejo/capitulo-03.mp3", duration: 1027 },
+        { id: "capitulo-04", label: "Capítulo 4 — O primeiro beijo", path: "mare-de-desejo/capitulo-04.mp3", duration: 1004 },
+        { id: "capitulo-05", label: "Capítulo 5 — O caso secreto", path: "mare-de-desejo/capitulo-05.mp3", duration: 979 },
+        { id: "capitulo-06", label: "Capítulo 6 — Ela percebe", path: "mare-de-desejo/capitulo-06.mp3", duration: 1009 },
+        { id: "capitulo-07", label: "Capítulo 7 — O passado do Boto", path: "mare-de-desejo/capitulo-07.mp3", duration: 924 },
+        { id: "capitulo-08", label: "Capítulo 8 — A confissão", path: "mare-de-desejo/capitulo-08.mp3", duration: 1007 },
+        { id: "capitulo-09", label: "Capítulo 9 — A partida", path: "mare-de-desejo/capitulo-09.mp3", duration: 1050 },
+        { id: "capitulo-10", label: "Capítulo 10 — Vida nova", path: "mare-de-desejo/capitulo-10.mp3", duration: 1026 },
       ],
     },
   },
