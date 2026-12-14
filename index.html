@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Romance Gay+ — Área de membros</title>
 <meta name="description" content="Área de membros do clube Romance Gay+: um romance novo toda semana, para ler online.">
-<link rel="stylesheet" href="styles.css?v=20261214a">
+<link rel="stylesheet" href="styles.css?v=20261214b">
 <script src="config.js"></script>
 <!-- Supabase JS v2 (UMD, versão fixada; arquivo real do pacote, sem .min.js gerado) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
@@ -167,8 +167,9 @@
     <p class="audio-status" id="audio-status" role="status" hidden></p>
 
     <!-- Sem controles nativos e sem link de download: a escuta é online,
-         capítulo a capítulo, pela URL assinada temporária do bucket
-         privado. controlsList é só uma trava extra caso os controles
+         capítulo a capítulo, pela URL assinada temporária do
+         armazenamento privado (Supabase ou Backblaze B2).
+         controlsList é só uma trava extra caso os controles
          nativos apareçam em algum navegador. -->
     <audio id="audio-element" preload="metadata" controlsList="nodownload"></audio>
 
@@ -292,6 +293,6 @@
 
 </main>
 
-<script type="module" src="app.js?v=20261214a"></script>
+<script type="module" src="app.js?v=20261214b"></script>
 </body>
 </html>

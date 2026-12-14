@@ -5,7 +5,10 @@
 // Contrato com o backend (outro agente):
 //   - Edge Functions: open-book (POST {slug} -> {url, title, author}),
 //     open-audio (POST {slug, chapter} -> {url, title, author}), que
-//     espelha o open-book para o bucket privado `audios`: confere a
+//     espelha o open-book para os áudios privados (bucket `audios` do
+//     Supabase nos 5 primeiros livros; Backblaze B2 em Amor em Tempo
+//     de Carnaval e Colecionador de Encontros — `bucket: "b2"` no
+//     CATALOG): confere a
 //     assinatura, valida slug+capítulo contra uma lista permitida no
 //     servidor (o caminho do arquivo NUNCA vem do cliente) e devolve a
 //     signed URL temporária daquele capítulo. Sem download no frontend.
@@ -160,10 +163,10 @@ const CATALOG = [
   {
     slug: "entre-quatro", title: "A Troca", author: "Milo Andrade", tagline: "Dois casamentos. Quatro homens. Uma troca de parceiros. Um segredo capaz de mudar tudo.", synopsis: "Após doze anos de casamento, Marcelo e Rafael percebem que a estabilidade já não basta para manter viva a paixão. Conhecem Henrique e Lucas, um casal aberto a novas experiências, e aceitam passar um fim de semana numa casa de campo em Bonito (PE), com um pacto de troca de parceiros e regras claras. Mas o coração desconhece as regras do desejo — e quando quatro homens se entregam a um fim de semana sem freios, quem garante que na segunda-feira cada um volta para a sua vida...?",
     // Áudio aprovado por Paulo em 13/12/2026 (voz romântica 1,
-    // mesmo padrão de Maré de Desejo abaixo). Publicação preparada
-    // em 13/12/2026: só A Troca cabe no espaço gratuito restante do
-    // Supabase; Amor em Tempo de Carnaval e Colecionador de
-    // Encontros ficam narrados e guardados (decisão de Paulo).
+    // mesmo padrão de Maré de Desejo abaixo), no bucket `audios`
+    // do Supabase. Amor em Tempo de Carnaval e Colecionador de
+    // Encontros, que não cabiam no espaço gratuito do Supabase,
+    // ganharam áudio via Backblaze B2 (preparado em 14/12/2026).
     audio: {
       bucket: "audios",
       chapters: [
@@ -181,8 +184,58 @@ const CATALOG = [
       ],
     },
   },
-  { slug: "amor-em-tempo-de-carnaval", title: "Amor em Tempo de Carnaval", author: "Luca Vasconcelos", tagline: "No carnaval, tudo é permitido. Até se apaixonar.", synopsis: "Caio, jornalista paulistano, chega ao Rio para viver o Carnaval pela primeira vez — e Enzo, dançarino baiano, veio só para a festa. Eles se encontram no meio de um bloco, se perdem na multidão, mas o destino insiste em colocá-los no mesmo caminho: na praia, na Lapa e, por fim, no alto de um carro alegórico na Sapucaí. Entre beijos e uma madrugada que muda tudo, os dois precisam decidir se um amor nascido no Carnaval sobrevive à Quarta-feira de Cinzas." },
-  { slug: "colecionador-de-encontros", title: "Colecionador de Encontros", author: "Theo Lemos", tagline: "Ele colecionava encontros. Até aprender a ficar.", synopsis: "Eduardo, 49 anos, colecionava encontros — balada, sauna, festas, viagens — mas não sabia como construir uma história de amor. Durante um ano, ele escreve um diário sobre suas experiências afetivas e sexuais. Ao revisitar cada encontro, começa a compreender suas escolhas, seus desejos e sua dificuldade de criar vínculos. Uma narrativa confessional sobre liberdade sexual, envelhecimento, prazer e autoconhecimento — e sobre aprender, enfim, a ficar." },
+  {
+    slug: "amor-em-tempo-de-carnaval", title: "Amor em Tempo de Carnaval", author: "Luca Vasconcelos", tagline: "No carnaval, tudo é permitido. Até se apaixonar.", synopsis: "Caio, jornalista paulistano, chega ao Rio para viver o Carnaval pela primeira vez — e Enzo, dançarino baiano, veio só para a festa. Eles se encontram no meio de um bloco, se perdem na multidão, mas o destino insiste em colocá-los no mesmo caminho: na praia, na Lapa e, por fim, no alto de um carro alegórico na Sapucaí. Entre beijos e uma madrugada que muda tudo, os dois precisam decidir se um amor nascido no Carnaval sobrevive à Quarta-feira de Cinzas.",
+    // Áudio via Backblaze B2 (preparado em 14/12/2026; voz
+    // romântica 1, 15 arquivos, total 3h37). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O Rio em fevereiro", path: "amor-em-tempo-de-carnaval/prologo.mp3", duration: 223 },
+        { id: "capitulo-01", label: "Capítulo 1 — Chegada ao Rio", path: "amor-em-tempo-de-carnaval/capitulo-01.mp3", duration: 960 },
+        { id: "capitulo-02", label: "Capítulo 2 — Ficadas", path: "amor-em-tempo-de-carnaval/capitulo-02.mp3", duration: 1060 },
+        { id: "capitulo-03", label: "Capítulo 3 — O reencontro", path: "amor-em-tempo-de-carnaval/capitulo-03.mp3", duration: 973 },
+        { id: "capitulo-04", label: "Capítulo 4 — O convite", path: "amor-em-tempo-de-carnaval/capitulo-04.mp3", duration: 923 },
+        { id: "capitulo-05", label: "Capítulo 5 — Ensaio e ciúme", path: "amor-em-tempo-de-carnaval/capitulo-05.mp3", duration: 1006 },
+        { id: "capitulo-06", label: "Capítulo 5A — Antes do desfile", path: "amor-em-tempo-de-carnaval/capitulo-06.mp3", duration: 716 },
+        { id: "capitulo-07", label: "Capítulo 6 — A noite do desfile", path: "amor-em-tempo-de-carnaval/capitulo-07.mp3", duration: 962 },
+        { id: "capitulo-08", label: "Capítulo 7 — O desencontro", path: "amor-em-tempo-de-carnaval/capitulo-08.mp3", duration: 1067 },
+        { id: "capitulo-09", label: "Capítulo 8 — A madrugada", path: "amor-em-tempo-de-carnaval/capitulo-09.mp3", duration: 1105 },
+        { id: "capitulo-10", label: "Capítulo 8A — A manhã depois", path: "amor-em-tempo-de-carnaval/capitulo-10.mp3", duration: 687 },
+        { id: "capitulo-11", label: "Capítulo 9 — O último dia", path: "amor-em-tempo-de-carnaval/capitulo-11.mp3", duration: 562 },
+        { id: "capitulo-12", label: "Capítulo 9A — A última noite", path: "amor-em-tempo-de-carnaval/capitulo-12.mp3", duration: 1039 },
+        { id: "capitulo-13", label: "Capítulo 10 — Depois do carnaval", path: "amor-em-tempo-de-carnaval/capitulo-13.mp3", duration: 386 },
+        { id: "capitulo-14", label: "Capítulo 10A — O terceiro dia", path: "amor-em-tempo-de-carnaval/capitulo-14.mp3", duration: 1338 },
+      ],
+    },
+  },
+  {
+    slug: "colecionador-de-encontros", title: "Colecionador de Encontros", author: "Theo Lemos", tagline: "Ele colecionava encontros. Até aprender a ficar.", synopsis: "Eduardo, 49 anos, colecionava encontros — balada, sauna, festas, viagens — mas não sabia como construir uma história de amor. Durante um ano, ele escreve um diário sobre suas experiências afetivas e sexuais. Ao revisitar cada encontro, começa a compreender suas escolhas, seus desejos e sua dificuldade de criar vínculos. Uma narrativa confessional sobre liberdade sexual, envelhecimento, prazer e autoconhecimento — e sobre aprender, enfim, a ficar.",
+    // Áudio via Backblaze B2 (preparado em 14/12/2026; voz
+    // romântica 1, 13 arquivos, total 2h44). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — Por que escrevo", path: "colecionador-de-encontros/prologo.mp3", duration: 247 },
+        { id: "capitulo-01", label: "Capítulo 1 — A balada", path: "colecionador-de-encontros/capitulo-01.mp3", duration: 855 },
+        { id: "capitulo-02", label: "Capítulo 2 — A sauna", path: "colecionador-de-encontros/capitulo-02.mp3", duration: 821 },
+        { id: "capitulo-03", label: "Capítulo 3 — A festa privada", path: "colecionador-de-encontros/capitulo-03.mp3", duration: 834 },
+        { id: "capitulo-04", label: "Capítulo 4 — O encontro grupal", path: "colecionador-de-encontros/capitulo-04.mp3", duration: 784 },
+        { id: "capitulo-05", label: "Capítulo 5 — A viagem", path: "colecionador-de-encontros/capitulo-05.mp3", duration: 748 },
+        { id: "capitulo-06", label: "Capítulo 6 — O relacionamento aberto", path: "colecionador-de-encontros/capitulo-06.mp3", duration: 806 },
+        { id: "capitulo-07", label: "Capítulo 7 — O aplicativo", path: "colecionador-de-encontros/capitulo-07.mp3", duration: 821 },
+        { id: "capitulo-08", label: "Capítulo 8 — O ex", path: "colecionador-de-encontros/capitulo-08.mp3", duration: 796 },
+        { id: "capitulo-09", label: "Capítulo 9 — O mais jovem", path: "colecionador-de-encontros/capitulo-09.mp3", duration: 761 },
+        { id: "capitulo-10", label: "Capítulo 10 — A paixão inesperada", path: "colecionador-de-encontros/capitulo-10.mp3", duration: 769 },
+        { id: "capitulo-11", label: "Capítulo 11 — O vínculo", path: "colecionador-de-encontros/capitulo-11.mp3", duration: 788 },
+        { id: "capitulo-12", label: "Capítulo 12 — O que aprendi", path: "colecionador-de-encontros/capitulo-12.mp3", duration: 797 },
+      ],
+    },
+  },
   { slug: "desejo-proibido", title: "Desejo Proibido", author: "Theo Lemos", tagline: "O desejo não escolhe hora, lugar — nem estado civil.", synopsis: "Rodrigo, 38 anos, engenheiro civil casado e pai de dois filhos, tinha a vida que todos invejavam — até o novo vizinho, Thiago, 36, personal trainer, se mudar para o apartamento ao lado, num condomínio em Barreirinhas, no Maranhão. Entre treinos na academia, olhares na piscina e noites roubadas, os dois descobrem um desejo que não pede permissão. Com brigas, traição e a dor dos filhos no caminho, eles precisam decidir: viver a mentira ou lutar pelo amor que os une." },
   { slug: "do-odio-ao-desejo", title: "Do Ódio ao Desejo", author: "Luca Vasconcelos", tagline: "Odiava ele de dia. Desejava ele de noite.", synopsis: "De dia, eles não se suportam: trocam farpas, disputam tudo e fazem questão de deixar claro o quanto se odeiam. Mas quando a noite cai, o ódio dá lugar a um desejo impossível de esconder — e cada encontro vira uma batalha entre o orgulho e a vontade de se entregar." },
   { slug: "entre-dois-espelhos", title: "Entre Dois Espelhos", author: "Hugo Barros", exclusive: true, tagline: "Um amor que desafia todas as convenções.", synopsis: "Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos." },
@@ -191,12 +244,13 @@ const CATALOG = [
     slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech, de São Paulo, e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir.",
     // Primeiro livro com áudio (aprovado por Paulo em 13/12/2026).
     // Para dar áudio a outro livro, basta acrescentar um objeto `audio`
-    // igual a este na entrada dele do CATALOG (e subir os MP3s no bucket
-    // privado `audios`, no caminho <slug>/<arquivo>.mp3, liberando o
-    // slug+capítulos na Edge Function open-audio). `duration` é em
-    // segundos, só para exibição antes de o áudio carregar; `path` é o
-    // caminho dentro do bucket (referência — quem monta a signed URL é
-    // o servidor, a partir de slug+chapter).
+    // igual a este na entrada dele do CATALOG (e subir os MP3s no
+    // armazenamento privado — bucket `audios` do Supabase ou Backblaze
+    // B2, indicado em `bucket` —, no caminho <slug>/<arquivo>.mp3,
+    // liberando o slug+capítulos na Edge Function open-audio).
+    // `duration` é em segundos, só para exibição antes de o áudio
+    // carregar; `path` é o caminho dentro do armazenamento (referência
+    // — quem monta a signed URL é o servidor, a partir de slug+chapter).
     audio: {
       bucket: "audios",
       chapters: [
@@ -767,9 +821,10 @@ window.addEventListener("resize", () => {
 //
 // Mesmo mecanismo dos livros: a signed URL temporária de cada capítulo
 // vem da Edge Function open-audio (POST {slug, chapter} -> {url}), que
-// confere a assinatura no servidor antes de assinar o objeto do bucket
-// privado `audios`. O frontend nunca monta caminho de arquivo nem
-// oferece download: só toca a URL recebida no <audio> com controles
+// confere a assinatura no servidor antes de assinar o objeto do
+// armazenamento privado (bucket `audios` do Supabase ou Backblaze B2,
+// conforme o `bucket` do livro no CATALOG). O frontend nunca monta
+// caminho de arquivo nem oferece download: só toca a URL recebida no <audio> com controles
 // próprios. A URL é pedida sob demanda (ao dar play / trocar de
 // capítulo) e renovada uma vez se expirar no meio da escuta.
 
