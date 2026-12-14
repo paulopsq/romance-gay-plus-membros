@@ -85,6 +85,10 @@ const MSG_NO_PAID =
 // A capa de cada livro é assets/capa-<slug>.jpg. files_ready vem da tabela
 // books; se o banco não responder, o catálogo local é usado com
 // files_ready = false ("Livro em preparação").
+// `exclusive: true` (decisão de Paulo em 14/12/2026: Pecado e Redenção e
+// Entre Dois Espelhos) tira o livro da grade comum e o mostra na seção
+// "Exclusivos para assinantes", com selo EXCLUSIVO e o mesmo botão
+// Ler agora. O total do catálogo não muda: os exclusivos só mudam de seção.
 const CATALOG = [
   {
     slug: "a-melhor-idade-para-amar", title: "A Melhor Idade para Amar", author: "Theo Lemos", tagline: "Eles passaram metade da vida procurando respostas. Agora, finalmente, encontraram motivos para amar.", synopsis: "Após 30 anos de casamento, Augusto se divorcia e viaja sozinho para São Miguel do Gostoso, onde conhece Marcelo na pousada — e descobre o amor quando menos esperava. Mas o retorno de Ricardo Teixeira, antigo amor de Marcelo, põe tudo em jogo.",
@@ -181,7 +185,7 @@ const CATALOG = [
   { slug: "colecionador-de-encontros", title: "Colecionador de Encontros", author: "Theo Lemos", tagline: "Ele colecionava encontros. Até aprender a ficar.", synopsis: "Eduardo, 49 anos, colecionava encontros — balada, sauna, festas, viagens — mas não sabia como construir uma história de amor. Durante um ano, ele escreve um diário sobre suas experiências afetivas e sexuais. Ao revisitar cada encontro, começa a compreender suas escolhas, seus desejos e sua dificuldade de criar vínculos. Uma narrativa confessional sobre liberdade sexual, envelhecimento, prazer e autoconhecimento — e sobre aprender, enfim, a ficar." },
   { slug: "desejo-proibido", title: "Desejo Proibido", author: "Theo Lemos", tagline: "O desejo não escolhe hora, lugar — nem estado civil.", synopsis: "Rodrigo, 38 anos, engenheiro civil casado e pai de dois filhos, tinha a vida que todos invejavam — até o novo vizinho, Thiago, 36, personal trainer, se mudar para o apartamento ao lado, num condomínio em Barreirinhas, no Maranhão. Entre treinos na academia, olhares na piscina e noites roubadas, os dois descobrem um desejo que não pede permissão. Com brigas, traição e a dor dos filhos no caminho, eles precisam decidir: viver a mentira ou lutar pelo amor que os une." },
   { slug: "do-odio-ao-desejo", title: "Do Ódio ao Desejo", author: "Luca Vasconcelos", tagline: "Odiava ele de dia. Desejava ele de noite.", synopsis: "De dia, eles não se suportam: trocam farpas, disputam tudo e fazem questão de deixar claro o quanto se odeiam. Mas quando a noite cai, o ódio dá lugar a um desejo impossível de esconder — e cada encontro vira uma batalha entre o orgulho e a vontade de se entregar." },
-  { slug: "entre-dois-espelhos", title: "Entre Dois Espelhos", author: "Hugo Barros", tagline: "Um amor que desafia todas as convenções.", synopsis: "Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos." },
+  { slug: "entre-dois-espelhos", title: "Entre Dois Espelhos", author: "Hugo Barros", exclusive: true, tagline: "Um amor que desafia todas as convenções.", synopsis: "Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos." },
   { slug: "entre-o-vento-e-o-mar", title: "Entre o Vento e o Mar", author: "Dante Ribeiro", tagline: "O vento traz. O mar leva.", synopsis: "Ethan, engenheiro americano de 38 anos, chega a Touros para trabalhar no parque eólico — e conhece Davi, dono de um bar na praia. Entre o vento das turbinas e o mar, os dois vivem um amor intenso e carnal — mas o prazo acaba, Ethan tem que voltar para os Estados Unidos, e lá uma surpresa o espera." },
   {
     slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech, de São Paulo, e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir.",
@@ -222,7 +226,7 @@ const CATALOG = [
   { slug: "o-ultimo-segredo-de-nos-dois", title: "O Último Segredo de Nós Dois", author: "Dante Ribeiro", tagline: "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", synopsis: "Aos 42 anos, Gabriel acreditava ter aprendido a viver sozinho — até conhecer Miguel, fotógrafo de 38 anos, em Pipa. A atração vira uma relação intensa, mas Miguel parece conhecer Gabriel bem demais para um desconhecido — e cada resposta dele abre uma pergunta nova. Entre o desejo e a desconfiança, Gabriel vai ter de descobrir quem é, de verdade, o homem ao seu lado… antes que o passado os alcance?" },
   { slug: "o-verao-de-nos-tres", title: "O Verão que Nos Uniu", author: "Hugo Barros", tagline: "Alguns amores duram um verão — e ficam para sempre.", synopsis: "Bruno, 30 anos, chegou a Pipa para esquecer um término — e encontrou Gustavo, dono de uma pousada, e Felipe, instrutor de surfe. Entre festas, beijos ardentes e noites de verão, os três vivem um trisal intenso — mas as férias têm prazo, o ciúme chega, e o que parecia só verão começa a pedir mais do que três corações sabem dar… Será que um amor nascido numa estação sobrevive quando ela acaba?" },
   { slug: "onde-o-amor-cabe-em-tres", title: "Onde o Amor Cabe em Três", author: "Hugo Barros", tagline: "O amor não se divide. Ele se multiplica.", synopsis: "Davi e Luan vivem um amor de cinco anos em Boa Viagem, no Recife — até Théo voltar à cidade e entrar na vida dos dois. Entre beijos, noites a três e verdades difíceis, o que parecia um amor de dois começa a não caber mais em dois corações… e nenhum dos três sabe até onde isso pode chegar." },
-  { slug: "pecado-e-redencao", title: "Pecado e Redenção", author: "Luca Vasconcelos", tagline: "Entre a fé que os ensinou a renunciar e o amor que os ensinou a viver.", synopsis: "Gabriel Montenegro, 32 anos, é padre numa pequena cidade histórica de Minas Gerais. Rafael Vasconcelos, 35, arquiteto contratado para restaurar a igreja matriz, é assumidamente gay e perdeu a fé. Entre a restauração, conversas na madrugada e encontros que ninguém pode ver, a atração entre os dois cresce — e Gabriel começa a se perguntar se a vocação que sempre o guiou foi mesmo uma escolha… ou um esconderijo. Até onde a fé aguenta quando o desejo bate à porta da igreja?" },
+  { slug: "pecado-e-redencao", title: "Pecado e Redenção", author: "Luca Vasconcelos", exclusive: true, tagline: "Entre a fé que os ensinou a renunciar e o amor que os ensinou a viver.", synopsis: "Gabriel Montenegro, 32 anos, é padre numa pequena cidade histórica de Minas Gerais. Rafael Vasconcelos, 35, arquiteto contratado para restaurar a igreja matriz, é assumidamente gay e perdeu a fé. Entre a restauração, conversas na madrugada e encontros que ninguém pode ver, a atração entre os dois cresce — e Gabriel começa a se perguntar se a vocação que sempre o guiou foi mesmo uma escolha… ou um esconderijo. Até onde a fé aguenta quando o desejo bate à porta da igreja?" },
   { slug: "quando-nossos-corpos-mentem", title: "Quando Nossos Corpos Mentem", author: "Dante Ribeiro", tagline: "Há desejos que a boca nega, mas o corpo insiste em revelar.", synopsis: "Henrique Valença sempre acreditou que o desejo poderia ser controlado. Até conhecer Gabriel Montenegro durante uma exposição fotográfica no Recife. Entre encontros secretos, noites de sedução e confissões incompletas, os dois mergulham numa relação na qual a atração é tão intensa quanto a desconfiança — e Gabriel esconde algo que não consegue contar. O que será que ele guarda há tanto tempo… e o que acontece quando a verdade finalmente vem à tona?" },
   { slug: "rivais-na-pista", title: "Rivais na Pista", author: "Theo Lemos", tagline: "A velocidade era sua paixão. O amor, seu maior risco.", synopsis: "Arthur, piloto brasileiro de 29 anos, e Matteo, piloto italiano de 31, são rivais nas pistas e amantes em segredo. Entre Mônaco, Dubai e São Paulo, vivem corridas, festas luxuosas e noites que ninguém pode saber — até que, no meio da temporada, um susto na pista muda tudo. Entre a velocidade e o amor, os dois terão de descobrir em quem confiar… antes que o próximo risco seja o último?" },
   { slug: "terra-a-vista", title: "Terra à Vista", author: "Milo Andrade", tagline: "Eles vieram de mundos diferentes. Encontraram um no outro uma razão para desafiar o próprio destino.", synopsis: "Março de 1500. A esquadra de Pedro Álvares Cabral avista uma terra que nenhum mapa conhece. Entre os homens que descem à praia está Duarte de Albuquerque, 27 anos, jovem português de família nobre que atravessou o mar carregando um segredo que jamais ousou revelar. Na mata, longe dos outros portugueses, ele se perde — e é encontrado por Arani, 25 anos, indígena corajoso, independente e profundamente ligado ao seu povo. Apesar das diferenças e da barreira do idioma, os dois se reconhecem: a curiosidade vira amizade, a amizade vira desejo e o desejo vira uma paixão que nenhum dos dois consegue ignorar. Enquanto Duarte descobre uma liberdade que jamais experimentou em Portugal, Arani começa a enxergar o que os estrangeiros realmente vieram buscar. E, entre dois mundos que se olham pela primeira vez, Duarte vai precisar decidir o que vale mais: tudo o que deixou para trás — ou o homem que encontrou naquela terra." },
@@ -549,6 +553,7 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
 async function loadBooks() {
   const grid = $("books-grid");
   grid.innerHTML = "<p>Carregando os livros…</p>";
+  $("exclusive-grid").innerHTML = "<p>Carregando os livros…</p>";
   let rows = null;
   try {
     const { data, error } = await supabase
@@ -564,30 +569,31 @@ async function loadBooks() {
     rows = CATALOG.map((b) => ({ ...b, files_ready: false }));
   }
   // Garante a ordem alfabética e completa com o catálogo local se o banco
-  // devolver menos de 20 livros.
+  // devolver menos livros que o catálogo.
   const bySlug = new Map(rows.map((r) => [r.slug, r]));
   books = CATALOG.map((b) => {
     const row = bySlug.get(b.slug);
     return row ? { ...b, ...row } : { ...b, files_ready: false };
   });
+  const exclusiveCount = books.filter((b) => b.exclusive).length;
   $("library-count").textContent =
-    `${books.length} romances inclusos na sua assinatura — leitura online` +
+    `${books.length} romances inclusos na sua assinatura — ` +
+    `${books.length - exclusiveCount} na biblioteca e ${exclusiveCount} ` +
+    `exclusivos para assinantes — leitura online` +
     (books.some((b) => hasAudio(b)) ? " e áudio nos livros marcados" : "");
   renderBooks();
 }
 
-function renderBooks() {
-  const grid = $("books-grid");
-  grid.innerHTML = "";
-  for (const b of books) {
-    const card = document.createElement("article");
-    card.className = "book-card";
-    const audio = hasAudio(b);
-    card.innerHTML = `
+function bookCard(b) {
+  const card = document.createElement("article");
+  card.className = "book-card";
+  const audio = hasAudio(b);
+  card.innerHTML = `
       <img src="assets/capa-${escapeHtml(b.slug)}.jpg" alt="Capa do romance ${escapeHtml(b.title)}" loading="lazy">
       <div class="book-body">
         <h3>${escapeHtml(b.title)}</h3>
         <p class="book-author">${escapeHtml(b.author)}</p>
+        ${b.exclusive ? `<p class="book-exclusive-badge">EXCLUSIVO</p>` : ""}
         ${audio ? `<p class="book-audio-badge">🎧 Com áudio — ${b.audio.chapters.length} capítulos</p>` : ""}
         <p class="book-tagline">${escapeHtml(b.tagline || "")}</p>
         <p class="book-synopsis">${escapeHtml(b.synopsis || "")}</p>
@@ -598,14 +604,25 @@ function renderBooks() {
              </div>`
           : `<p class="book-not-ready">Livro em preparação — volte em alguns minutos.</p>`}
       </div>`;
-    grid.appendChild(card);
-  }
+  return card;
+}
+
+function renderBookGrid(grid, list) {
+  grid.innerHTML = "";
+  for (const b of list) grid.appendChild(bookCard(b));
   grid.querySelectorAll("[data-read]").forEach((btn) => {
     btn.addEventListener("click", () => openBook(btn.dataset.read));
   });
   grid.querySelectorAll("[data-listen]").forEach((btn) => {
     btn.addEventListener("click", () => openAudio(btn.dataset.listen));
   });
+}
+
+function renderBooks() {
+  // Exclusivos saem da grade comum (sem duplicar) e vão para a seção
+  // própria; o leitor e o player são os mesmos dos demais livros.
+  renderBookGrid($("exclusive-grid"), books.filter((b) => b.exclusive));
+  renderBookGrid($("books-grid"), books.filter((b) => !b.exclusive));
 }
 
 // ---- Leitor (PDF.js, sem download, sem link direto ao arquivo) ----

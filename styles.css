@@ -167,6 +167,18 @@ a:hover { color: #ffa8d2; }
   background: var(--bg-2); color: var(--muted); font-size: .9rem;
 }
 .library-foot { color: var(--muted); margin-top: 22px; }
+.library-section-title { font-size: 1.4rem; margin: 0 0 14px; }
+
+/* ---------- Exclusivos para assinantes ---------- */
+.exclusive-block { margin-bottom: 22px; }
+.exclusive-title { font-size: 1.4rem; margin: 0 0 4px; }
+.exclusive-intro { color: var(--muted); margin: 0 0 14px; }
+.book-exclusive-badge {
+  margin: 0; align-self: flex-start;
+  background: var(--magenta); color: #fff;
+  border-radius: 999px; padding: 2px 10px;
+  font-size: .82rem; font-weight: 700; letter-spacing: .08em;
+}
 
 /* ---------- Trilogias ---------- */
 .trilogy-block { margin-bottom: 22px; }
