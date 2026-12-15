@@ -236,10 +236,96 @@ const CATALOG = [
       ],
     },
   },
-  { slug: "desejo-proibido", title: "Desejo Proibido", author: "Theo Lemos", tagline: "O desejo não escolhe hora, lugar — nem estado civil.", synopsis: "Rodrigo, 38 anos, engenheiro civil casado e pai de dois filhos, tinha a vida que todos invejavam — até o novo vizinho, Thiago, 36, personal trainer, se mudar para o apartamento ao lado, num condomínio em Barreirinhas, no Maranhão. Entre treinos na academia, olhares na piscina e noites roubadas, os dois descobrem um desejo que não pede permissão. Com brigas, traição e a dor dos filhos no caminho, eles precisam decidir: viver a mentira ou lutar pelo amor que os une." },
-  { slug: "do-odio-ao-desejo", title: "Do Ódio ao Desejo", author: "Luca Vasconcelos", tagline: "Odiava ele de dia. Desejava ele de noite.", synopsis: "De dia, eles não se suportam: trocam farpas, disputam tudo e fazem questão de deixar claro o quanto se odeiam. Mas quando a noite cai, o ódio dá lugar a um desejo impossível de esconder — e cada encontro vira uma batalha entre o orgulho e a vontade de se entregar." },
-  { slug: "entre-dois-espelhos", title: "Entre Dois Espelhos", author: "Hugo Barros", exclusive: true, tagline: "Um amor que desafia todas as convenções.", synopsis: "Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos." },
-  { slug: "entre-o-vento-e-o-mar", title: "Entre o Vento e o Mar", author: "Dante Ribeiro", tagline: "O vento traz. O mar leva.", synopsis: "Ethan, engenheiro americano de 38 anos, chega a Touros para trabalhar no parque eólico — e conhece Davi, dono de um bar na praia. Entre o vento das turbinas e o mar, os dois vivem um amor intenso e carnal — mas o prazo acaba, Ethan tem que voltar para os Estados Unidos, e lá uma surpresa o espera." },
+  { slug: "desejo-proibido", title: "Desejo Proibido", author: "Theo Lemos", tagline: "O desejo não escolhe hora, lugar — nem estado civil.", synopsis: "Rodrigo, 38 anos, engenheiro civil casado e pai de dois filhos, tinha a vida que todos invejavam — até o novo vizinho, Thiago, 36, personal trainer, se mudar para o apartamento ao lado, num condomínio em Barreirinhas, no Maranhão. Entre treinos na academia, olhares na piscina e noites roubadas, os dois descobrem um desejo que não pede permissão. Com brigas, traição e a dor dos filhos no caminho, eles precisam decidir: viver a mentira ou lutar pelo amor que os une.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 11 arquivos, total 2h45). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O apartamento ao lado", path: "desejo-proibido/prologo.mp3", duration: 279 },
+        { id: "capitulo-01", label: "Capítulo 1 — Vizinhos", path: "desejo-proibido/capitulo-01.mp3", duration: 1024 },
+        { id: "capitulo-02", label: "Capítulo 2 — A atração", path: "desejo-proibido/capitulo-02.mp3", duration: 1047 },
+        { id: "capitulo-03", label: "Capítulo 3 — O primeiro beijo", path: "desejo-proibido/capitulo-03.mp3", duration: 862 },
+        { id: "capitulo-04", label: "Capítulo 4 — O segredo", path: "desejo-proibido/capitulo-04.mp3", duration: 916 },
+        { id: "capitulo-05", label: "Capítulo 5 — Ciúme e briga", path: "desejo-proibido/capitulo-05.mp3", duration: 1048 },
+        { id: "capitulo-06", label: "Capítulo 6 — A descoberta", path: "desejo-proibido/capitulo-06.mp3", duration: 1038 },
+        { id: "capitulo-07", label: "Capítulo 7 — A escolha", path: "desejo-proibido/capitulo-07.mp3", duration: 896 },
+        { id: "capitulo-08", label: "Capítulo 8 — A separação", path: "desejo-proibido/capitulo-08.mp3", duration: 929 },
+        { id: "capitulo-09", label: "Capítulo 9 — O recomeço", path: "desejo-proibido/capitulo-09.mp3", duration: 839 },
+        { id: "capitulo-10", label: "Capítulo 10 — O amor prevalece", path: "desejo-proibido/capitulo-10.mp3", duration: 1041 },
+      ],
+    },
+  },
+  { slug: "do-odio-ao-desejo", title: "Do Ódio ao Desejo", author: "Luca Vasconcelos", tagline: "Odiava ele de dia. Desejava ele de noite.", synopsis: "De dia, eles não se suportam: trocam farpas, disputam tudo e fazem questão de deixar claro o quanto se odeiam. Mas quando a noite cai, o ódio dá lugar a um desejo impossível de esconder — e cada encontro vira uma batalha entre o orgulho e a vontade de se entregar.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 11 arquivos, total 2h51). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O rival", path: "do-odio-ao-desejo/prologo.mp3", duration: 267 },
+        { id: "capitulo-01", label: "Capítulo 1 — Rivais no escritório", path: "do-odio-ao-desejo/capitulo-01.mp3", duration: 1154 },
+        { id: "capitulo-02", label: "Capítulo 2 — O aplicativo", path: "do-odio-ao-desejo/capitulo-02.mp3", duration: 1028 },
+        { id: "capitulo-03", label: "Capítulo 3 — A conversa", path: "do-odio-ao-desejo/capitulo-03.mp3", duration: 1238 },
+        { id: "capitulo-04", label: "Capítulo 4 — O encontro", path: "do-odio-ao-desejo/capitulo-04.mp3", duration: 899 },
+        { id: "capitulo-05", label: "Capítulo 5 — A revelação", path: "do-odio-ao-desejo/capitulo-05.mp3", duration: 861 },
+        { id: "capitulo-06", label: "Capítulo 6 — A sauna", path: "do-odio-ao-desejo/capitulo-06.mp3", duration: 915 },
+        { id: "capitulo-07", label: "Capítulo 7 — O segredo no escritório", path: "do-odio-ao-desejo/capitulo-07.mp3", duration: 1084 },
+        { id: "capitulo-08", label: "Capítulo 8 — A briga", path: "do-odio-ao-desejo/capitulo-08.mp3", duration: 879 },
+        { id: "capitulo-09", label: "Capítulo 9 — A confissão", path: "do-odio-ao-desejo/capitulo-09.mp3", duration: 1055 },
+        { id: "capitulo-10", label: "Capítulo 10 — Namorados", path: "do-odio-ao-desejo/capitulo-10.mp3", duration: 907 },
+      ],
+    },
+  },
+  { slug: "entre-dois-espelhos", title: "Entre Dois Espelhos", author: "Hugo Barros", exclusive: true, tagline: "Um amor que desafia todas as convenções.", synopsis: "Lucas e Leonardo Montenegro, gêmeos idênticos de 23 anos, compartilham a paixão pelo vôlei de praia, mas têm personalidades opostas. A vida deles muda quando conhecem Rafael Azevedo, empresário de 30 anos, recém-chegado a Florianópolis. Incapaz de escolher entre os dois, Rafael propõe um relacionamento consensual com cada um deles, preservando o vínculo exclusivamente fraternal entre os gêmeos.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 13 arquivos, total 3h32). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O mar de Florianópolis", path: "entre-dois-espelhos/prologo.mp3", duration: 307 },
+        { id: "capitulo-01", label: "Capítulo 1 — Dois espelhos", path: "entre-dois-espelhos/capitulo-01.mp3", duration: 914 },
+        { id: "capitulo-02", label: "Capítulo 2 — O primeiro jogo", path: "entre-dois-espelhos/capitulo-02.mp3", duration: 938 },
+        { id: "capitulo-03", label: "Capítulo 3 — O outro gêmeo", path: "entre-dois-espelhos/capitulo-03.mp3", duration: 1071 },
+        { id: "capitulo-04", label: "Capítulo 4 — Ciúme", path: "entre-dois-espelhos/capitulo-04.mp3", duration: 932 },
+        { id: "capitulo-05", label: "Capítulo 5 — A proposta", path: "entre-dois-espelhos/capitulo-05.mp3", duration: 1338 },
+        { id: "capitulo-06", label: "Capítulo 6 — A vida a três", path: "entre-dois-espelhos/capitulo-06.mp3", duration: 978 },
+        { id: "capitulo-07", label: "Capítulo 7 — Família", path: "entre-dois-espelhos/capitulo-07.mp3", duration: 942 },
+        { id: "capitulo-08", label: "Capítulo 8 — Segredos do passado", path: "entre-dois-espelhos/capitulo-08.mp3", duration: 920 },
+        { id: "capitulo-09", label: "Capítulo 9 — O torneio", path: "entre-dois-espelhos/capitulo-09.mp3", duration: 1005 },
+        { id: "capitulo-10", label: "Capítulo 10 — A crise", path: "entre-dois-espelhos/capitulo-10.mp3", duration: 1344 },
+        { id: "capitulo-11", label: "Capítulo 11 — A escolha", path: "entre-dois-espelhos/capitulo-11.mp3", duration: 1205 },
+        { id: "capitulo-12", label: "Capítulo 12 — Entre dois espelhos", path: "entre-dois-espelhos/capitulo-12.mp3", duration: 880 },
+      ],
+    },
+  },
+  { slug: "entre-o-vento-e-o-mar", title: "Entre o Vento e o Mar", author: "Dante Ribeiro", tagline: "O vento traz. O mar leva.", synopsis: "Ethan, engenheiro americano de 38 anos, chega a Touros para trabalhar no parque eólico — e conhece Davi, dono de um bar na praia. Entre o vento das turbinas e o mar, os dois vivem um amor intenso e carnal — mas o prazo acaba, Ethan tem que voltar para os Estados Unidos, e lá uma surpresa o espera.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 11 arquivos, total 2h39). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O vento de Touros", path: "entre-o-vento-e-o-mar/prologo.mp3", duration: 419 },
+        { id: "capitulo-01", label: "Capítulo 1 — A chegada", path: "entre-o-vento-e-o-mar/capitulo-01.mp3", duration: 1005 },
+        { id: "capitulo-02", label: "Capítulo 2 — O engenheiro e o nativo", path: "entre-o-vento-e-o-mar/capitulo-02.mp3", duration: 987 },
+        { id: "capitulo-03", label: "Capítulo 3 — O primeiro beijo", path: "entre-o-vento-e-o-mar/capitulo-03.mp3", duration: 991 },
+        { id: "capitulo-04", label: "Capítulo 4 — A primeira noite", path: "entre-o-vento-e-o-mar/capitulo-04.mp3", duration: 1007 },
+        { id: "capitulo-05", label: "Capítulo 5 — O desejo cresce", path: "entre-o-vento-e-o-mar/capitulo-05.mp3", duration: 970 },
+        { id: "capitulo-06", label: "Capítulo 6 — A festa", path: "entre-o-vento-e-o-mar/capitulo-06.mp3", duration: 991 },
+        { id: "capitulo-07", label: "Capítulo 7 — O amor", path: "entre-o-vento-e-o-mar/capitulo-07.mp3", duration: 967 },
+        { id: "capitulo-08", label: "Capítulo 8 — A despedida", path: "entre-o-vento-e-o-mar/capitulo-08.mp3", duration: 906 },
+        { id: "capitulo-09", label: "Capítulo 9 — A surpresa", path: "entre-o-vento-e-o-mar/capitulo-09.mp3", duration: 918 },
+        { id: "epilogo", label: "Epílogo — O vento que ficou", path: "entre-o-vento-e-o-mar/epilogo.mp3", duration: 428 },
+      ],
+    },
+  },
   {
     slug: "mare-de-desejo", title: "Maré de Desejo", author: "Luca Vasconcelos", tagline: "A maré trouxe o que faltava.", synopsis: "Depois de doze anos de casamento, Zech, de São Paulo, e Chalina chegam a São Miguel do Gostoso para umas férias que deveriam salvar a rotina — e Zech conhece Antônio, o Boto, pescador e instrutor de kitesurf. O que começa como uma aula de kitesurf vira um desejo que Zech passou a vida inteira sem admitir.",
     // Primeiro livro com áudio (aprovado por Paulo em 13/12/2026).
@@ -268,24 +354,423 @@ const CATALOG = [
       ],
     },
   },
-  { slug: "naufragos-do-destino", title: "Náufragos do Destino", author: "Dante Ribeiro", tagline: "Quando o mundo desaparece, o amor se torna a única esperança.", synopsis: "O iate afunda no meio do oceano, e Gabriel e Rafael acordam sozinhos numa ilha deserta, sem sinal, sem resgate e sem ninguém além um do outro. Entre a luta para sobreviver e as noites sob as estrelas, o medo dá lugar a um desejo que nenhum dos dois consegue mais esconder — e a ilha vira o único mundo onde esse amor pode existir." },
-  { slug: "nosso-segredo", title: "Nosso Segredo", author: "Milo Andrade", tagline: "Três homens. Um amor escondido. Uma verdade impossível de silenciar.", synopsis: "Victor, 38, empresário influente, e Daniel, 34, advogado bem-sucedido, estão juntos há quatro anos — até conhecerem Nicolas, 28, modelo fotográfico determinado a viver sem esconder os sentimentos, e a atração virar uma conexão intensa entre os três. Longe dos olhares da sociedade, constroem um universo particular onde podem amar livremente. Mas um amor vivido às escondidas pode continuar escondido para sempre…?" },
-  { slug: "o-amor-que-eu-escondia", title: "O Amor que Eu Escondia", author: "Luca Vasconcelos", tagline: "O primeiro amor não se escolhe. Ele chega — e muda tudo.", synopsis: "Matheus, 19 anos, nunca namorou e nunca entendeu o que sentia — até perceber que o que sente pelo melhor amigo, Pedro, não é só amizade. Entre a descoberta da própria sexualidade, o medo da família evangélica e a primeira balada, os dois precisam decidir se o amor que escondiam pode, enfim, viver às claras." },
-  { slug: "o-amor-que-nao-podemos-viver", title: "O Amor que Não Podemos Viver", author: "Milo Andrade", tagline: "O desejo não conhece fronteiras — nem as do sangue.", synopsis: "Gabriel e Rafael vivem uma ligação que nenhum dos dois consegue explicar — e da qual nenhum dos dois consegue fugir. Tentam seguir suas vidas, envolvem-se com outros homens, vivem novas paixões — mas o que sentem um pelo outro não desaparece, e cada tentativa de seguir em frente só aproxima o momento em que terão de encarar a verdade. Até onde um desejo pode ir quando não conhece fronteiras?" },
-  { slug: "o-jogo-da-pegacao", title: "O Jogo da Pegação", author: "Theo Lemos", tagline: "Quem pega por esporte, um dia é pego.", synopsis: "Diego, DJ e promotor de festas no Rio Vermelho, tem um jogo: pegar homens por esporte, marcar ponto num placar no bar do melhor amigo e nunca, nunca se apegar. Salvador é o tabuleiro dele — as boates, o dark room, a praia do Porto da Barra de madrugada. Mas aí aparece André, um arquiteto de São Paulo que não cai no jogo, e um rival disposto a tomar o trono dele. Entre uma suruba e uma aposta final, num jogo em que ninguém se apega, o que acontece quando alguém se recusa a ser só mais um ponto...?" },
-  { slug: "o-preco-da-lealdade", title: "O Preço da Lealdade", author: "Dante Ribeiro", tagline: "A lealdade tem um preço. O amor não tem.", synopsis: "Brasil, 1867, em plena Guerra do Paraguai. Leonardo Vasconcelos, 34 anos, capitão disciplinado e respeitado, recebe a missão de capturar Rafael, 26 anos, desertor acusado de traição. Durante uma travessia por território hostil, os dois ficam isolados de suas tropas e precisam cooperar para sobreviver. A hostilidade inicial transforma-se em cumplicidade, atração e paixão. Mas Rafael guarda um segredo que pode mudar tudo — e, ao descobri-lo, Leonardo percebe que o homem que deveria prender pode ser o único em quem realmente pode confiar." },
-  { slug: "o-reino-dos-tres-reis", title: "O Reino dos Três Reis", author: "Hugo Barros", tagline: "Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.", synopsis: "Durante séculos, o continente de Eldrath permaneceu dividido entre três reinos rivais, separados por guerras, rivalidades e traições antigas. Quando uma força ancestral desperta e uma profecia esquecida vem à tona, os três reis — Erik, Magnus e Lorian — são obrigados a viver sob o mesmo teto de uma fortaleza encantada. Entre ciúmes, disputas de poder e desejos que nenhum deles esperava, nasce entre os três um amor que nenhum acordo político poderia prever. Mas enquanto a paixão cresce, assassinatos misteriosos, criaturas sobrenaturais e conspirações ameaçam destruir a aliança — e o maior perigo pode estar entre eles." },
-  { slug: "o-terceiro-de-nos-dois", title: "O Terceiro de Nós Dois", author: "Hugo Barros", tagline: "O amor não segue regras. Ele cria as próprias.", synopsis: "Maurício e Renato estão juntos há quinze anos e vivem um casamento aberto. Durante uma viagem ao Rio, conhecem Bruno, um arquiteto de 35 anos — e o que parecia uma experiência passageira vira a possibilidade de um relacionamento a três, enfrentando o julgamento familiar, os ciúmes e os desafios de construir uma relação fora dos padrões." },
-  { slug: "entre-tres-desejos", title: "O Triângulo", author: "Milo Andrade", tagline: "Quando amar dois homens deixa de ser uma escolha.", synopsis: "Lucas Montenegro, 23, estudante de Arquitetura, Gabriel Azevedo, 24, de Psicologia, e Rafael Vasconcelos, 25, de Direito, passam a dividir um apartamento perto do campus, em Porto Alegre. O que devia ser só convivência estudantil vira uma relação intensa de atração, intimidade e paixão: Lucas deseja Gabriel, Gabriel se sente atraído por Rafael, e Rafael quer os dois. Entre festas universitárias, encontros secretos, noites de intimidade e crises de ciúmes, os três estabelecem uma relação que desafia as convenções — e descobrem que compartilhar o desejo pode ser muito mais do que prazer." },
-  { slug: "o-ultimo-segredo-de-nos-dois", title: "O Último Segredo de Nós Dois", author: "Dante Ribeiro", tagline: "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", synopsis: "Aos 42 anos, Gabriel acreditava ter aprendido a viver sozinho — até conhecer Miguel, fotógrafo de 38 anos, em Pipa. A atração vira uma relação intensa, mas Miguel parece conhecer Gabriel bem demais para um desconhecido — e cada resposta dele abre uma pergunta nova. Entre o desejo e a desconfiança, Gabriel vai ter de descobrir quem é, de verdade, o homem ao seu lado… antes que o passado os alcance?" },
-  { slug: "o-verao-de-nos-tres", title: "O Verão que Nos Uniu", author: "Hugo Barros", tagline: "Alguns amores duram um verão — e ficam para sempre.", synopsis: "Bruno, 30 anos, chegou a Pipa para esquecer um término — e encontrou Gustavo, dono de uma pousada, e Felipe, instrutor de surfe. Entre festas, beijos ardentes e noites de verão, os três vivem um trisal intenso — mas as férias têm prazo, o ciúme chega, e o que parecia só verão começa a pedir mais do que três corações sabem dar… Será que um amor nascido numa estação sobrevive quando ela acaba?" },
-  { slug: "onde-o-amor-cabe-em-tres", title: "Onde o Amor Cabe em Três", author: "Hugo Barros", tagline: "O amor não se divide. Ele se multiplica.", synopsis: "Davi e Luan vivem um amor de cinco anos em Boa Viagem, no Recife — até Théo voltar à cidade e entrar na vida dos dois. Entre beijos, noites a três e verdades difíceis, o que parecia um amor de dois começa a não caber mais em dois corações… e nenhum dos três sabe até onde isso pode chegar." },
-  { slug: "pecado-e-redencao", title: "Pecado e Redenção", author: "Luca Vasconcelos", exclusive: true, tagline: "Entre a fé que os ensinou a renunciar e o amor que os ensinou a viver.", synopsis: "Gabriel Montenegro, 32 anos, é padre numa pequena cidade histórica de Minas Gerais. Rafael Vasconcelos, 35, arquiteto contratado para restaurar a igreja matriz, é assumidamente gay e perdeu a fé. Entre a restauração, conversas na madrugada e encontros que ninguém pode ver, a atração entre os dois cresce — e Gabriel começa a se perguntar se a vocação que sempre o guiou foi mesmo uma escolha… ou um esconderijo. Até onde a fé aguenta quando o desejo bate à porta da igreja?" },
-  { slug: "quando-nossos-corpos-mentem", title: "Quando Nossos Corpos Mentem", author: "Dante Ribeiro", tagline: "Há desejos que a boca nega, mas o corpo insiste em revelar.", synopsis: "Henrique Valença sempre acreditou que o desejo poderia ser controlado. Até conhecer Gabriel Montenegro durante uma exposição fotográfica no Recife. Entre encontros secretos, noites de sedução e confissões incompletas, os dois mergulham numa relação na qual a atração é tão intensa quanto a desconfiança — e Gabriel esconde algo que não consegue contar. O que será que ele guarda há tanto tempo… e o que acontece quando a verdade finalmente vem à tona?" },
-  { slug: "rivais-na-pista", title: "Rivais na Pista", author: "Theo Lemos", tagline: "A velocidade era sua paixão. O amor, seu maior risco.", synopsis: "Arthur, piloto brasileiro de 29 anos, e Matteo, piloto italiano de 31, são rivais nas pistas e amantes em segredo. Entre Mônaco, Dubai e São Paulo, vivem corridas, festas luxuosas e noites que ninguém pode saber — até que, no meio da temporada, um susto na pista muda tudo. Entre a velocidade e o amor, os dois terão de descobrir em quem confiar… antes que o próximo risco seja o último?" },
-  { slug: "terra-a-vista", title: "Terra à Vista", author: "Milo Andrade", tagline: "Eles vieram de mundos diferentes. Encontraram um no outro uma razão para desafiar o próprio destino.", synopsis: "Março de 1500. A esquadra de Pedro Álvares Cabral avista uma terra que nenhum mapa conhece. Entre os homens que descem à praia está Duarte de Albuquerque, 27 anos, jovem português de família nobre que atravessou o mar carregando um segredo que jamais ousou revelar. Na mata, longe dos outros portugueses, ele se perde — e é encontrado por Arani, 25 anos, indígena corajoso, independente e profundamente ligado ao seu povo. Apesar das diferenças e da barreira do idioma, os dois se reconhecem: a curiosidade vira amizade, a amizade vira desejo e o desejo vira uma paixão que nenhum dos dois consegue ignorar. Enquanto Duarte descobre uma liberdade que jamais experimentou em Portugal, Arani começa a enxergar o que os estrangeiros realmente vieram buscar. E, entre dois mundos que se olham pela primeira vez, Duarte vai precisar decidir o que vale mais: tudo o que deixou para trás — ou o homem que encontrou naquela terra." },
-  { slug: "tres-homens-e-uma-cama", title: "Uma Cama para Três", author: "Hugo Barros", tagline: "O desejo os aproximou. O amor os manteve juntos.", synopsis: "Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos." },
-  { slug: "um-amor-de-peso", title: "Um Amor de Peso", author: "Theo Lemos", tagline: "Eles tinham beleza, músculos e confiança. Ele tinha o coração que os dois queriam conquistar.", synopsis: "Felipe Albuquerque, confeiteiro, levava uma vida tranquila até que Leonardo e Rafael — dois homens lindos e antigos rivais de faculdade — entram em sua vida ao mesmo tempo e se apaixonam por ele. Felipe impõe uma regra: quem quiser seu coração terá de mostrar muito mais do que beleza." },
+  { slug: "naufragos-do-destino", title: "Náufragos do Destino", author: "Dante Ribeiro", tagline: "Quando o mundo desaparece, o amor se torna a única esperança.", synopsis: "O iate afunda no meio do oceano, e Gabriel e Rafael acordam sozinhos numa ilha deserta, sem sinal, sem resgate e sem ninguém além um do outro. Entre a luta para sobreviver e as noites sob as estrelas, o medo dá lugar a um desejo que nenhum dos dois consegue mais esconder — e a ilha vira o único mundo onde esse amor pode existir.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 12 arquivos, total 2h56). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A viagem", path: "naufragos-do-destino/prologo.mp3", duration: 425 },
+        { id: "capitulo-01", label: "Capítulo 1 — O iate", path: "naufragos-do-destino/capitulo-01.mp3", duration: 775 },
+        { id: "capitulo-02", label: "Capítulo 2 — O encontro", path: "naufragos-do-destino/capitulo-02.mp3", duration: 1186 },
+        { id: "capitulo-03", label: "Capítulo 3 — A tempestade", path: "naufragos-do-destino/capitulo-03.mp3", duration: 806 },
+        { id: "capitulo-04", label: "Capítulo 4 — A ilha", path: "naufragos-do-destino/capitulo-04.mp3", duration: 802 },
+        { id: "capitulo-05", label: "Capítulo 5 — Sobreviver", path: "naufragos-do-destino/capitulo-05.mp3", duration: 892 },
+        { id: "capitulo-06", label: "Capítulo 6 — As noites", path: "naufragos-do-destino/capitulo-06.mp3", duration: 1059 },
+        { id: "capitulo-07", label: "Capítulo 7 — A primeira noite", path: "naufragos-do-destino/capitulo-07.mp3", duration: 1040 },
+        { id: "capitulo-08", label: "Capítulo 8 — Os segredos da ilha", path: "naufragos-do-destino/capitulo-08.mp3", duration: 1077 },
+        { id: "capitulo-09", label: "Capítulo 9 — Não estamos sozinhos", path: "naufragos-do-destino/capitulo-09.mp3", duration: 1129 },
+        { id: "capitulo-10", label: "Capítulo 10 — O resgate", path: "naufragos-do-destino/capitulo-10.mp3", duration: 836 },
+        { id: "epilogo", label: "Epílogo — O retorno", path: "naufragos-do-destino/epilogo.mp3", duration: 581 },
+      ],
+    },
+  },
+  { slug: "nosso-segredo", title: "Nosso Segredo", author: "Milo Andrade", tagline: "Três homens. Um amor escondido. Uma verdade impossível de silenciar.", synopsis: "Victor, 38, empresário influente, e Daniel, 34, advogado bem-sucedido, estão juntos há quatro anos — até conhecerem Nicolas, 28, modelo fotográfico determinado a viver sem esconder os sentimentos, e a atração virar uma conexão intensa entre os três. Longe dos olhares da sociedade, constroem um universo particular onde podem amar livremente. Mas um amor vivido às escondidas pode continuar escondido para sempre…?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 12 arquivos, total 2h27). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — Quatro anos", path: "nosso-segredo/prologo.mp3", duration: 504 },
+        { id: "capitulo-01", label: "Capítulo 1 — O casal", path: "nosso-segredo/capitulo-01.mp3", duration: 916 },
+        { id: "capitulo-02", label: "Capítulo 2 — O modelo", path: "nosso-segredo/capitulo-02.mp3", duration: 897 },
+        { id: "capitulo-03", label: "Capítulo 3 — A atração", path: "nosso-segredo/capitulo-03.mp3", duration: 914 },
+        { id: "capitulo-04", label: "Capítulo 4 — O primeiro encontro", path: "nosso-segredo/capitulo-04.mp3", duration: 800 },
+        { id: "capitulo-05", label: "Capítulo 5 — A primeira noite a três", path: "nosso-segredo/capitulo-05.mp3", duration: 778 },
+        { id: "capitulo-06", label: "Capítulo 6 — Viagens secretas", path: "nosso-segredo/capitulo-06.mp3", duration: 653 },
+        { id: "capitulo-07", label: "Capítulo 7 — A vida dupla", path: "nosso-segredo/capitulo-07.mp3", duration: 687 },
+        { id: "capitulo-08", label: "Capítulo 8 — A fotografia", path: "nosso-segredo/capitulo-08.mp3", duration: 785 },
+        { id: "capitulo-09", label: "Capítulo 9 — A exposição", path: "nosso-segredo/capitulo-09.mp3", duration: 699 },
+        { id: "capitulo-10", label: "Capítulo 10 — A decisão", path: "nosso-segredo/capitulo-10.mp3", duration: 703 },
+        { id: "epilogo", label: "Epílogo — Nosso segredo", path: "nosso-segredo/epilogo.mp3", duration: 515 },
+      ],
+    },
+  },
+  { slug: "o-amor-que-eu-escondia", title: "O Amor que Eu Escondia", author: "Luca Vasconcelos", tagline: "O primeiro amor não se escolhe. Ele chega — e muda tudo.", synopsis: "Matheus, 19 anos, nunca namorou e nunca entendeu o que sentia — até perceber que o que sente pelo melhor amigo, Pedro, não é só amizade. Entre a descoberta da própria sexualidade, o medo da família evangélica e a primeira balada, os dois precisam decidir se o amor que escondiam pode, enfim, viver às claras.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 12 arquivos, total 2h43). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O menino da janela", path: "o-amor-que-eu-escondia/prologo.mp3", duration: 274 },
+        { id: "capitulo-01", label: "Capítulo 1 — Amigos desde sempre", path: "o-amor-que-eu-escondia/capitulo-01.mp3", duration: 867 },
+        { id: "capitulo-02", label: "Capítulo 2 — O que eu sinto", path: "o-amor-que-eu-escondia/capitulo-02.mp3", duration: 875 },
+        { id: "capitulo-03", label: "Capítulo 3 — Conflito em casa", path: "o-amor-que-eu-escondia/capitulo-03.mp3", duration: 811 },
+        { id: "capitulo-04", label: "Capítulo 4 — A balada", path: "o-amor-que-eu-escondia/capitulo-04.mp3", duration: 1027 },
+        { id: "capitulo-05", label: "Capítulo 5 — O primeiro beijo", path: "o-amor-que-eu-escondia/capitulo-05.mp3", duration: 936 },
+        { id: "capitulo-06", label: "Capítulo 6 — O segredo", path: "o-amor-que-eu-escondia/capitulo-06.mp3", duration: 1001 },
+        { id: "capitulo-07", label: "Capítulo 7 — A revelação", path: "o-amor-que-eu-escondia/capitulo-07.mp3", duration: 1008 },
+        { id: "capitulo-08", label: "Capítulo 8 — Acolhimento", path: "o-amor-que-eu-escondia/capitulo-08.mp3", duration: 1069 },
+        { id: "capitulo-09", label: "Capítulo 9 — A reconciliação", path: "o-amor-que-eu-escondia/capitulo-09.mp3", duration: 964 },
+        { id: "capitulo-10", label: "Capítulo 10 — Namorados", path: "o-amor-que-eu-escondia/capitulo-10.mp3", duration: 439 },
+        { id: "epilogo", label: "Epílogo — Um ano depois", path: "o-amor-que-eu-escondia/epilogo.mp3", duration: 539 },
+      ],
+    },
+  },
+  { slug: "o-amor-que-nao-podemos-viver", title: "O Amor que Não Podemos Viver", author: "Milo Andrade", tagline: "O desejo não conhece fronteiras — nem as do sangue.", synopsis: "Gabriel e Rafael vivem uma ligação que nenhum dos dois consegue explicar — e da qual nenhum dos dois consegue fugir. Tentam seguir suas vidas, envolvem-se com outros homens, vivem novas paixões — mas o que sentem um pelo outro não desaparece, e cada tentativa de seguir em frente só aproxima o momento em que terão de encarar a verdade. Até onde um desejo pode ir quando não conhece fronteiras?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 13 arquivos, total 2h33). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "capitulo-01", label: "Capítulo 1 — O que não se diz", path: "o-amor-que-nao-podemos-viver/capitulo-01.mp3", duration: 712 },
+        { id: "capitulo-02", label: "Capítulo 2 — O retrato proibido", path: "o-amor-que-nao-podemos-viver/capitulo-02.mp3", duration: 724 },
+        { id: "capitulo-03", label: "Capítulo 3 — Ciúme", path: "o-amor-que-nao-podemos-viver/capitulo-03.mp3", duration: 688 },
+        { id: "capitulo-04", label: "Capítulo 4 — Um português em Brasília", path: "o-amor-que-nao-podemos-viver/capitulo-04.mp3", duration: 858 },
+        { id: "capitulo-05", label: "Capítulo 5 — Dois mundos", path: "o-amor-que-nao-podemos-viver/capitulo-05.mp3", duration: 697 },
+        { id: "capitulo-06", label: "Capítulo 6 — A noite do Thiago", path: "o-amor-que-nao-podemos-viver/capitulo-06.mp3", duration: 757 },
+        { id: "capitulo-07", label: "Capítulo 7 — A confissão", path: "o-amor-que-nao-podemos-viver/capitulo-07.mp3", duration: 737 },
+        { id: "capitulo-08", label: "Capítulo 8 — A casa dos pais", path: "o-amor-que-nao-podemos-viver/capitulo-08.mp3", duration: 686 },
+        { id: "capitulo-09", label: "Capítulo 9 — O preço da verdade", path: "o-amor-que-nao-podemos-viver/capitulo-09.mp3", duration: 715 },
+        { id: "capitulo-10", label: "Capítulo 10 — A decisão de partir", path: "o-amor-que-nao-podemos-viver/capitulo-10.mp3", duration: 700 },
+        { id: "capitulo-11", label: "Capítulo 11 — Do outro lado do oceano", path: "o-amor-que-nao-podemos-viver/capitulo-11.mp3", duration: 702 },
+        { id: "capitulo-12", label: "Capítulo 12 — Uma nova vida", path: "o-amor-que-nao-podemos-viver/capitulo-12.mp3", duration: 678 },
+        { id: "epilogo", label: "Epílogo — Cinco anos depois", path: "o-amor-que-nao-podemos-viver/epilogo.mp3", duration: 583 },
+      ],
+    },
+  },
+  { slug: "o-jogo-da-pegacao", title: "O Jogo da Pegação", author: "Theo Lemos", tagline: "Quem pega por esporte, um dia é pego.", synopsis: "Diego, DJ e promotor de festas no Rio Vermelho, tem um jogo: pegar homens por esporte, marcar ponto num placar no bar do melhor amigo e nunca, nunca se apegar. Salvador é o tabuleiro dele — as boates, o dark room, a praia do Porto da Barra de madrugada. Mas aí aparece André, um arquiteto de São Paulo que não cai no jogo, e um rival disposto a tomar o trono dele. Entre uma suruba e uma aposta final, num jogo em que ninguém se apega, o que acontece quando alguém se recusa a ser só mais um ponto...?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 12 arquivos, total 2h28). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O jogo", path: "o-jogo-da-pegacao/prologo.mp3", duration: 521 },
+        { id: "capitulo-01", label: "Capítulo 1 — O DJ do Rio Vermelho", path: "o-jogo-da-pegacao/capitulo-01.mp3", duration: 732 },
+        { id: "capitulo-02", label: "Capítulo 2 — O placar", path: "o-jogo-da-pegacao/capitulo-02.mp3", duration: 917 },
+        { id: "capitulo-03", label: "Capítulo 3 — O paulista", path: "o-jogo-da-pegacao/capitulo-03.mp3", duration: 942 },
+        { id: "capitulo-04", label: "Capítulo 4 — A primeira noite", path: "o-jogo-da-pegacao/capitulo-04.mp3", duration: 896 },
+        { id: "capitulo-05", label: "Capítulo 5 — O rival", path: "o-jogo-da-pegacao/capitulo-05.mp3", duration: 836 },
+        { id: "capitulo-06", label: "Capítulo 6 — A boate e o dark room", path: "o-jogo-da-pegacao/capitulo-06.mp3", duration: 824 },
+        { id: "capitulo-07", label: "Capítulo 7 — A suruba", path: "o-jogo-da-pegacao/capitulo-07.mp3", duration: 746 },
+        { id: "capitulo-08", label: "Capítulo 8 — O jogo vira", path: "o-jogo-da-pegacao/capitulo-08.mp3", duration: 866 },
+        { id: "capitulo-09", label: "Capítulo 9 — A aposta final", path: "o-jogo-da-pegacao/capitulo-09.mp3", duration: 664 },
+        { id: "capitulo-10", label: "Capítulo 10 — Quem pega por esporte, um dia é pego", path: "o-jogo-da-pegacao/capitulo-10.mp3", duration: 535 },
+        { id: "epilogo", label: "Epílogo — Fora do jogo", path: "o-jogo-da-pegacao/epilogo.mp3", duration: 427 },
+      ],
+    },
+  },
+  { slug: "o-preco-da-lealdade", title: "O Preço da Lealdade", author: "Dante Ribeiro", tagline: "A lealdade tem um preço. O amor não tem.", synopsis: "Brasil, 1867, em plena Guerra do Paraguai. Leonardo Vasconcelos, 34 anos, capitão disciplinado e respeitado, recebe a missão de capturar Rafael, 26 anos, desertor acusado de traição. Durante uma travessia por território hostil, os dois ficam isolados de suas tropas e precisam cooperar para sobreviver. A hostilidade inicial transforma-se em cumplicidade, atração e paixão. Mas Rafael guarda um segredo que pode mudar tudo — e, ao descobri-lo, Leonardo percebe que o homem que deveria prender pode ser o único em quem realmente pode confiar.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 13 arquivos, total 2h13). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O rio que separa", path: "o-preco-da-lealdade/prologo.mp3", duration: 160 },
+        { id: "capitulo-01", label: "Capítulo 1 — A missão", path: "o-preco-da-lealdade/capitulo-01.mp3", duration: 781 },
+        { id: "capitulo-02", label: "Capítulo 2 — O rastro", path: "o-preco-da-lealdade/capitulo-02.mp3", duration: 683 },
+        { id: "capitulo-03", label: "Capítulo 3 — A emboscada", path: "o-preco-da-lealdade/capitulo-03.mp3", duration: 720 },
+        { id: "capitulo-04", label: "Capítulo 4 — A travessia", path: "o-preco-da-lealdade/capitulo-04.mp3", duration: 628 },
+        { id: "capitulo-05", label: "Capítulo 5 — O acampamento", path: "o-preco-da-lealdade/capitulo-05.mp3", duration: 634 },
+        { id: "capitulo-06", label: "Capítulo 6 — O ferimento", path: "o-preco-da-lealdade/capitulo-06.mp3", duration: 772 },
+        { id: "capitulo-07", label: "Capítulo 7 — Os documentos", path: "o-preco-da-lealdade/capitulo-07.mp3", duration: 659 },
+        { id: "capitulo-08", label: "Capítulo 8 — A verdade", path: "o-preco-da-lealdade/capitulo-08.mp3", duration: 573 },
+        { id: "capitulo-09", label: "Capítulo 9 — A decisão", path: "o-preco-da-lealdade/capitulo-09.mp3", duration: 661 },
+        { id: "capitulo-10", label: "Capítulo 10 — A fuga", path: "o-preco-da-lealdade/capitulo-10.mp3", duration: 609 },
+        { id: "capitulo-11", label: "Capítulo 11 — O confronto", path: "o-preco-da-lealdade/capitulo-11.mp3", duration: 568 },
+        { id: "capitulo-12", label: "Capítulo 12 — O preço da lealdade", path: "o-preco-da-lealdade/capitulo-12.mp3", duration: 585 },
+      ],
+    },
+  },
+  { slug: "o-reino-dos-tres-reis", title: "O Reino dos Três Reis", author: "Hugo Barros", tagline: "Três coroas. Três corações. Um amor capaz de destruir ou salvar o mundo.", synopsis: "Durante séculos, o continente de Eldrath permaneceu dividido entre três reinos rivais, separados por guerras, rivalidades e traições antigas. Quando uma força ancestral desperta e uma profecia esquecida vem à tona, os três reis — Erik, Magnus e Lorian — são obrigados a viver sob o mesmo teto de uma fortaleza encantada. Entre ciúmes, disputas de poder e desejos que nenhum deles esperava, nasce entre os três um amor que nenhum acordo político poderia prever. Mas enquanto a paixão cresce, assassinatos misteriosos, criaturas sobrenaturais e conspirações ameaçam destruir a aliança — e o maior perigo pode estar entre eles.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 13 arquivos, total 3h24). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A profecia", path: "o-reino-dos-tres-reis/prologo.mp3", duration: 748 },
+        { id: "capitulo-01", label: "Capítulo 1 — Três coroas", path: "o-reino-dos-tres-reis/capitulo-01.mp3", duration: 1003 },
+        { id: "capitulo-02", label: "Capítulo 2 — A fortaleza", path: "o-reino-dos-tres-reis/capitulo-02.mp3", duration: 1014 },
+        { id: "capitulo-03", label: "Capítulo 3 — O primeiro beijo", path: "o-reino-dos-tres-reis/capitulo-03.mp3", duration: 1091 },
+        { id: "capitulo-04", label: "Capítulo 4 — Ciúme e poder", path: "o-reino-dos-tres-reis/capitulo-04.mp3", duration: 958 },
+        { id: "capitulo-05", label: "Capítulo 5 — A primeira noite", path: "o-reino-dos-tres-reis/capitulo-05.mp3", duration: 1027 },
+        { id: "capitulo-06", label: "Capítulo 6 — O assassino", path: "o-reino-dos-tres-reis/capitulo-06.mp3", duration: 917 },
+        { id: "capitulo-07", label: "Capítulo 7 — Sonhos e memórias", path: "o-reino-dos-tres-reis/capitulo-07.mp3", duration: 824 },
+        { id: "capitulo-08", label: "Capítulo 8 — A traição", path: "o-reino-dos-tres-reis/capitulo-08.mp3", duration: 991 },
+        { id: "capitulo-09", label: "Capítulo 9 — O sacrifício de Magnus", path: "o-reino-dos-tres-reis/capitulo-09.mp3", duration: 1035 },
+        { id: "capitulo-10", label: "Capítulo 10 — A verdadeira profecia", path: "o-reino-dos-tres-reis/capitulo-10.mp3", duration: 919 },
+        { id: "capitulo-11", label: "Capítulo 11 — A última batalha", path: "o-reino-dos-tres-reis/capitulo-11.mp3", duration: 886 },
+        { id: "capitulo-12", label: "Capítulo 12 — Três reis, um coração", path: "o-reino-dos-tres-reis/capitulo-12.mp3", duration: 842 },
+      ],
+    },
+  },
+  { slug: "o-terceiro-de-nos-dois", title: "O Terceiro de Nós Dois", author: "Hugo Barros", tagline: "O amor não segue regras. Ele cria as próprias.", synopsis: "Maurício e Renato estão juntos há quinze anos e vivem um casamento aberto. Durante uma viagem ao Rio, conhecem Bruno, um arquiteto de 35 anos — e o que parecia uma experiência passageira vira a possibilidade de um relacionamento a três, enfrentando o julgamento familiar, os ciúmes e os desafios de construir uma relação fora dos padrões.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 11 arquivos, total 2h36). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — Quinze anos", path: "o-terceiro-de-nos-dois/prologo.mp3", duration: 257 },
+        { id: "capitulo-01", label: "Capítulo 1 — O casamento aberto", path: "o-terceiro-de-nos-dois/capitulo-01.mp3", duration: 882 },
+        { id: "capitulo-02", label: "Capítulo 2 — A viagem", path: "o-terceiro-de-nos-dois/capitulo-02.mp3", duration: 842 },
+        { id: "capitulo-03", label: "Capítulo 3 — O arquiteto", path: "o-terceiro-de-nos-dois/capitulo-03.mp3", duration: 919 },
+        { id: "capitulo-04", label: "Capítulo 4 — A primeira noite a três", path: "o-terceiro-de-nos-dois/capitulo-04.mp3", duration: 920 },
+        { id: "capitulo-05", label: "Capítulo 5 — A volta para casa", path: "o-terceiro-de-nos-dois/capitulo-05.mp3", duration: 989 },
+        { id: "capitulo-06", label: "Capítulo 6 — O ciúme", path: "o-terceiro-de-nos-dois/capitulo-06.mp3", duration: 1079 },
+        { id: "capitulo-07", label: "Capítulo 7 — A família", path: "o-terceiro-de-nos-dois/capitulo-07.mp3", duration: 982 },
+        { id: "capitulo-08", label: "Capítulo 8 — A rotina a três", path: "o-terceiro-de-nos-dois/capitulo-08.mp3", duration: 835 },
+        { id: "capitulo-09", label: "Capítulo 9 — A crise", path: "o-terceiro-de-nos-dois/capitulo-09.mp3", duration: 905 },
+        { id: "capitulo-10", label: "Capítulo 10 — O nosso jeito de amar", path: "o-terceiro-de-nos-dois/capitulo-10.mp3", duration: 785 },
+      ],
+    },
+  },
+  { slug: "entre-tres-desejos", title: "O Triângulo", author: "Milo Andrade", tagline: "Quando amar dois homens deixa de ser uma escolha.", synopsis: "Lucas Montenegro, 23, estudante de Arquitetura, Gabriel Azevedo, 24, de Psicologia, e Rafael Vasconcelos, 25, de Direito, passam a dividir um apartamento perto do campus, em Porto Alegre. O que devia ser só convivência estudantil vira uma relação intensa de atração, intimidade e paixão: Lucas deseja Gabriel, Gabriel se sente atraído por Rafael, e Rafael quer os dois. Entre festas universitárias, encontros secretos, noites de intimidade e crises de ciúmes, os três estabelecem uma relação que desafia as convenções — e descobrem que compartilhar o desejo pode ser muito mais do que prazer.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 14 arquivos, total 2h21). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O apartamento", path: "entre-tres-desejos/prologo.mp3", duration: 259 },
+        { id: "capitulo-01", label: "Capítulo 1 — A mudança", path: "entre-tres-desejos/capitulo-01.mp3", duration: 740 },
+        { id: "capitulo-02", label: "Capítulo 2 — Olhares na cozinha", path: "entre-tres-desejos/capitulo-02.mp3", duration: 688 },
+        { id: "capitulo-03", label: "Capítulo 3 — A festa na Cidade Baixa", path: "entre-tres-desejos/capitulo-03.mp3", duration: 796 },
+        { id: "capitulo-04", label: "Capítulo 4 — A primeira noite", path: "entre-tres-desejos/capitulo-04.mp3", duration: 649 },
+        { id: "capitulo-05", label: "Capítulo 5 — O jogo de Rafael", path: "entre-tres-desejos/capitulo-05.mp3", duration: 583 },
+        { id: "capitulo-06", label: "Capítulo 6 — A primeira vez a três", path: "entre-tres-desejos/capitulo-06.mp3", duration: 667 },
+        { id: "capitulo-07", label: "Capítulo 7 — Ciúmes", path: "entre-tres-desejos/capitulo-07.mp3", duration: 641 },
+        { id: "capitulo-08", label: "Capítulo 8 — Noites de outros", path: "entre-tres-desejos/capitulo-08.mp3", duration: 599 },
+        { id: "capitulo-09", label: "Capítulo 9 — A confissão", path: "entre-tres-desejos/capitulo-09.mp3", duration: 572 },
+        { id: "capitulo-10", label: "Capítulo 10 — A decisão", path: "entre-tres-desejos/capitulo-10.mp3", duration: 746 },
+        { id: "capitulo-11", label: "Capítulo 11 — A vida de três", path: "entre-tres-desejos/capitulo-11.mp3", duration: 534 },
+        { id: "capitulo-12", label: "Capítulo 12 — O futuro", path: "entre-tres-desejos/capitulo-12.mp3", duration: 772 },
+        { id: "epilogo", label: "Epílogo — O pôr do sol", path: "entre-tres-desejos/epilogo.mp3", duration: 258 },
+      ],
+    },
+  },
+  { slug: "o-ultimo-segredo-de-nos-dois", title: "O Último Segredo de Nós Dois", author: "Dante Ribeiro", tagline: "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", synopsis: "Aos 42 anos, Gabriel acreditava ter aprendido a viver sozinho — até conhecer Miguel, fotógrafo de 38 anos, em Pipa. A atração vira uma relação intensa, mas Miguel parece conhecer Gabriel bem demais para um desconhecido — e cada resposta dele abre uma pergunta nova. Entre o desejo e a desconfiança, Gabriel vai ter de descobrir quem é, de verdade, o homem ao seu lado… antes que o passado os alcance?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 10 arquivos, total 3h59). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "capitulo-01", label: "Capítulo 1 — O encontro que não deveria acontecer", path: "o-ultimo-segredo-de-nos-dois/capitulo-01.mp3", duration: 989 },
+        { id: "capitulo-02", label: "Capítulo 2 — A intimidade dos desconhecidos", path: "o-ultimo-segredo-de-nos-dois/capitulo-02.mp3", duration: 1123 },
+        { id: "capitulo-03", label: "Capítulo 3 — Uma noite sem promessas", path: "o-ultimo-segredo-de-nos-dois/capitulo-03.mp3", duration: 1260 },
+        { id: "capitulo-04", label: "Capítulo 4 — O que os olhos não escondem", path: "o-ultimo-segredo-de-nos-dois/capitulo-04.mp3", duration: 1390 },
+        { id: "capitulo-05", label: "Capítulo 5 — A fotografia esquecida", path: "o-ultimo-segredo-de-nos-dois/capitulo-05.mp3", duration: 1384 },
+        { id: "capitulo-06", label: "Capítulo 6 — Entre o amor e a mentira", path: "o-ultimo-segredo-de-nos-dois/capitulo-06.mp3", duration: 1578 },
+        { id: "capitulo-07", label: "Capítulo 7 — As cartas que nunca chegaram", path: "o-ultimo-segredo-de-nos-dois/capitulo-07.mp3", duration: 1646 },
+        { id: "capitulo-08", label: "Capítulo 8 — O preço da verdade", path: "o-ultimo-segredo-de-nos-dois/capitulo-08.mp3", duration: 1601 },
+        { id: "capitulo-09", label: "Capítulo 9 — O último segredo de nós dois", path: "o-ultimo-segredo-de-nos-dois/capitulo-09.mp3", duration: 1802 },
+        { id: "capitulo-10", label: "Capítulo 10 — Depois de todas as verdades", path: "o-ultimo-segredo-de-nos-dois/capitulo-10.mp3", duration: 1604 },
+      ],
+    },
+  },
+  { slug: "o-verao-de-nos-tres", title: "O Verão que Nos Uniu", author: "Hugo Barros", tagline: "Alguns amores duram um verão — e ficam para sempre.", synopsis: "Bruno, 30 anos, chegou a Pipa para esquecer um término — e encontrou Gustavo, dono de uma pousada, e Felipe, instrutor de surfe. Entre festas, beijos ardentes e noites de verão, os três vivem um trisal intenso — mas as férias têm prazo, o ciúme chega, e o que parecia só verão começa a pedir mais do que três corações sabem dar… Será que um amor nascido numa estação sobrevive quando ela acaba?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 11 arquivos, total 2h32). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — Pipa em janeiro", path: "o-verao-de-nos-tres/prologo.mp3", duration: 237 },
+        { id: "capitulo-01", label: "Capítulo 1 — Chegada a Pipa", path: "o-verao-de-nos-tres/capitulo-01.mp3", duration: 891 },
+        { id: "capitulo-02", label: "Capítulo 2 — A festa", path: "o-verao-de-nos-tres/capitulo-02.mp3", duration: 877 },
+        { id: "capitulo-03", label: "Capítulo 3 — O beijo ardente", path: "o-verao-de-nos-tres/capitulo-03.mp3", duration: 964 },
+        { id: "capitulo-04", label: "Capítulo 4 — O trisal", path: "o-verao-de-nos-tres/capitulo-04.mp3", duration: 870 },
+        { id: "capitulo-05", label: "Capítulo 5 — A vida a três", path: "o-verao-de-nos-tres/capitulo-05.mp3", duration: 901 },
+        { id: "capitulo-06", label: "Capítulo 6 — A festa maior", path: "o-verao-de-nos-tres/capitulo-06.mp3", duration: 834 },
+        { id: "capitulo-07", label: "Capítulo 7 — A rachadura", path: "o-verao-de-nos-tres/capitulo-07.mp3", duration: 871 },
+        { id: "capitulo-08", label: "Capítulo 8 — A briga", path: "o-verao-de-nos-tres/capitulo-08.mp3", duration: 941 },
+        { id: "capitulo-09", label: "Capítulo 9 — A despedida", path: "o-verao-de-nos-tres/capitulo-09.mp3", duration: 921 },
+        { id: "capitulo-10", label: "Capítulo 10 — O casal que ficou", path: "o-verao-de-nos-tres/capitulo-10.mp3", duration: 869 },
+      ],
+    },
+  },
+  { slug: "onde-o-amor-cabe-em-tres", title: "Onde o Amor Cabe em Três", author: "Hugo Barros", tagline: "O amor não se divide. Ele se multiplica.", synopsis: "Davi e Luan vivem um amor de cinco anos em Boa Viagem, no Recife — até Théo voltar à cidade e entrar na vida dos dois. Entre beijos, noites a três e verdades difíceis, o que parecia um amor de dois começa a não caber mais em dois corações… e nenhum dos três sabe até onde isso pode chegar.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 11 arquivos, total 2h36). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O mar de Boa Viagem", path: "onde-o-amor-cabe-em-tres/prologo.mp3", duration: 436 },
+        { id: "capitulo-01", label: "Capítulo 1 — A rotina de dois", path: "onde-o-amor-cabe-em-tres/capitulo-01.mp3", duration: 895 },
+        { id: "capitulo-02", label: "Capítulo 2 — O médico da emergência", path: "onde-o-amor-cabe-em-tres/capitulo-02.mp3", duration: 915 },
+        { id: "capitulo-03", label: "Capítulo 3 — A conversa que ninguém queria ter", path: "onde-o-amor-cabe-em-tres/capitulo-03.mp3", duration: 881 },
+        { id: "capitulo-04", label: "Capítulo 4 — A vida a três", path: "onde-o-amor-cabe-em-tres/capitulo-04.mp3", duration: 894 },
+        { id: "capitulo-05", label: "Capítulo 5 — A verdade do Théo", path: "onde-o-amor-cabe-em-tres/capitulo-05.mp3", duration: 887 },
+        { id: "capitulo-06", label: "Capítulo 6 — O silêncio do Luan", path: "onde-o-amor-cabe-em-tres/capitulo-06.mp3", duration: 893 },
+        { id: "capitulo-07", label: "Capítulo 7 — A noite do hospital", path: "onde-o-amor-cabe-em-tres/capitulo-07.mp3", duration: 885 },
+        { id: "capitulo-08", label: "Capítulo 8 — O pedido", path: "onde-o-amor-cabe-em-tres/capitulo-08.mp3", duration: 933 },
+        { id: "capitulo-09", label: "Capítulo 9 — As famílias", path: "onde-o-amor-cabe-em-tres/capitulo-09.mp3", duration: 895 },
+        { id: "capitulo-10", label: "Capítulo 10 — Onde o amor cabe em três", path: "onde-o-amor-cabe-em-tres/capitulo-10.mp3", duration: 887 },
+      ],
+    },
+  },
+  { slug: "pecado-e-redencao", title: "Pecado e Redenção", author: "Luca Vasconcelos", exclusive: true, tagline: "Entre a fé que os ensinou a renunciar e o amor que os ensinou a viver.", synopsis: "Gabriel Montenegro, 32 anos, é padre numa pequena cidade histórica de Minas Gerais. Rafael Vasconcelos, 35, arquiteto contratado para restaurar a igreja matriz, é assumidamente gay e perdeu a fé. Entre a restauração, conversas na madrugada e encontros que ninguém pode ver, a atração entre os dois cresce — e Gabriel começa a se perguntar se a vocação que sempre o guiou foi mesmo uma escolha… ou um esconderijo. Até onde a fé aguenta quando o desejo bate à porta da igreja?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 13 arquivos, total 3h26). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A cidade das igrejas", path: "pecado-e-redencao/prologo.mp3", duration: 617 },
+        { id: "capitulo-01", label: "Capítulo 1 — O padre da matriz", path: "pecado-e-redencao/capitulo-01.mp3", duration: 1110 },
+        { id: "capitulo-02", label: "Capítulo 2 — O arquiteto", path: "pecado-e-redencao/capitulo-02.mp3", duration: 1019 },
+        { id: "capitulo-03", label: "Capítulo 3 — Pedra sobre pedra", path: "pecado-e-redencao/capitulo-03.mp3", duration: 989 },
+        { id: "capitulo-04", label: "Capítulo 4 — Conversas na madrugada", path: "pecado-e-redencao/capitulo-04.mp3", duration: 976 },
+        { id: "capitulo-05", label: "Capítulo 5 — O primeiro beijo", path: "pecado-e-redencao/capitulo-05.mp3", duration: 1165 },
+        { id: "capitulo-06", label: "Capítulo 6 — A fotografia", path: "pecado-e-redencao/capitulo-06.mp3", duration: 886 },
+        { id: "capitulo-07", label: "Capítulo 7 — Chantagem", path: "pecado-e-redencao/capitulo-07.mp3", duration: 961 },
+        { id: "capitulo-08", label: "Capítulo 8 — Os arquivos da paróquia", path: "pecado-e-redencao/capitulo-08.mp3", duration: 1067 },
+        { id: "capitulo-09", label: "Capítulo 9 — Cartas de quarenta anos", path: "pecado-e-redencao/capitulo-09.mp3", duration: 925 },
+        { id: "capitulo-10", label: "Capítulo 10 — O escândalo", path: "pecado-e-redencao/capitulo-10.mp3", duration: 843 },
+        { id: "capitulo-11", label: "Capítulo 11 — A decisão", path: "pecado-e-redencao/capitulo-11.mp3", duration: 956 },
+        { id: "capitulo-12", label: "Capítulo 12 — Restauração", path: "pecado-e-redencao/capitulo-12.mp3", duration: 897 },
+      ],
+    },
+  },
+  { slug: "quando-nossos-corpos-mentem", title: "Quando Nossos Corpos Mentem", author: "Dante Ribeiro", tagline: "Há desejos que a boca nega, mas o corpo insiste em revelar.", synopsis: "Henrique Valença sempre acreditou que o desejo poderia ser controlado. Até conhecer Gabriel Montenegro durante uma exposição fotográfica no Recife. Entre encontros secretos, noites de sedução e confissões incompletas, os dois mergulham numa relação na qual a atração é tão intensa quanto a desconfiança — e Gabriel esconde algo que não consegue contar. O que será que ele guarda há tanto tempo… e o que acontece quando a verdade finalmente vem à tona?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 11 arquivos, total 3h51). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "capitulo-01", label: "Capítulo 1 — O Olhar que Despiu o Silêncio", path: "quando-nossos-corpos-mentem/capitulo-01.mp3", duration: 1016 },
+        { id: "capitulo-02", label: "Capítulo 2 — O Perigo de Estar Perto", path: "quando-nossos-corpos-mentem/capitulo-02.mp3", duration: 1117 },
+        { id: "capitulo-03", label: "Capítulo 3 — O Beijo que Não Deveria Acontecer", path: "quando-nossos-corpos-mentem/capitulo-03.mp3", duration: 1144 },
+        { id: "capitulo-04", label: "Capítulo 4 — A Geografia do Desejo", path: "quando-nossos-corpos-mentem/capitulo-04.mp3", duration: 1514 },
+        { id: "capitulo-05", label: "Capítulo 5 — Aquilo que Gabriel Esconde", path: "quando-nossos-corpos-mentem/capitulo-05.mp3", duration: 1407 },
+        { id: "capitulo-06", label: "Capítulo 6 — Quando Nossos Corpos Mentem", path: "quando-nossos-corpos-mentem/capitulo-06.mp3", duration: 1379 },
+        { id: "capitulo-07", label: "Capítulo 7 — Uma Noite Longe do Mundo", path: "quando-nossos-corpos-mentem/capitulo-07.mp3", duration: 1557 },
+        { id: "capitulo-08", label: "Capítulo 8 — A Verdade Debaixo da Pele", path: "quando-nossos-corpos-mentem/capitulo-08.mp3", duration: 1519 },
+        { id: "capitulo-09", label: "Capítulo 9 — O Desejo Também Dói", path: "quando-nossos-corpos-mentem/capitulo-09.mp3", duration: 1698 },
+        { id: "capitulo-10", label: "Capítulo 10 — Finalmente, Sem Mentiras", path: "quando-nossos-corpos-mentem/capitulo-10.mp3", duration: 1244 },
+        { id: "epilogo", label: "Epílogo — A janela permanece aberta", path: "quando-nossos-corpos-mentem/epilogo.mp3", duration: 305 },
+      ],
+    },
+  },
+  { slug: "rivais-na-pista", title: "Rivais na Pista", author: "Theo Lemos", tagline: "A velocidade era sua paixão. O amor, seu maior risco.", synopsis: "Arthur, piloto brasileiro de 29 anos, e Matteo, piloto italiano de 31, são rivais nas pistas e amantes em segredo. Entre Mônaco, Dubai e São Paulo, vivem corridas, festas luxuosas e noites que ninguém pode saber — até que, no meio da temporada, um susto na pista muda tudo. Entre a velocidade e o amor, os dois terão de descobrir em quem confiar… antes que o próximo risco seja o último?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 12 arquivos, total 3h07). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "capitulo-01", label: "Capítulo 1 — A largada", path: "rivais-na-pista/capitulo-01.mp3", duration: 933 },
+        { id: "capitulo-02", label: "Capítulo 2 — O iate", path: "rivais-na-pista/capitulo-02.mp3", duration: 1017 },
+        { id: "capitulo-03", label: "Capítulo 3 — Dubai", path: "rivais-na-pista/capitulo-03.mp3", duration: 962 },
+        { id: "capitulo-04", label: "Capítulo 4 — O acidente", path: "rivais-na-pista/capitulo-04.mp3", duration: 955 },
+        { id: "capitulo-05", label: "Capítulo 5 — São Paulo", path: "rivais-na-pista/capitulo-05.mp3", duration: 983 },
+        { id: "capitulo-06", label: "Capítulo 6 — Festas e fachadas", path: "rivais-na-pista/capitulo-06.mp3", duration: 913 },
+        { id: "capitulo-07", label: "Capítulo 7 — A jornalista", path: "rivais-na-pista/capitulo-07.mp3", duration: 895 },
+        { id: "capitulo-08", label: "Capítulo 8 — O sabotador", path: "rivais-na-pista/capitulo-08.mp3", duration: 895 },
+        { id: "capitulo-09", label: "Capítulo 9 — A confissão", path: "rivais-na-pista/capitulo-09.mp3", duration: 1031 },
+        { id: "capitulo-10", label: "Capítulo 10 — A volta", path: "rivais-na-pista/capitulo-10.mp3", duration: 879 },
+        { id: "capitulo-11", label: "Capítulo 11 — A decisão", path: "rivais-na-pista/capitulo-11.mp3", duration: 895 },
+        { id: "capitulo-12", label: "Capítulo 12 — Na contramão", path: "rivais-na-pista/capitulo-12.mp3", duration: 905 },
+      ],
+    },
+  },
+  { slug: "terra-a-vista", title: "Terra à Vista", author: "Milo Andrade", tagline: "Eles vieram de mundos diferentes. Encontraram um no outro uma razão para desafiar o próprio destino.", synopsis: "Março de 1500. A esquadra de Pedro Álvares Cabral avista uma terra que nenhum mapa conhece. Entre os homens que descem à praia está Duarte de Albuquerque, 27 anos, jovem português de família nobre que atravessou o mar carregando um segredo que jamais ousou revelar. Na mata, longe dos outros portugueses, ele se perde — e é encontrado por Arani, 25 anos, indígena corajoso, independente e profundamente ligado ao seu povo. Apesar das diferenças e da barreira do idioma, os dois se reconhecem: a curiosidade vira amizade, a amizade vira desejo e o desejo vira uma paixão que nenhum dos dois consegue ignorar. Enquanto Duarte descobre uma liberdade que jamais experimentou em Portugal, Arani começa a enxergar o que os estrangeiros realmente vieram buscar. E, entre dois mundos que se olham pela primeira vez, Duarte vai precisar decidir o que vale mais: tudo o que deixou para trás — ou o homem que encontrou naquela terra.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 14 arquivos, total 2h47). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A terra que o mar escondia", path: "terra-a-vista/prologo.mp3", duration: 133 },
+        { id: "capitulo-01", label: "Capítulo 1 — A ordem do pai", path: "terra-a-vista/capitulo-01.mp3", duration: 855 },
+        { id: "capitulo-02", label: "Capítulo 2 — Terra à vista", path: "terra-a-vista/capitulo-02.mp3", duration: 806 },
+        { id: "capitulo-03", label: "Capítulo 3 — A mata", path: "terra-a-vista/capitulo-03.mp3", duration: 845 },
+        { id: "capitulo-04", label: "Capítulo 4 — O cuidado", path: "terra-a-vista/capitulo-04.mp3", duration: 697 },
+        { id: "capitulo-05", label: "Capítulo 5 — A aldeia", path: "terra-a-vista/capitulo-05.mp3", duration: 975 },
+        { id: "capitulo-06", label: "Capítulo 6 — A língua do coração", path: "terra-a-vista/capitulo-06.mp3", duration: 789 },
+        { id: "capitulo-07", label: "Capítulo 7 — O sacerdote", path: "terra-a-vista/capitulo-07.mp3", duration: 794 },
+        { id: "capitulo-08", label: "Capítulo 8 — O rio", path: "terra-a-vista/capitulo-08.mp3", duration: 906 },
+        { id: "capitulo-09", label: "Capítulo 9 — A ameaça", path: "terra-a-vista/capitulo-09.mp3", duration: 740 },
+        { id: "capitulo-10", label: "Capítulo 10 — A escolha de Arani", path: "terra-a-vista/capitulo-10.mp3", duration: 889 },
+        { id: "capitulo-11", label: "Capítulo 11 — O confronto", path: "terra-a-vista/capitulo-11.mp3", duration: 933 },
+        { id: "capitulo-12", label: "Capítulo 12 — Ficar ou partir", path: "terra-a-vista/capitulo-12.mp3", duration: 505 },
+        { id: "epilogo", label: "Epílogo — Um ano depois", path: "terra-a-vista/epilogo.mp3", duration: 208 },
+      ],
+    },
+  },
+  { slug: "tres-homens-e-uma-cama", title: "Uma Cama para Três", author: "Hugo Barros", tagline: "O desejo os aproximou. O amor os manteve juntos.", synopsis: "Eduardo e Rafael são um casal há cinco anos, mas a rotina esfriou o desejo. De férias numa casa de praia, conhecem Matheus, personal trainer de 28 anos — e a química entre os três é imediata. O que começa como uma experiência sem promessas vira uma paixão compartilhada, e os três precisam descobrir se um amor a três cabe na vida de todos.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 12 arquivos, total 2h45). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A rotina", path: "tres-homens-e-uma-cama/prologo.mp3", duration: 593 },
+        { id: "capitulo-01", label: "Capítulo 1 — Cinco anos", path: "tres-homens-e-uma-cama/capitulo-01.mp3", duration: 710 },
+        { id: "capitulo-02", label: "Capítulo 2 — A casa de praia", path: "tres-homens-e-uma-cama/capitulo-02.mp3", duration: 784 },
+        { id: "capitulo-03", label: "Capítulo 3 — O personal trainer", path: "tres-homens-e-uma-cama/capitulo-03.mp3", duration: 850 },
+        { id: "capitulo-04", label: "Capítulo 4 — A química", path: "tres-homens-e-uma-cama/capitulo-04.mp3", duration: 906 },
+        { id: "capitulo-05", label: "Capítulo 5 — A primeira noite a três", path: "tres-homens-e-uma-cama/capitulo-05.mp3", duration: 1091 },
+        { id: "capitulo-06", label: "Capítulo 6 — As férias", path: "tres-homens-e-uma-cama/capitulo-06.mp3", duration: 901 },
+        { id: "capitulo-07", label: "Capítulo 7 — O retorno", path: "tres-homens-e-uma-cama/capitulo-07.mp3", duration: 861 },
+        { id: "capitulo-08", label: "Capítulo 8 — A distância", path: "tres-homens-e-uma-cama/capitulo-08.mp3", duration: 950 },
+        { id: "capitulo-09", label: "Capítulo 9 — O ciúme", path: "tres-homens-e-uma-cama/capitulo-09.mp3", duration: 880 },
+        { id: "capitulo-10", label: "Capítulo 10 — A família", path: "tres-homens-e-uma-cama/capitulo-10.mp3", duration: 858 },
+        { id: "epilogo", label: "Epílogo — Três", path: "tres-homens-e-uma-cama/epilogo.mp3", duration: 564 },
+      ],
+    },
+  },
+  { slug: "um-amor-de-peso", title: "Um Amor de Peso", author: "Theo Lemos", tagline: "Eles tinham beleza, músculos e confiança. Ele tinha o coração que os dois queriam conquistar.", synopsis: "Felipe Albuquerque, confeiteiro, levava uma vida tranquila até que Leonardo e Rafael — dois homens lindos e antigos rivais de faculdade — entram em sua vida ao mesmo tempo e se apaixonam por ele. Felipe impõe uma regra: quem quiser seu coração terá de mostrar muito mais do que beleza.",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 13 arquivos, total 3h36). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — O cheiro de chocolate", path: "um-amor-de-peso/prologo.mp3", duration: 269 },
+        { id: "capitulo-01", label: "Capítulo 1 — Dois homens, um engano", path: "um-amor-de-peso/capitulo-01.mp3", duration: 1031 },
+        { id: "capitulo-02", label: "Capítulo 2 — A reforma", path: "um-amor-de-peso/capitulo-02.mp3", duration: 1146 },
+        { id: "capitulo-03", label: "Capítulo 3 — O bolo que pegou fogo", path: "um-amor-de-peso/capitulo-03.mp3", duration: 940 },
+        { id: "capitulo-04", label: "Capítulo 4 — A serenata errada", path: "um-amor-de-peso/capitulo-04.mp3", duration: 1311 },
+        { id: "capitulo-05", label: "Capítulo 5 — A planilha", path: "um-amor-de-peso/capitulo-05.mp3", duration: 1008 },
+        { id: "capitulo-06", label: "Capítulo 6 — O mesmo restaurante", path: "um-amor-de-peso/capitulo-06.mp3", duration: 979 },
+        { id: "capitulo-07", label: "Capítulo 7 — Almoço de família", path: "um-amor-de-peso/capitulo-07.mp3", duration: 1005 },
+        { id: "capitulo-08", label: "Capítulo 8 — A viagem", path: "um-amor-de-peso/capitulo-08.mp3", duration: 1379 },
+        { id: "capitulo-09", label: "Capítulo 9 — Depois da viagem", path: "um-amor-de-peso/capitulo-09.mp3", duration: 1108 },
+        { id: "capitulo-10", label: "Capítulo 10 — A disputa continua", path: "um-amor-de-peso/capitulo-10.mp3", duration: 961 },
+        { id: "capitulo-11", label: "Capítulo 11 — A regra", path: "um-amor-de-peso/capitulo-11.mp3", duration: 944 },
+        { id: "capitulo-12", label: "Capítulo 12 — Um amor de peso", path: "um-amor-de-peso/capitulo-12.mp3", duration: 920 },
+      ],
+    },
+  },
 ];
 
 // ---- Estado ----
