@@ -89,7 +89,8 @@ const MSG_NO_PAID =
 // books; se o banco não responder, o catálogo local é usado com
 // files_ready = false ("Livro em preparação").
 // `exclusive: true` (decisão de Paulo em 14/12/2026: Pecado e Redenção e
-// Entre Dois Espelhos) tira o livro da grade comum e o mostra na seção
+// Entre Dois Espelhos; em 15/12/2026 entrou também O Amor que Não
+// Podemos Viver) tira o livro da grade comum e o mostra na seção
 // "Exclusivos para assinantes", com selo EXCLUSIVO e o mesmo botão
 // Ler agora. O total do catálogo não muda: os exclusivos só mudam de seção.
 const CATALOG = [
@@ -423,7 +424,7 @@ const CATALOG = [
       ],
     },
   },
-  { slug: "o-amor-que-nao-podemos-viver", title: "O Amor que Não Podemos Viver", author: "Milo Andrade", tagline: "O desejo não conhece fronteiras — nem as do sangue.", synopsis: "Gabriel e Rafael vivem uma ligação que nenhum dos dois consegue explicar — e da qual nenhum dos dois consegue fugir. Tentam seguir suas vidas, envolvem-se com outros homens, vivem novas paixões — mas o que sentem um pelo outro não desaparece, e cada tentativa de seguir em frente só aproxima o momento em que terão de encarar a verdade. Até onde um desejo pode ir quando não conhece fronteiras?",
+  { slug: "o-amor-que-nao-podemos-viver", title: "O Amor que Não Podemos Viver", author: "Milo Andrade", exclusive: true, tagline: "O desejo não conhece fronteiras — nem as do sangue.", synopsis: "Gabriel e Rafael vivem uma ligação que nenhum dos dois consegue explicar — e da qual nenhum dos dois consegue fugir. Tentam seguir suas vidas, envolvem-se com outros homens, vivem novas paixões — mas o que sentem um pelo outro não desaparece, e cada tentativa de seguir em frente só aproxima o momento em que terão de encarar a verdade. Até onde um desejo pode ir quando não conhece fronteiras?",
     // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
     // romântica 1, 13 arquivos, total 2h33). Mesmo contrato
     // open-audio (slug+chapter) dos demais: quem assina a URL é
