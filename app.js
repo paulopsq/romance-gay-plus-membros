@@ -212,6 +212,27 @@ const CATALOG = [
       ],
     },
   },
+  { slug: "o-ultimo-segredo-de-nos-dois", title: "Antes que o Passado Nos Alcance", author: "Dante Ribeiro", tagline: "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", synopsis: "Aos 42 anos, Gabriel acreditava ter aprendido a viver sozinho — até conhecer Miguel, fotógrafo de 38 anos, em Pipa. A atração vira uma relação intensa, mas Miguel parece conhecer Gabriel bem demais para um desconhecido — e cada resposta dele abre uma pergunta nova. Entre o desejo e a desconfiança, Gabriel vai ter de descobrir quem é, de verdade, o homem ao seu lado… antes que o passado os alcance?",
+    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
+    // romântica 1, 10 arquivos, total 3h59). Mesmo contrato
+    // open-audio (slug+chapter) dos demais: quem assina a URL é
+    // o servidor; `bucket: "b2"` é só referência da origem.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "capitulo-01", label: "Capítulo 1 — O encontro que não deveria acontecer", path: "o-ultimo-segredo-de-nos-dois/capitulo-01.mp3", duration: 989 },
+        { id: "capitulo-02", label: "Capítulo 2 — A intimidade dos desconhecidos", path: "o-ultimo-segredo-de-nos-dois/capitulo-02.mp3", duration: 1123 },
+        { id: "capitulo-03", label: "Capítulo 3 — Uma noite sem promessas", path: "o-ultimo-segredo-de-nos-dois/capitulo-03.mp3", duration: 1260 },
+        { id: "capitulo-04", label: "Capítulo 4 — O que os olhos não escondem", path: "o-ultimo-segredo-de-nos-dois/capitulo-04.mp3", duration: 1390 },
+        { id: "capitulo-05", label: "Capítulo 5 — A fotografia esquecida", path: "o-ultimo-segredo-de-nos-dois/capitulo-05.mp3", duration: 1384 },
+        { id: "capitulo-06", label: "Capítulo 6 — Entre o amor e a mentira", path: "o-ultimo-segredo-de-nos-dois/capitulo-06.mp3", duration: 1578 },
+        { id: "capitulo-07", label: "Capítulo 7 — As cartas que nunca chegaram", path: "o-ultimo-segredo-de-nos-dois/capitulo-07.mp3", duration: 1646 },
+        { id: "capitulo-08", label: "Capítulo 8 — O preço da verdade", path: "o-ultimo-segredo-de-nos-dois/capitulo-08.mp3", duration: 1601 },
+        { id: "capitulo-09", label: "Capítulo 9 — O último segredo de nós dois", path: "o-ultimo-segredo-de-nos-dois/capitulo-09.mp3", duration: 1802 },
+        { id: "capitulo-10", label: "Capítulo 10 — Depois de todas as verdades", path: "o-ultimo-segredo-de-nos-dois/capitulo-10.mp3", duration: 1604 },
+      ],
+    },
+  },
   {
     slug: "colecionador-de-encontros", title: "Colecionador de Encontros", author: "Theo Lemos", tagline: "Ele colecionava encontros. Até aprender a ficar.", synopsis: "Eduardo, 49 anos, colecionava encontros — balada, sauna, festas, viagens — mas não sabia como construir uma história de amor. Durante um ano, ele escreve um diário sobre suas experiências afetivas e sexuais. Ao revisitar cada encontro, começa a compreender suas escolhas, seus desejos e sua dificuldade de criar vínculos. Uma narrativa confessional sobre liberdade sexual, envelhecimento, prazer e autoconhecimento — e sobre aprender, enfim, a ficar.",
     // Áudio via Backblaze B2 (preparado em 14/12/2026; voz
@@ -563,27 +584,6 @@ const CATALOG = [
         { id: "capitulo-11", label: "Capítulo 11 — A vida de três", path: "entre-tres-desejos/capitulo-11.mp3", duration: 534 },
         { id: "capitulo-12", label: "Capítulo 12 — O futuro", path: "entre-tres-desejos/capitulo-12.mp3", duration: 772 },
         { id: "epilogo", label: "Epílogo — O pôr do sol", path: "entre-tres-desejos/epilogo.mp3", duration: 258 },
-      ],
-    },
-  },
-  { slug: "o-ultimo-segredo-de-nos-dois", title: "O Último Segredo de Nós Dois", author: "Dante Ribeiro", tagline: "Alguns amores sobrevivem ao tempo. Outros precisam sobreviver à verdade.", synopsis: "Aos 42 anos, Gabriel acreditava ter aprendido a viver sozinho — até conhecer Miguel, fotógrafo de 38 anos, em Pipa. A atração vira uma relação intensa, mas Miguel parece conhecer Gabriel bem demais para um desconhecido — e cada resposta dele abre uma pergunta nova. Entre o desejo e a desconfiança, Gabriel vai ter de descobrir quem é, de verdade, o homem ao seu lado… antes que o passado os alcance?",
-    // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
-    // romântica 1, 10 arquivos, total 3h59). Mesmo contrato
-    // open-audio (slug+chapter) dos demais: quem assina a URL é
-    // o servidor; `bucket: "b2"` é só referência da origem.
-    audio: {
-      bucket: "b2",
-      chapters: [
-        { id: "capitulo-01", label: "Capítulo 1 — O encontro que não deveria acontecer", path: "o-ultimo-segredo-de-nos-dois/capitulo-01.mp3", duration: 989 },
-        { id: "capitulo-02", label: "Capítulo 2 — A intimidade dos desconhecidos", path: "o-ultimo-segredo-de-nos-dois/capitulo-02.mp3", duration: 1123 },
-        { id: "capitulo-03", label: "Capítulo 3 — Uma noite sem promessas", path: "o-ultimo-segredo-de-nos-dois/capitulo-03.mp3", duration: 1260 },
-        { id: "capitulo-04", label: "Capítulo 4 — O que os olhos não escondem", path: "o-ultimo-segredo-de-nos-dois/capitulo-04.mp3", duration: 1390 },
-        { id: "capitulo-05", label: "Capítulo 5 — A fotografia esquecida", path: "o-ultimo-segredo-de-nos-dois/capitulo-05.mp3", duration: 1384 },
-        { id: "capitulo-06", label: "Capítulo 6 — Entre o amor e a mentira", path: "o-ultimo-segredo-de-nos-dois/capitulo-06.mp3", duration: 1578 },
-        { id: "capitulo-07", label: "Capítulo 7 — As cartas que nunca chegaram", path: "o-ultimo-segredo-de-nos-dois/capitulo-07.mp3", duration: 1646 },
-        { id: "capitulo-08", label: "Capítulo 8 — O preço da verdade", path: "o-ultimo-segredo-de-nos-dois/capitulo-08.mp3", duration: 1601 },
-        { id: "capitulo-09", label: "Capítulo 9 — O último segredo de nós dois", path: "o-ultimo-segredo-de-nos-dois/capitulo-09.mp3", duration: 1802 },
-        { id: "capitulo-10", label: "Capítulo 10 — Depois de todas as verdades", path: "o-ultimo-segredo-de-nos-dois/capitulo-10.mp3", duration: 1604 },
       ],
     },
   },
