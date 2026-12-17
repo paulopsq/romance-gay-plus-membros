@@ -1269,10 +1269,15 @@ async function loadBooks() {
     return row ? { ...b, ...row } : { ...b, files_ready: false };
   });
   const exclusiveCount = books.filter((b) => b.exclusive).length;
+  // Contagem real (17/12/2026): 29 = 3 exclusivos + 26 demais romances.
+  // O Reino dos Três Reis (livro 1 da trilogia) já está dentro dos 26 —
+  // a seção Trilogias é só vitrine dele + livros 2 e 3 "em breve", que
+  // não entram na conta. Não somar a trilogia de novo.
   $("library-count").textContent =
     `${books.length} romances inclusos na sua assinatura — ` +
-    `${books.length - exclusiveCount} na biblioteca e ${exclusiveCount} ` +
-    `exclusivos para assinantes — leitura online` +
+    `${exclusiveCount} exclusivos para assinantes e ` +
+    `${books.length - exclusiveCount} demais romances ` +
+    `(incluindo O Reino dos Três Reis, livro 1 da trilogia) — leitura online` +
     (books.some((b) => hasAudio(b)) ? " e áudio nos livros marcados" : "");
   renderBooks();
 }
