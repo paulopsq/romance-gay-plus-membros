@@ -800,7 +800,7 @@ let readerDoc = null;
 let readerPage = 1;
 let readerNumPages = 0;
 let readerLoading = false;
-let readerZoom = 1; // 1 = 100%; passos de 0,25, de 75% a 300%
+let readerZoom = Math.min(3, Math.max(0.75, Number(localStorage.getItem('rg-clima-letra')) || 1));
 
 // ---- Estado do player de áudio ----
 let audioBook = null; // livro aberto no player (entrada de `books`)
@@ -1363,7 +1363,7 @@ async function openBook(slug) {
     readerDoc = await task.promise;
     readerNumPages = readerDoc.numPages;
     readerPage = 1;
-    readerZoom = 1;
+    readerZoom = Math.min(3, Math.max(0.75, Number(localStorage.getItem('rg-clima-letra')) || 1));
     updateZoomLabel();
     $("reader-status").hidden = true;
     await renderReaderPage();
@@ -1433,13 +1433,62 @@ function updateZoomLabel() {
 $("btn-zoom-in").addEventListener("click", () => {
   if (!readerDoc) return;
   readerZoom = Math.min(readerZoom + 0.25, 3);
+  localStorage.setItem('rg-clima-letra', String(readerZoom));
   renderReaderPage();
 });
 $("btn-zoom-out").addEventListener("click", () => {
   if (!readerDoc) return;
   readerZoom = Math.max(readerZoom - 0.25, 0.75);
+  localStorage.setItem('rg-clima-letra', String(readerZoom));
   renderReaderPage();
 });
+
+
+/* ---------- Clima de leitura: modo, trilha suave (WebAudio) ---------- */
+(function initClima(){
+  const view=$("view-reader"); if(!view) return;
+  const modoSalvo=localStorage.getItem("rg-clima-modo")||"claro";
+  function aplicarModo(m){
+    view.dataset.clima=m; localStorage.setItem("rg-clima-modo",m);
+    document.querySelectorAll("[data-clima-modo]").forEach(b=>b.classList.toggle("is-active",b.dataset.climaModo===m));
+  }
+  aplicarModo(["claro","sepia","noturno"].includes(modoSalvo)?modoSalvo:"claro");
+  document.querySelectorAll("[data-clima-modo]").forEach(b=>b.addEventListener("click",()=>aplicarModo(b.dataset.climaModo)));
+  // Trilha: acordes suaves gerados no aparelho (sem arquivo, sem download)
+  let ctx=null,gain=null,timer=null,tocando=false,passo=0;
+  const btn=$("btn-clima-trilha"), vol=$("clima-volume");
+  if(vol) vol.value=localStorage.getItem("rg-clima-volume")||"35";
+  const acordes=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+  function nota(freq,quando,dur){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,quando);
+    g.gain.linearRampToValueAtTime(0.16,quando+1.2);
+    g.gain.linearRampToValueAtTime(0,quando+dur);
+    o.connect(g).connect(gain); o.start(quando); o.stop(quando+dur+0.1);
+  }
+  function tocarAcorde(){
+    if(!tocando||!ctx) return;
+    const t=ctx.currentTime+0.05, ac=acordes[passo%4]; passo++;
+    ac.forEach(f=>nota(f,t,7)); nota(ac[0]/2,t,7);
+    timer=setTimeout(tocarAcorde,5600);
+  }
+  function parar(){ tocando=false; clearTimeout(timer); if(ctx) ctx.suspend(); if(btn){btn.textContent="Trilha suave: desligada";btn.setAttribute("aria-pressed","false");btn.classList.remove("is-active");} }
+  async function alternar(){
+    if(tocando){ parar(); return; }
+    try{
+      if(!ctx){ ctx=new (window.AudioContext||window.webkitAudioContext)(); gain=ctx.createGain(); gain.connect(ctx.destination); }
+      gain.gain.value=(Number(vol?.value||35)/100)*0.35;
+      await ctx.resume(); tocando=true;
+      if(btn){btn.textContent="Trilha suave: ligada";btn.setAttribute("aria-pressed","true");btn.classList.add("is-active");}
+      tocarAcorde();
+    }catch{ if(btn) btn.textContent="Trilha suave: indisponível neste aparelho"; }
+  }
+  btn?.addEventListener("click",alternar);
+  vol?.addEventListener("input",()=>{ localStorage.setItem("rg-clima-volume",vol.value); if(gain) gain.gain.value=(Number(vol.value)/100)*0.35; });
+  $("btn-back-library")?.addEventListener("click",parar);
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden&&tocando) parar(); });
+})();
 
 $("btn-prev-page").addEventListener("click", () => {
   if (readerDoc && readerPage > 1) {

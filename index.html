@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Romance Gay+ — Área de membros</title>
 <meta name="description" content="Área de membros do clube Romance Gay+: um romance novo toda semana, para ler online.">
-<link rel="stylesheet" href="styles.css?v=20261217f">
+<link rel="stylesheet" href="styles.css?v=20261217g">
 <script src="config.js"></script>
 <!-- Supabase JS v2 (UMD, versão fixada; arquivo real do pacote, sem .min.js gerado) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
@@ -170,8 +170,21 @@
       <span class="reader-page" id="reader-page">Página — de —</span>
       <button type="button" class="btn btn--ghost" id="btn-next-page">Próxima página</button>
     </div>
+    <div class="reader-clima" aria-label="Clima de leitura">
+      <span class="reader-clima-title">Clima de leitura</span>
+      <div class="reader-clima-row" role="group" aria-label="Modo da página">
+        <button type="button" class="btn btn--ghost clima-btn is-active" data-clima-modo="claro">Claro</button>
+        <button type="button" class="btn btn--ghost clima-btn" data-clima-modo="sepia">Sépia</button>
+        <button type="button" class="btn btn--ghost clima-btn" data-clima-modo="noturno">Noturno</button>
+      </div>
+      <div class="reader-clima-row">
+        <button type="button" class="btn btn--ghost clima-btn" id="btn-clima-trilha" aria-pressed="false">Trilha suave: desligada</button>
+        <label class="clima-volume">Volume <input type="range" id="clima-volume" min="0" max="100" value="35" aria-label="Volume da trilha suave"></label>
+      </div>
+      <p class="clima-note">A trilha é gerada no aparelho, bem baixinho, só para acompanhar a leitura. Suas escolhas ficam salvas neste aparelho.</p>
+    </div>
     <div class="reader-controls reader-zoom-controls">
-      <span class="reader-zoom-label">Zoom da letra:</span>
+      <span class="reader-zoom-label">Tamanho da letra:</span>
       <button type="button" class="btn btn--ghost" id="btn-zoom-out" aria-label="Diminuir o zoom">A−</button>
       <span class="reader-page" id="reader-zoom-label">100%</span>
       <button type="button" class="btn btn--ghost" id="btn-zoom-in" aria-label="Aumentar o zoom">A+</button>
@@ -355,6 +368,6 @@
   <a href="mailto:romancegayplus@gmail.com?subject=Romance%20Gay%2B%20%E2%80%94%20Fale%20conosco" style="color:var(--magenta); font-weight:600;">Fale conosco: romancegayplus@gmail.com</a>
 </footer>
 
-<script type="module" src="app.js?v=20261217f"></script>
+<script type="module" src="app.js?v=20261217g"></script>
 </body>
 </html>
