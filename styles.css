@@ -406,3 +406,6 @@ a:hover { color: #ffa8d2; }
 .ranking-body small{color:var(--muted)}
 .ranking-item .btn{width:auto}
 .ranking-empty{color:var(--muted)}
+
+.countdown-block{margin:18px 0 26px;border:1px solid var(--gold);border-radius:var(--radius);padding:16px 18px;text-align:center}
+.countdown-clock{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;color:var(--gold);margin:8px 0;font-variant-numeric:tabular-nums}

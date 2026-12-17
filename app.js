@@ -1479,8 +1479,37 @@ async function loadRanking() {
   }
 }
 
+
+// ---- Contagem regressiva do próximo lançamento (item 5, 17/12/2026) ----
+// Só aparece depois da primeira assinatura (a função next-launch só
+// revela título/data quando a contagem começou; lançamento = +7 dias).
+let countdownTimer = null;
+async function loadCountdown() {
+  const block = $("countdown-block"); if (!block) return;
+  try {
+    const r = await callFunction("next-launch", { method: "GET" });
+    if (!r.started || !r.launchAt) { block.hidden = true; return; }
+    const target = new Date(r.launchAt).getTime();
+    $("countdown-title").textContent = r.title || "";
+    $("countdown-author").textContent = r.author ? `de ${r.author}` : "";
+    $("countdown-date").textContent = "Lançamento em " +
+      new Date(target).toLocaleDateString("pt-BR", { day: "numeric", month: "long" }) + ".";
+    block.hidden = false;
+    const tick = () => {
+      const diff = target - Date.now();
+      if (diff <= 0) { $("countdown-clock").textContent = "É hoje! 🎉"; clearInterval(countdownTimer); return; }
+      const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
+            m = Math.floor(diff / 6e4) % 60, sec = Math.floor(diff / 1e3) % 60;
+      $("countdown-clock").textContent =
+        `${d} ${d === 1 ? "dia" : "dias"} · ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    };
+    tick(); clearInterval(countdownTimer); countdownTimer = setInterval(tick, 1000);
+  } catch { block.hidden = true; }
+}
+
 function renderBooks() {
   renderContinue();
+  loadCountdown();
   loadRanking();
   // Exclusivos saem da grade comum (sem duplicar) e vão para a seção
   // própria; o leitor e o player são os mesmos dos demais livros.
