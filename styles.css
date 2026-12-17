@@ -421,3 +421,8 @@ a:hover { color: #ffa8d2; }
 .quiz-card img{width:84px;border-radius:8px;flex:0 0 auto;align-self:flex-start}
 .quiz-card-body h3{margin:0 0 2px}
 .quiz-rank{color:var(--gold);font-weight:700;margin:0 0 4px;font-size:.9rem}
+
+.vote-block{margin:28px 0}.vote-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.vote-card{border:1px solid var(--border,#444);border-radius:16px;padding:18px;background:rgba(255,255,255,.04)}
+.vote-card.voted{outline:2px solid #e8b64c}.vote-author{opacity:.75}.vote-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.vote-bar span{display:block;height:100%;background:linear-gradient(90deg,#e8b64c,#d63384)}.vote-count{font-weight:700}

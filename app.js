@@ -1560,6 +1560,38 @@ function renderQuiz() {
 function renderBooks() {
   renderQuiz();
   renderContinue();
+
+const VOTE_OPTIONS=[
+ {slug:"o-reality-do-desejo",title:"O Reality do Desejo",author:"Hugo Barros",desc:"Dez homens, uma ilha e um coração em jogo."},
+ {slug:"deixei-tudo-por-voces",title:"Deixei Tudo por Vocês",author:"Milo Andrade",desc:"Um amor a três que muda tudo."},
+ {slug:"clube-dos-desejos",title:"Clube dos Desejos",author:"Milo Andrade",desc:"Noite, desejo e escolhas sem volta."}];
+let myVote=null, voteCounts={};
+async function loadVotes(){
+ const grid=$("vote-grid"); if(!grid) return;
+ try{
+  const {data:mine}=await supabase.from("launch_votes").select("choice").maybeSingle();
+  myVote=mine?.choice||null;
+  const {data:counts}=await supabase.rpc("launch_vote_counts");
+  voteCounts={}; (counts||[]).forEach(r=>voteCounts[r.choice]=Number(r.votes));
+ }catch(e){}
+ renderVotes();
+}
+function renderVotes(){
+ const grid=$("vote-grid"); if(!grid) return;
+ const total=Object.values(voteCounts).reduce((s,n)=>s+n,0);
+ grid.innerHTML=VOTE_OPTIONS.map(o=>{
+  const n=voteCounts[o.slug]||0, pct=total?Math.round(n/total*100):0;
+  return `<article class="vote-card${myVote===o.slug?" voted":""}"><h3>${o.title}</h3><p class="vote-author">${o.author}</p><p>${o.desc}</p><div class="vote-bar"><span style="width:${pct}%"></span></div><p class="vote-count">${n} voto${n===1?"":"s"} · ${pct}%</p><button class="btn ${myVote===o.slug?"btn-ghost":"btn-primary"}" data-vote="${o.slug}">${myVote===o.slug?"✓ Seu voto":"Votar neste"}</button></article>`;
+ }).join("");
+ grid.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",async()=>{
+  if(!currentUser) return;
+  b.disabled=true;
+  const {error}=await supabase.from("launch_votes").upsert({user_id:currentUser.id,choice:b.dataset.vote,updated_at:new Date().toISOString()});
+  $("vote-status").textContent=error?"Não foi possível votar agora. Tente de novo.":"Voto registrado. Obrigado!";
+  await loadVotes();
+ }));
+}
+  loadVotes();
   loadCountdown();
   loadRanking();
   // Exclusivos saem da grade comum (sem duplicar) e vão para a seção
