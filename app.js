@@ -1581,11 +1581,11 @@ function renderVotes(){
  const total=Object.values(voteCounts).reduce((s,n)=>s+n,0);
  grid.innerHTML=VOTE_OPTIONS.map(o=>{
   const n=voteCounts[o.slug]||0, pct=total?Math.round(n/total*100):0;
-  return `<article class="vote-card${myVote===o.slug?" voted":""}"><h3>${o.title}</h3><p class="vote-author">${o.author}</p><p>${o.desc}</p><div class="vote-bar"><span style="width:${pct}%"></span></div><p class="vote-count">${n} voto${n===1?"":"s"} · ${pct}%</p><button class="btn ${myVote===o.slug?"btn-ghost":"btn-primary"}" data-vote="${o.slug}">${myVote===o.slug?"✓ Seu voto":"Votar neste"}</button></article>`;
+  return `<article class="vote-card${myVote===o.slug?" voted":""}"><button type="button" class="vote-cover" data-vote="${o.slug}" aria-label="Votar em ${o.title}"><img src="assets/capa-${o.slug}.jpg" alt="Capa do romance ${o.title}" loading="lazy"></button><h3>${o.title}</h3><p class="vote-author">${o.author}</p><p>${o.desc}</p><div class="vote-bar"><span style="width:${pct}%"></span></div><p class="vote-count">${n} voto${n===1?"":"s"} · ${pct}%</p><button class="btn ${myVote===o.slug?"btn-ghost":"btn-primary"}" data-vote="${o.slug}">${myVote===o.slug?"✓ Seu voto":"Votar neste"}</button></article>`;
  }).join("");
  grid.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",async()=>{
   if(!currentUser) return;
-  b.disabled=true;
+  grid.querySelectorAll("[data-vote]").forEach(x=>x.disabled=true);
   const {error}=await supabase.from("launch_votes").upsert({user_id:currentUser.id,choice:b.dataset.vote,updated_at:new Date().toISOString()});
   $("vote-status").textContent=error?"Não foi possível votar agora. Tente de novo.":"Voto registrado. Obrigado!";
   await loadVotes();
