@@ -800,6 +800,7 @@ let readerDoc = null;
 let readerPage = 1;
 let readerNumPages = 0;
 let readerLoading = false;
+let readerBookSlug = null;
 let readerZoom = Math.min(3, Math.max(0.75, Number(localStorage.getItem('rg-clima-letra')) || 1));
 
 // ---- Estado do player de áudio ----
@@ -1242,6 +1243,127 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach((b) => {
   });
 });
 
+
+// ---- Continuar de onde parou (qualquer aparelho) ----
+// Progresso de leitura (página) e de áudio (capítulo + segundo) salvo na
+// conta, tabela user_progress (RLS: cada um só vê o seu), com cópia
+// local neste aparelho como reserva se a rede falhar ou a tabela ainda
+// não existir. Vale o registro mais recente entre conta e aparelho.
+const progressByKey = new Map(); // "reading:slug" | "audio:slug" -> linha
+let progressLoadedFor = null;
+const progressRemoteAt = new Map();
+
+function progressKey(kind, slug) { return `${kind}:${slug}`; }
+function readingProgressKey(slug) {
+  return `rgplus_reading_progress:${currentUser?.id || "anon"}:${slug}`;
+}
+function localProgress(kind, slug) {
+  try {
+    const raw = localStorage.getItem(
+      kind === "reading" ? readingProgressKey(slug) : audioProgressKey(slug));
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function newerProgress(a, b) {
+  if (!a) return b; if (!b) return a;
+  return new Date(b.updatedAt || b.updated_at || 0) > new Date(a.updatedAt || a.updated_at || 0) ? b : a;
+}
+async function loadUserProgress() {
+  if (!currentUser || progressLoadedFor === currentUser.id) return;
+  progressLoadedFor = currentUser.id;
+  try {
+    const { data, error } = await supabase.from("user_progress")
+      .select("book_slug, kind, page, num_pages, chapter_id, chapter_index, time_seconds, speed, updated_at")
+      .eq("user_id", currentUser.id);
+    if (!error && data) {
+      for (const row of data) progressByKey.set(progressKey(row.kind, row.book_slug), row);
+    }
+  } catch { /* sem tabela/rede: fica a cópia local */ }
+  // Migra o que já estava salvo neste aparelho (áudio de antes, leitura
+  // offline) para a conta, se for mais recente que o da conta.
+  for (const b of books.length ? books : CATALOG) {
+    for (const kind of ["reading", "audio"]) {
+      const local = localProgress(kind, b.slug);
+      if (!local) continue;
+      const remote = progressByKey.get(progressKey(kind, b.slug));
+      if (newerProgress(remote, local) === local) {
+        progressByKey.set(progressKey(kind, b.slug), { ...local, kind, book_slug: b.slug, updated_at: local.updatedAt });
+        pushProgressRemote(kind, b.slug, local, true);
+      }
+    }
+  }
+}
+function pushProgressRemote(kind, slug, payload, force = false) {
+  if (!currentUser || !supabase) return;
+  const key = progressKey(kind, slug);
+  const now = Date.now();
+  if (!force && now - (progressRemoteAt.get(key) || 0) < 8000) return;
+  progressRemoteAt.set(key, now);
+  const row = {
+    user_id: currentUser.id, book_slug: slug, kind,
+    page: payload.page ?? null, num_pages: payload.numPages ?? payload.num_pages ?? null,
+    chapter_id: payload.chapterId ?? payload.chapter_id ?? null,
+    chapter_index: payload.chapterIndex ?? payload.chapter_index ?? null,
+    time_seconds: payload.time != null ? Math.floor(payload.time) : (payload.time_seconds ?? null),
+    speed: payload.speed ?? null,
+    updated_at: payload.updatedAt || new Date().toISOString(),
+  };
+  progressByKey.set(key, row);
+  supabase.from("user_progress").upsert(row, { onConflict: "user_id,book_slug,kind" })
+    .then(({ error }) => { if (error) progressRemoteAt.delete(key); })
+    .catch(() => progressRemoteAt.delete(key));
+}
+function deleteProgressRemote(kind, slug) {
+  progressByKey.delete(progressKey(kind, slug));
+  if (!currentUser || !supabase) return;
+  supabase.from("user_progress").delete()
+    .eq("user_id", currentUser.id).eq("book_slug", slug).eq("kind", kind)
+    .then(() => {}).catch(() => {});
+}
+function savedReadingPage(slug, numPages) {
+  const saved = newerProgress(progressByKey.get(progressKey("reading", slug)), localProgress("reading", slug));
+  const page = Math.floor(Number(saved?.page) || 1);
+  return Math.min(Math.max(page, 1), Math.max(numPages || 1, 1));
+}
+function saveReadingProgress(force = true) {
+  if (!readerBookSlug || !readerNumPages) return;
+  const payload = { page: readerPage, numPages: readerNumPages, updatedAt: new Date().toISOString() };
+  try { localStorage.setItem(readingProgressKey(readerBookSlug), JSON.stringify(payload)); } catch {}
+  pushProgressRemote("reading", readerBookSlug, payload, force);
+}
+function renderContinue() {
+  const block = $("continue-block"), grid = $("continue-grid");
+  if (!block || !grid) return;
+  const items = [];
+  for (const b of books) {
+    const r = newerProgress(progressByKey.get(progressKey("reading", b.slug)), localProgress("reading", b.slug));
+    if (r && Number(r.page) > 1) items.push({ book: b, kind: "reading", at: r.updatedAt || r.updated_at,
+      detail: `Página ${r.page}${r.num_pages || r.numPages ? ` de ${r.num_pages || r.numPages}` : ""}` });
+    const a = newerProgress(progressByKey.get(progressKey("audio", b.slug)), localProgress("audio", b.slug));
+    const idx = Number(a?.chapter_index ?? a?.chapterIndex) || 0;
+    const time = Number(a?.time_seconds ?? a?.time) || 0;
+    if (a && hasAudio(b) && (idx > 0 || time > 5)) items.push({ book: b, kind: "audio", at: a.updatedAt || a.updated_at,
+      detail: `${b.audio.chapters[Math.min(idx, b.audio.chapters.length - 1)].label}, aos ${fmtDuration(time)}` });
+  }
+  items.sort((x, y) => new Date(y.at || 0) - new Date(x.at || 0));
+  const top = items.slice(0, 3);
+  block.hidden = !top.length;
+  grid.innerHTML = "";
+  for (const it of top) {
+    const card = document.createElement("article");
+    card.className = "continue-card";
+    card.innerHTML = `<img src="assets/capa-${escapeHtml(it.book.slug)}.jpg" alt="Capa do romance ${escapeHtml(it.book.title)}" loading="lazy">
+      <div class="continue-body"><h3>${escapeHtml(it.book.title)}</h3>
+      <p>${it.kind === "reading" ? "📖 Lendo" : "🎧 Ouvindo"} — ${escapeHtml(it.detail)}</p>
+      <button type="button" class="btn btn--primary" data-continue="${it.kind}:${escapeHtml(it.book.slug)}">${it.kind === "reading" ? "Continuar lendo" : "Continuar ouvindo"}</button></div>`;
+    grid.appendChild(card);
+  }
+  grid.querySelectorAll("[data-continue]").forEach((btn) => btn.addEventListener("click", () => {
+    const [kind, slug] = btn.dataset.continue.split(/:(.+)/).filter(Boolean);
+    if (kind === "reading") openBook(slug); else openAudio(slug);
+  }));
+}
+
 // ---- Biblioteca ----
 async function loadBooks() {
   const grid = $("books-grid");
@@ -1279,6 +1401,7 @@ async function loadBooks() {
     `${books.length - exclusiveCount} demais romances ` +
     `(incluindo O Reino dos Três Reis, livro 1 da trilogia) — leitura online` +
     (books.some((b) => hasAudio(b)) ? " e áudio nos livros marcados" : "");
+  await loadUserProgress();
   renderBooks();
 }
 
@@ -1317,6 +1440,7 @@ function renderBookGrid(grid, list) {
 }
 
 function renderBooks() {
+  renderContinue();
   // Exclusivos saem da grade comum (sem duplicar) e vão para a seção
   // própria; o leitor e o player são os mesmos dos demais livros.
   renderBookGrid($("exclusive-grid"), books.filter((b) => b.exclusive));
@@ -1326,11 +1450,13 @@ function renderBooks() {
 // ---- Leitor (PDF.js, sem download, sem link direto ao arquivo) ----
 $("btn-back-library").addEventListener("click", () => {
   closeReader();
+  renderContinue();
   showView("library");
 });
 $("reader-canvas").addEventListener("contextmenu", (e) => e.preventDefault());
 
 function closeReader() {
+  saveReadingProgress();
   if (readerDoc) {
     readerDoc.destroy().catch(() => {});
     readerDoc = null;
@@ -1343,6 +1469,8 @@ async function openBook(slug) {
   if (!book) return;
   pauseAudio();
   closeReader();
+  readerBookSlug = slug;
+  $("reader-resume").hidden = true;
   $("reader-title").textContent = book.title;
   $("reader-author").textContent = book.author;
   $("reader-status").textContent = "Carregando o livro…";
@@ -1362,7 +1490,13 @@ async function openBook(slug) {
     const task = pdfjs.getDocument({ url: res.url });
     readerDoc = await task.promise;
     readerNumPages = readerDoc.numPages;
-    readerPage = 1;
+    await loadUserProgress();
+    readerPage = savedReadingPage(slug, readerNumPages);
+    if (readerPage > 1) {
+      const resume = $("reader-resume");
+      resume.textContent = `Você parou na página ${readerPage} de ${readerNumPages} — continuando daí. A página fica salva na sua conta, em qualquer aparelho.`;
+      resume.hidden = false;
+    }
     readerZoom = Math.min(3, Math.max(0.75, Number(localStorage.getItem('rg-clima-letra')) || 1));
     updateZoomLabel();
     $("reader-status").hidden = true;
@@ -1388,12 +1522,13 @@ async function openBook(slug) {
   }
 }
 
-async function renderReaderPage() {
+async function renderReaderPage({ save = false } = {}) {
   if (!readerDoc) return;
   readerPage = Math.min(Math.max(readerPage, 1), readerNumPages);
   $("reader-page").textContent = `Página ${readerPage} de ${readerNumPages}`;
   $("btn-prev-page").disabled = readerPage <= 1;
   $("btn-next-page").disabled = readerPage >= readerNumPages;
+  if (save) saveReadingProgress();
   try {
     const page = await readerDoc.getPage(readerPage);
     const wrap = document.querySelector(".reader-canvas-wrap");
@@ -1493,13 +1628,13 @@ $("btn-zoom-out").addEventListener("click", () => {
 $("btn-prev-page").addEventListener("click", () => {
   if (readerDoc && readerPage > 1) {
     readerPage -= 1;
-    renderReaderPage();
+    renderReaderPage({ save: true });
   }
 });
 $("btn-next-page").addEventListener("click", () => {
   if (readerDoc && readerPage < readerNumPages) {
     readerPage += 1;
-    renderReaderPage();
+    renderReaderPage({ save: true });
   }
 });
 let resizeTimer = null;
@@ -1547,7 +1682,7 @@ function currentChapter() {
   return audioChapters()[audioChapterIndex] || null;
 }
 
-// Onde parou: localStorage por usuário + livro, neste aparelho.
+// Onde parou: conta (user_progress) + cópia local neste aparelho.
 function audioProgressKey(slug) {
   return `rgplus_audio_progress:${currentUser?.id || "anon"}:${slug}`;
 }
@@ -1555,14 +1690,14 @@ function audioProgressKey(slug) {
 function loadAudioProgress(book) {
   const fallback = { chapterIndex: 0, time: 0, speed: 1 };
   try {
-    const raw = localStorage.getItem(audioProgressKey(book.slug));
-    if (!raw) return fallback;
-    const saved = JSON.parse(raw);
+    const saved = newerProgress(
+      progressByKey.get(progressKey("audio", book.slug)), localProgress("audio", book.slug));
+    if (!saved) return fallback;
     const chapters = book.audio.chapters;
-    let idx = chapters.findIndex((c) => c.id === saved.chapterId);
-    if (idx < 0) idx = Math.min(Math.max(Number(saved.chapterIndex) || 0, 0), chapters.length - 1);
+    let idx = chapters.findIndex((c) => c.id === (saved.chapterId || saved.chapter_id));
+    if (idx < 0) idx = Math.min(Math.max(Number(saved.chapterIndex ?? saved.chapter_index) || 0, 0), chapters.length - 1);
     const duration = chapters[idx].duration || 0;
-    const time = Math.min(Math.max(Number(saved.time) || 0, 0), duration);
+    const time = Math.min(Math.max(Number(saved.time ?? saved.time_seconds) || 0, 0), duration);
     const speed = [1, 1.25, 1.5].includes(Number(saved.speed)) ? Number(saved.speed) : 1;
     // Parou colado no fim do capítulo: recomeça o capítulo do início
     // (o avanço automático já cuidou de quem ouviu até o fim).
@@ -1572,22 +1707,21 @@ function loadAudioProgress(book) {
   }
 }
 
-function saveAudioProgress() {
+function saveAudioProgress(force = false) {
   if (!audioBook || !currentChapter() || audioFinished) return;
   const el = audioEl();
   const loaded = audioLoadedChapterId === currentChapter().id;
   const time = loaded && Number.isFinite(el.currentTime) ? el.currentTime : audioPendingStart;
   try {
-    localStorage.setItem(
-      audioProgressKey(audioBook.slug),
-      JSON.stringify({
-        chapterId: currentChapter().id,
-        chapterIndex: audioChapterIndex,
-        time: Math.floor(time || 0),
-        speed: el.playbackRate || 1,
-        updatedAt: new Date().toISOString(),
-      }),
-    );
+    const payload = {
+      chapterId: currentChapter().id,
+      chapterIndex: audioChapterIndex,
+      time: Math.floor(time || 0),
+      speed: el.playbackRate || 1,
+      updatedAt: new Date().toISOString(),
+    };
+    localStorage.setItem(audioProgressKey(audioBook.slug), JSON.stringify(payload));
+    pushProgressRemote("audio", audioBook.slug, payload, force);
   } catch {
     // localStorage cheio/indisponível: a escuta segue, só não lembra.
   }
@@ -1599,6 +1733,7 @@ function clearAudioProgress(book) {
   } catch {
     // idem acima
   }
+  deleteProgressRemote("audio", book.slug);
 }
 
 function setAudioStatus(message) {
@@ -1887,6 +2022,8 @@ async function renewExpiredUrl() {
 
 $("btn-back-library-audio").addEventListener("click", () => {
   pauseAudio();
+  saveAudioProgress(true);
+  renderContinue();
   showView("library");
 });
 $("btn-audio-play").addEventListener("click", toggleAudio);
@@ -1924,7 +2061,7 @@ audioEl().addEventListener("play", () => {
   renderChapterList();
 });
 audioEl().addEventListener("pause", () => {
-  saveAudioProgress();
+  saveAudioProgress(true);
   updatePlayButton();
   renderChapterList();
 });
@@ -1973,9 +2110,9 @@ $("audio-seek").addEventListener("change", (e) => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) saveAudioProgress();
+  if (document.hidden) { saveAudioProgress(true); saveReadingProgress(); }
 });
-window.addEventListener("beforeunload", saveAudioProgress);
+window.addEventListener("beforeunload", () => { saveAudioProgress(true); saveReadingProgress(); });
 
 // ---- Perfil ----
 function loadProfileView() {

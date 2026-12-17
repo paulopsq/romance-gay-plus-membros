@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Romance Gay+ — Área de membros</title>
 <meta name="description" content="Área de membros do clube Romance Gay+: um romance novo toda semana, para ler online.">
-<link rel="stylesheet" href="styles.css?v=20261217g">
+<link rel="stylesheet" href="styles.css?v=20261217h">
 <script src="config.js"></script>
 <!-- Supabase JS v2 (UMD, versão fixada; arquivo real do pacote, sem .min.js gerado) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
@@ -123,6 +123,11 @@
   <section id="view-library" class="view" aria-label="Biblioteca" hidden>
     <h1 class="page-title">Biblioteca</h1>
     <p class="page-sub" id="library-count">29 romances inclusos na sua assinatura — 3 exclusivos para assinantes e 26 demais romances (incluindo O Reino dos Três Reis, livro 1 da trilogia) — leitura online e áudio nos livros marcados</p>
+    <div class="continue-block" id="continue-block" hidden>
+      <h2 class="exclusive-title">Continue de onde parou</h2>
+      <p class="exclusive-intro">Sua leitura e sua escuta ficam salvas na sua conta — comece no celular e continue em qualquer aparelho.</p>
+      <div class="continue-grid" id="continue-grid"></div>
+    </div>
     <div class="exclusive-block">
       <h2 class="exclusive-title">Exclusivos para assinantes</h2>
       <p class="exclusive-intro">Estes romances são exclusivos para assinantes do clube — é só tocar em Ler agora e ler online aqui, como os demais.</p>
@@ -161,6 +166,7 @@
     <button type="button" class="btn btn--ghost" id="btn-back-library">← Voltar para a biblioteca</button>
     <h1 class="page-title reader-title" id="reader-title"></h1>
     <p class="page-sub" id="reader-author"></p>
+    <p class="reader-resume" id="reader-resume" hidden></p>
     <p class="reader-status" id="reader-status" role="status">Carregando o livro…</p>
     <div class="reader-canvas-wrap">
       <canvas id="reader-canvas"></canvas>
@@ -181,7 +187,7 @@
         <button type="button" class="btn btn--ghost clima-btn" id="btn-clima-trilha" aria-pressed="false">Trilha suave: desligada</button>
         <label class="clima-volume">Volume <input type="range" id="clima-volume" min="0" max="100" value="35" aria-label="Volume da trilha suave"></label>
       </div>
-      <p class="clima-note">A trilha é gerada no aparelho, bem baixinho, só para acompanhar a leitura. Suas escolhas ficam salvas neste aparelho.</p>
+      <p class="clima-note">A trilha é gerada no aparelho, bem baixinho, só para acompanhar a leitura. Suas escolhas de clima ficam salvas neste aparelho; a página fica salva na sua conta.</p>
     </div>
     <div class="reader-controls reader-zoom-controls">
       <span class="reader-zoom-label">Tamanho da letra:</span>
@@ -239,7 +245,7 @@
 
     <h2 class="audio-chapters-title">Capítulos</h2>
     <ol class="audio-chapters" id="audio-chapters"></ol>
-    <p class="library-foot">A escuta é feita aqui dentro, com a sua conta, capítulo a capítulo — nada é baixado para o aparelho, então precisa de internet. O player lembra onde você parou neste aparelho.</p>
+    <p class="library-foot">A escuta é feita aqui dentro, com a sua conta, capítulo a capítulo — nada é baixado para o aparelho, então precisa de internet. O player lembra onde você parou na sua conta, em qualquer aparelho.</p>
   </section>
 
   <!-- ============ 4. PERFIL ============ -->
@@ -368,6 +374,6 @@
   <a href="mailto:romancegayplus@gmail.com?subject=Romance%20Gay%2B%20%E2%80%94%20Fale%20conosco" style="color:var(--magenta); font-weight:600;">Fale conosco: romancegayplus@gmail.com</a>
 </footer>
 
-<script type="module" src="app.js?v=20261217g"></script>
+<script type="module" src="app.js?v=20261217h"></script>
 </body>
 </html>

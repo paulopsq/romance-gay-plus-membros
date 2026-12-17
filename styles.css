@@ -384,3 +384,13 @@ a:hover { color: #ffa8d2; }
 #view-reader[data-clima="sepia"] #reader-canvas{filter:sepia(.55) brightness(.92) contrast(.96)}
 #view-reader[data-clima="noturno"] .reader-canvas-wrap{background:#050505}
 #view-reader[data-clima="noturno"] #reader-canvas{filter:invert(.92) hue-rotate(180deg) brightness(.88) contrast(.94)}
+
+/* ---------- Continue de onde parou ---------- */
+.continue-block{margin:18px 0 26px}
+.continue-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.continue-card{display:flex;gap:14px;background:var(--card);border:1px solid var(--gold);border-radius:var(--radius);padding:14px;align-items:center}
+.continue-card img{width:72px;border-radius:8px;flex:0 0 auto}
+.continue-body h3{margin:0 0 4px;font-size:1.05rem}
+.continue-body p{color:var(--muted);margin:0 0 10px}
+.continue-body .btn{width:auto}
+.reader-resume{background:rgba(212,175,55,.14);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;color:var(--text)}
