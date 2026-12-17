@@ -409,3 +409,15 @@ a:hover { color: #ffa8d2; }
 
 .countdown-block{margin:18px 0 26px;border:1px solid var(--gold);border-radius:var(--radius);padding:16px 18px;text-align:center}
 .countdown-clock{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;color:var(--gold);margin:8px 0;font-variant-numeric:tabular-nums}
+
+/* Quiz qual romance combina com você (17/12/2026) */
+.quiz-block{margin:18px 0 26px;border:1px solid var(--gold);border-radius:var(--radius);padding:16px 18px}
+.quiz-progress{color:var(--muted);margin:0 0 4px;font-size:.9rem}
+.quiz-question{font-size:1.15rem;font-weight:700;margin:0 0 12px}
+.quiz-options{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.quiz-option{text-align:left}
+.quiz-results{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:14px}
+.quiz-card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.quiz-card img{width:84px;border-radius:8px;flex:0 0 auto;align-self:flex-start}
+.quiz-card-body h3{margin:0 0 2px}
+.quiz-rank{color:var(--gold);font-weight:700;margin:0 0 4px;font-size:.9rem}

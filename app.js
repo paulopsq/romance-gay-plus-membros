@@ -1507,7 +1507,58 @@ async function loadCountdown() {
   } catch { block.hidden = true; }
 }
 
+
+// ---- Quiz "Qual romance combina com você?" (17/12/2026) ----
+// 5 perguntas, indica 3 romances. Na área de membros inclui os
+// exclusivos (assinante já vê todos); nada sai do aparelho.
+const QUIZ_TAGS = {"a-melhor-idade-para-amar": ["praia", "recomeco", "fofo", "viagem", "emocionante"], "a-parte-de-mim-que-faltava": ["praia", "proibido", "drama", "casa", "emocionante"], "a-sociedade-dos-desejos": ["cidade", "tres", "quente", "festa", "ousado"], "entre-quatro": ["natureza", "tres", "quente", "viagem", "ousado"], "amor-em-tempo-de-carnaval": ["cidade", "dois", "quente", "festa", "leve"], "o-ultimo-segredo-de-nos-dois": ["praia", "proibido", "misterio", "viagem", "emocionante"], "colecionador-de-encontros": ["cidade", "recomeco", "drama", "festa", "emocionante"], "desejo-proibido": ["cidade", "proibido", "quente", "casa", "drama"], "do-odio-ao-desejo": ["cidade", "dois", "quente", "trabalho", "leve"], "entre-dois-espelhos": ["praia", "tres", "quente", "festa", "ousado"], "entre-o-vento-e-o-mar": ["praia", "dois", "drama", "trabalho", "emocionante"], "mare-de-desejo": ["praia", "proibido", "quente", "viagem", "emocionante"], "naufragos-do-destino": ["natureza", "dois", "drama", "viagem", "emocionante"], "nosso-segredo": ["cidade", "tres", "drama", "casa", "emocionante"], "o-amor-que-eu-escondia": ["cidade", "dois", "fofo", "casa", "emocionante"], "o-amor-que-nao-podemos-viver": ["cidade", "proibido", "drama", "casa", "emocionante"], "o-jogo-da-pegacao": ["praia", "dois", "quente", "festa", "leve"], "o-preco-da-lealdade": ["outro", "dois", "drama", "viagem", "epico"], "o-reino-dos-tres-reis": ["outro", "tres", "misterio", "casa", "epico"], "o-terceiro-de-nos-dois": ["praia", "tres", "drama", "viagem", "emocionante"], "entre-tres-desejos": ["cidade", "tres", "quente", "casa", "ousado"], "o-verao-de-nos-tres": ["praia", "tres", "quente", "viagem", "leve"], "onde-o-amor-cabe-em-tres": ["praia", "tres", "fofo", "casa", "emocionante"], "pecado-e-redencao": ["cidade", "proibido", "drama", "trabalho", "emocionante"], "quando-nossos-corpos-mentem": ["praia", "proibido", "misterio", "trabalho", "ousado"], "rivais-na-pista": ["cidade", "proibido", "quente", "trabalho", "ousado"], "terra-a-vista": ["outro", "dois", "drama", "viagem", "epico"], "tres-homens-e-uma-cama": ["praia", "tres", "quente", "viagem", "leve"], "um-amor-de-peso": ["cidade", "tres", "fofo", "trabalho", "leve"]};
+const QUIZ_QUESTIONS = [["Que clima você quer agora?", [["praia", "🏖️ Praia e verão"], ["cidade", "🌃 Cidade e noite"], ["natureza", "🌿 Natureza e aventura"], ["outro", "👑 Outro tempo, outro mundo"]]], ["Que tipo de relação te prende?", [["dois", "💘 Dois homens, um amor"], ["tres", "🔥 Três (ou mais) corações"], ["proibido", "🤫 Proibido e cheio de segredo"], ["recomeco", "🌅 Recomeço e maturidade"]]], ["Qual o tom ideal?", [["fofo", "🥰 Fofo e romântico"], ["quente", "🌶️ Quente, sem freio"], ["drama", "💔 Drama que aperta o peito"], ["misterio", "🕵️ Mistério e reviravolta"]]], ["Onde a história acontece?", [["festa", "🎉 Festa e balada"], ["trabalho", "💼 Trabalho e rivalidade"], ["viagem", "✈️ Viagem e lugar novo"], ["casa", "🏠 Casa, família e rotina"]]], ["Como você quer sair da leitura?", [["leve", "😄 Leve e sorrindo"], ["emocionante", "🥹 Emocionado"], ["ousado", "😈 Provocado e ousado"], ["epico", "⚔️ Como quem viveu uma saga"]]]];
+let quizStep = 0; const quizAnswers = [];
+function quizScore(book) {
+  const tags = QUIZ_TAGS[book.slug] || [];
+  return quizAnswers.reduce((n, a) => n + (tags.includes(a) ? 1 : 0), 0);
+}
+function renderQuiz() {
+  const body = $("quiz-body"); if (!body) return;
+  if (quizStep < QUIZ_QUESTIONS.length) {
+    const [q, opts] = QUIZ_QUESTIONS[quizStep];
+    body.innerHTML = `<p class="quiz-progress">Pergunta ${quizStep + 1} de ${QUIZ_QUESTIONS.length}</p>
+      <p class="quiz-question">${escapeHtml(q)}</p>
+      <div class="quiz-options">${opts.map(([v, label]) =>
+        `<button type="button" class="btn btn--ghost quiz-option" data-quiz="${escapeHtml(v)}">${escapeHtml(label)}</button>`).join("")}</div>
+      ${quizStep ? `<button type="button" class="link-btn" id="quiz-back">← Voltar</button>` : ""}`;
+    body.querySelectorAll("[data-quiz]").forEach((b) => b.addEventListener("click", () => {
+      quizAnswers[quizStep] = b.dataset.quiz; quizStep++; renderQuiz();
+    }));
+    $("quiz-back")?.addEventListener("click", () => { quizStep--; renderQuiz(); });
+    return;
+  }
+  const pool = books.length ? books : CATALOG;
+  const top = [...pool].map((b) => ({ b, s: quizScore(b) }))
+    .sort((x, y) => y.s - x.s || x.b.title.localeCompare(y.b.title)).slice(0, 3);
+  body.innerHTML = `<p class="quiz-question">✨ Estes combinam com você:</p>
+    <div class="quiz-results">${top.map(({ b, s }, i) => `
+      <article class="quiz-card">
+        <img src="assets/capa-${escapeHtml(b.slug)}.jpg" alt="Capa do romance ${escapeHtml(b.title)}" loading="lazy">
+        <div class="quiz-card-body">
+          <p class="quiz-rank">${i + 1}ª indicação · ${s} de ${QUIZ_QUESTIONS.length} combinações</p>
+          <h3>${escapeHtml(b.title)}</h3>
+          <p class="book-author">${escapeHtml(b.author)}${b.exclusive ? " · EXCLUSIVO" : ""}</p>
+          <p class="book-tagline">${escapeHtml(b.tagline || "")}</p>
+          <div class="book-actions">
+            <button type="button" class="btn btn--primary" data-quiz-read="${escapeHtml(b.slug)}">Ler agora</button>
+            ${hasAudio(b) ? `<button type="button" class="btn btn--listen" data-quiz-listen="${escapeHtml(b.slug)}">▶ Ouvir</button>` : ""}
+          </div>
+        </div>
+      </article>`).join("")}</div>
+    <button type="button" class="btn btn--ghost" id="quiz-again">↻ Refazer o quiz</button>`;
+  body.querySelectorAll("[data-quiz-read]").forEach((b) => b.addEventListener("click", () => openBook(b.dataset.quizRead)));
+  body.querySelectorAll("[data-quiz-listen]").forEach((b) => b.addEventListener("click", () => openAudio(b.dataset.quizListen)));
+  $("quiz-again").addEventListener("click", () => { quizStep = 0; quizAnswers.length = 0; renderQuiz(); });
+}
+
 function renderBooks() {
+  renderQuiz();
   renderContinue();
   loadCountdown();
   loadRanking();
