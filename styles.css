@@ -334,3 +334,16 @@ a:hover { color: #ffa8d2; }
   .book-actions { flex-direction: row; }
   .book-actions .btn { flex: 1; }
 }
+
+/* ---------- Recuperação de senha (17/12/2026) ---------- */
+.link-btn {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--magenta); font: inherit; font-weight: 700;
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.recover-title { margin: 0 0 8px; font-size: 1.15rem; }
+.recover-text { color: var(--muted); margin: 0 0 14px; }
+.auth-error.is-ok {
+  background: rgba(123, 227, 168, .12); border-color: var(--ok);
+  color: #d8f7e4;
+}

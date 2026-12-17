@@ -786,6 +786,13 @@ let supabase = null; // criado no init(), após garantir que a lib carregou
 
 let currentUser = null;
 let currentProfile = null;
+// Recuperação de senha: o link do e-mail volta para esta página com
+// #access_token=...&type=recovery (ou #error=... se expirou). Captura
+// agora, porque o supabase-js consome e limpa o hash ao iniciar.
+const initialHash = new URLSearchParams(
+  window.location.hash.replace(/^#/, ""),
+);
+let recoveryMode = initialHash.get("type") === "recovery";
 let books = [];
 let readerDoc = null;
 let readerPage = 1;
@@ -848,9 +855,17 @@ function escapeHtml(s) {
 // ---- Erros de auth ----
 function showAuthError(message, showMpButton) {
   const box = $("auth-error");
+  box.classList.remove("is-ok");
   box.textContent = message;
   box.hidden = false;
   $("auth-error-action").hidden = !showMpButton;
+}
+function showAuthOk(message) {
+  const box = $("auth-error");
+  box.classList.add("is-ok");
+  box.textContent = message;
+  box.hidden = false;
+  $("auth-error-action").hidden = true;
 }
 function hideAuthError() {
   $("auth-error").hidden = true;
@@ -943,6 +958,16 @@ async function loadProfile() {
 }
 
 async function enterApp() {
+  if (recoveryMode) {
+    // Chegou pelo link "esqueci a senha": a sessão de recuperação não
+    // abre a biblioteca; primeiro a pessoa cria a senha nova.
+    currentUser = null;
+    currentProfile = null;
+    $("topbar").hidden = true;
+    showView("auth");
+    showResetForm();
+    return;
+  }
   const { data } = await supabase.auth.getSession();
   currentUser = data.session?.user || null;
   if (!currentUser) {
@@ -977,6 +1002,8 @@ function setTab(mode) {
   $("tab-signup").setAttribute("aria-selected", String(!login));
   $("form-login").hidden = !login;
   $("form-signup").hidden = login;
+  $("form-recover").hidden = true;
+  $("form-reset").hidden = true;
   hideAuthError();
 }
 $("tab-login").addEventListener("click", () => setTab("login"));
@@ -985,7 +1012,9 @@ $("tab-signup").addEventListener("click", () => setTab("signup"));
 // ---- Colagem de capas (tela de acesso) ----
 (function buildCollage() {
   const wrap = $("collage");
-  for (const b of CATALOG) {
+  // Exclusivos fora da colagem: mistério para o público (decisão de Paulo
+  // em 16/12/2026 — só assina para ver quais são).
+  for (const b of CATALOG.filter((b) => !b.exclusive)) {
     const img = document.createElement("img");
     img.src = `assets/capa-${b.slug}.jpg`;
     img.alt = `Capa do romance ${b.title}`;
@@ -1028,7 +1057,7 @@ $("form-signup").addEventListener("submit", async (e) => {
     // Conta criada, mas sem sessão imediata (ex.: confirmação por e-mail
     // ativa no projeto): orienta a entrar com a senha criada.
     showAuthError(
-      "Conta criada. Agora entre com seu e-mail e a senha que você acabou de criar.",
+      "Conta criada. Enviamos um e-mail de confirmação para você — abra o e-mail, confirme a conta (se não achar, olhe no spam) e depois entre aqui com seu e-mail e a senha que você acabou de criar.",
       false,
     );
     setTab("login");
@@ -1059,6 +1088,128 @@ $("form-login").addEventListener("submit", async (e) => {
   } finally {
     btn.disabled = false;
     btn.textContent = "Entrar na área de membros";
+  }
+});
+
+// ---- Recuperação de senha (automática, por e-mail) ----
+function showRecoverForm() {
+  $("form-login").hidden = true;
+  $("form-signup").hidden = true;
+  $("form-reset").hidden = true;
+  $("form-recover").hidden = false;
+  hideAuthError();
+  const typed = $("login-email").value.trim();
+  if (typed) $("recover-email").value = typed;
+  $("recover-email").focus();
+}
+function showResetForm() {
+  $("form-login").hidden = true;
+  $("form-signup").hidden = true;
+  $("form-recover").hidden = true;
+  $("form-reset").hidden = false;
+  hideAuthError();
+  $("reset-password").focus();
+}
+$("btn-forgot").addEventListener("click", showRecoverForm);
+$("btn-recover-back").addEventListener("click", () => setTab("login"));
+
+$("form-recover").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideAuthError();
+  const email = $("recover-email").value.trim().toLowerCase();
+  if (!email.includes("@")) {
+    return showAuthError("Digite o e-mail da sua conta.", false);
+  }
+  const btn = $("btn-recover");
+  btn.disabled = true;
+  btn.textContent = "Aguarde…";
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      // Volta para esta mesma página; precisa estar na lista de
+      // Redirect URLs do Supabase (Authentication > URL Configuration).
+      redirectTo: window.location.origin + window.location.pathname,
+    });
+    if (error) {
+      const m = String(error.message || "").toLowerCase();
+      if (m.includes("rate") || m.includes("too many") || error.status === 429) {
+        return showAuthError(
+          "Muitos pedidos seguidos. Aguarde alguns minutos e tente de novo.",
+          false,
+        );
+      }
+      return showAuthError(
+        "Não foi possível enviar o e-mail agora. Tente de novo em instantes ou fale conosco em romancegayplus@gmail.com.",
+        false,
+      );
+    }
+    // Mensagem genérica de propósito: não revela se o e-mail tem conta.
+    setTab("login");
+    $("login-email").value = email;
+    showAuthOk(
+      "Se este e-mail tiver uma conta no clube, enviamos um link para criar uma senha nova. Abra o e-mail e toque no link — se não achar, olhe no spam. O link vale por pouco tempo; se expirar, peça outro aqui.",
+    );
+  } catch {
+    showAuthError(
+      "Não foi possível enviar o e-mail agora. Tente de novo em instantes.",
+      false,
+    );
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Enviar link para trocar a senha";
+  }
+});
+
+$("form-reset").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideAuthError();
+  const next = $("reset-password").value;
+  const again = $("reset-password2").value;
+  if (next.length < 8) return showAuthError(MSG_PASSWORD_MIN, false);
+  if (next !== again) {
+    return showAuthError("As duas senhas não são iguais. Digite de novo.", false);
+  }
+  const btn = $("btn-reset");
+  btn.disabled = true;
+  btn.textContent = "Aguarde…";
+  try {
+    const { error } = await supabase.auth.updateUser({ password: next });
+    if (error) {
+      const m = String(error.message || "").toLowerCase();
+      if (m.includes("different from the old")) {
+        return showAuthError(
+          "A senha nova precisa ser diferente da antiga.",
+          false,
+        );
+      }
+      if (m.includes("session") || m.includes("expired") || m.includes("jwt")) {
+        recoveryMode = false;
+        setTab("login");
+        return showAuthError(
+          "Este link expirou. Toque em \u201cEsqueceu a senha?\u201d e peça um link novo.",
+          false,
+        );
+      }
+      return showAuthError(
+        "Não foi possível salvar a senha nova. Tente de novo.",
+        false,
+      );
+    }
+    recoveryMode = false;
+    $("reset-password").value = "";
+    $("reset-password2").value = "";
+    // Encerra a sessão de recuperação e pede login com a senha nova:
+    // confirma na hora que a senha nova funciona.
+    await supabase.auth.signOut().catch(() => {});
+    currentUser = null;
+    currentProfile = null;
+    window.history.replaceState(null, "", window.location.pathname);
+    setTab("login");
+    showAuthOk("Senha trocada. Agora entre com o seu e-mail e a senha nova.");
+  } catch {
+    showAuthError("Não foi possível salvar a senha nova. Tente de novo.", false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Salvar senha nova";
   }
 });
 
@@ -2056,8 +2207,25 @@ $("btn-sync").addEventListener("click", async () => {
     cfg.SUPABASE_URL,
     cfg.SUPABASE_ANON_KEY,
   );
-  supabase.auth.onAuthStateChange((_event, session) => {
-    if (!session && currentUser) handleSessionExpired();
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
+      currentUser = null;
+      $("topbar").hidden = true;
+      showView("auth");
+      showResetForm();
+      return;
+    }
+    if (!session && currentUser && !recoveryMode) handleSessionExpired();
   });
   await enterApp();
+  if (!recoveryMode && initialHash.get("error")) {
+    // Link de e-mail expirado ou já usado (confirmação ou recuperação).
+    window.history.replaceState(null, "", window.location.pathname);
+    setTab("login");
+    showAuthError(
+      "Este link do e-mail expirou ou já foi usado. Se era para trocar a senha, toque em \u201cEsqueceu a senha?\u201d e peça um link novo.",
+      false,
+    );
+  }
 })();
