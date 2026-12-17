@@ -1439,45 +1439,6 @@ function renderBookGrid(grid, list) {
   });
 }
 
-// ---- Ranking dos mais lidos/ouvidos (item 6, 17/12/2026) ----
-// Dados da Edge Function ranking (agregados, admin fora). Logado como
-// assinante, inclui os exclusivos. Sem dados ainda (clube abrindo), a
-// seção mostra o aviso e some a lista — nunca inventa número.
-let rankingLoaded = false;
-async function loadRanking() {
-  if (rankingLoaded) return;
-  rankingLoaded = true;
-  const fill = (id, items, kind, empty) => {
-    const ol = $(id); if (!ol) return;
-    ol.innerHTML = "";
-    const top = (Array.isArray(items) ? items : []).slice(0, 5);
-    if (!top.length) { ol.innerHTML = `<li class="ranking-empty">${empty}</li>`; return; }
-    top.forEach((it, i) => {
-      const book = books.find((b) => b.slug === it.slug);
-      const li = document.createElement("li");
-      li.className = "ranking-item";
-      li.innerHTML = `<span class="ranking-pos">${i + 1}º</span>
-        <img src="assets/capa-${escapeHtml(it.slug)}.jpg" alt="" loading="lazy">
-        <span class="ranking-body"><strong>${escapeHtml(it.title)}</strong>
-        <small>${escapeHtml(it.author)} · ${it.count} ${kind === "reading" ? (it.count === 1 ? "leitura" : "leituras") : (it.count === 1 ? "capítulo ouvido" : "capítulos ouvidos")}</small></span>
-        ${book ? `<button type="button" class="btn btn--primary" data-rank="${kind}:${escapeHtml(it.slug)}">${kind === "reading" ? "Ler" : "Ouvir"}</button>` : ""}`;
-      ol.appendChild(li);
-    });
-    ol.querySelectorAll("[data-rank]").forEach((btn) => btn.addEventListener("click", () => {
-      const [kind, slug] = btn.dataset.rank.split(/:(.+)/).filter(Boolean);
-      if (kind === "reading") openBook(slug); else openAudio(slug);
-    }));
-  };
-  try {
-    const r = await callFunction("ranking", { method: "GET" });
-    fill("ranking-read", r.mostRead, "reading", "O ranking aparece assim que os assinantes começarem a ler.");
-    fill("ranking-listen", r.mostListened, "audio", "O ranking aparece assim que os assinantes começarem a ouvir.");
-  } catch {
-    rankingLoaded = false;
-    fill("ranking-read", [], "reading", "O ranking aparece assim que os assinantes começarem a ler.");
-    fill("ranking-listen", [], "audio", "O ranking aparece assim que os assinantes começarem a ouvir.");
-  }
-}
 
 
 // ---- Contagem regressiva do próximo lançamento (item 5, 17/12/2026) ----
@@ -1593,7 +1554,6 @@ function renderVotes(){
 }
   loadVotes();
   loadCountdown();
-  loadRanking();
   // Exclusivos saem da grade comum (sem duplicar) e vão para a seção
   // própria; o leitor e o player são os mesmos dos demais livros.
   renderBookGrid($("exclusive-grid"), books.filter((b) => b.exclusive));
