@@ -81,6 +81,8 @@ const MSG_AUDIO_FAIL =
   "Não foi possível carregar o áudio. Verifique sua conexão e tente de novo.";
 const MSG_NO_READINGS =
   "Ainda não houve leituras. O romance mais lido aparece aqui assim que os membros começarem a ler os livros.";
+const MSG_NO_LISTENINGS =
+  "Ainda não houve escutas. O romance mais ouvido aparece aqui assim que os membros começarem a ouvir os áudios.";
 const MSG_NO_PAID =
   "Nenhum assinante na lista ainda. Os e-mails pagos aparecem aqui depois da primeira sincronização com o Mercado Pago.";
 
@@ -2018,6 +2020,54 @@ async function loadAdmin() {
   ]);
 }
 
+
+// Gráficos do admin (barras em CSS, sem biblioteca externa).
+function renderBarChart(el, rows, emptyMsg) {
+  // rows: [{label, value, cls}] já ordenadas
+  el.innerHTML = "";
+  const max = Math.max(0, ...rows.map((r) => r.value));
+  if (max === 0) {
+    el.innerHTML = `<p class="fineprint">${emptyMsg}</p>`;
+    return;
+  }
+  for (const r of rows) {
+    const row = document.createElement("div");
+    row.className = "chart-row";
+    const pct = Math.max(2, Math.round((r.value / max) * 100));
+    row.innerHTML =
+      `<span class="chart-label">${escapeHtml(r.label)}</span>` +
+      `<span class="chart-track"><span class="chart-bar ${r.cls || ""}" style="width:${pct}%"></span></span>` +
+      `<span class="chart-value">${r.value}</span>`;
+    el.appendChild(row);
+  }
+}
+
+function renderSeriesChart(el, series) {
+  el.innerHTML = "";
+  const rows = Array.isArray(series) ? series : [];
+  const max = Math.max(0, ...rows.flatMap((d) => [d.readings || 0, d.listenings || 0]));
+  if (max === 0) {
+    el.innerHTML = `<p class="fineprint">Sem leituras nem escutas nos últimos 14 dias. O gráfico aparece assim que os membros começarem.</p>`;
+    return;
+  }
+  const wrap = document.createElement("div");
+  wrap.className = "chart-cols";
+  for (const d of rows) {
+    const col = document.createElement("div");
+    col.className = "chart-col";
+    const rh = Math.round(((d.readings || 0) / max) * 100);
+    const lh = Math.round(((d.listenings || 0) / max) * 100);
+    const day = String(d.date || "").slice(8, 10);
+    col.innerHTML =
+      `<span class="chart-col-bars">` +
+      `<span class="chart-col-bar chart-bar--read" style="height:${rh}%" title="${d.readings || 0} leituras"></span>` +
+      `<span class="chart-col-bar chart-bar--listen" style="height:${lh}%" title="${d.listenings || 0} escutas"></span>` +
+      `</span><span class="chart-col-day">${escapeHtml(day)}</span>`;
+    wrap.appendChild(col);
+  }
+  el.appendChild(wrap);
+}
+
 async function loadAdminStats() {
   try {
     const s = await callFunction("admin-stats", { method: "GET" });
@@ -2048,8 +2098,40 @@ async function loadAdminStats() {
         ranking.appendChild(li);
       }
     }
+    $("stat-total-listenings").textContent = s.totalListenings ?? 0;
+    $("stat-listenings-month").textContent = s.listeningsThisMonth ?? 0;
+    $("stat-most-listened").textContent = s.mostListened
+      ? `${s.mostListened.title} — ${s.mostListened.author} (${s.mostListened.listenings} capítulo${s.mostListened.listenings === 1 ? "" : "s"} ouvido${s.mostListened.listenings === 1 ? "" : "s"})`
+      : MSG_NO_LISTENINGS;
+    const audioRanking = $("stat-audio-ranking");
+    audioRanking.innerHTML = "";
+    const audioItems = Array.isArray(s.audioRanking) ? s.audioRanking : [];
+    if (audioItems.length === 0) {
+      audioRanking.innerHTML = `<li>${MSG_NO_LISTENINGS}</li>`;
+    } else {
+      for (const item of audioItems) {
+        const li = document.createElement("li");
+        li.innerHTML = `${escapeHtml(item.title)} — ${escapeHtml(item.author)} <span class="rank-count">(${item.listenings} capítulo${item.listenings === 1 ? "" : "s"} ouvido${item.listenings === 1 ? "" : "s"})</span>`;
+        audioRanking.appendChild(li);
+      }
+    }
+    renderSeriesChart($("chart-series"), s.series);
+    renderBarChart($("chart-reading"),
+      items.slice(0, 10).map((i) => ({ label: i.title, value: i.readings, cls: "chart-bar--read" })),
+      MSG_NO_READINGS);
+    renderBarChart($("chart-audio"),
+      audioItems.slice(0, 10).map((i) => ({ label: i.title, value: i.listenings, cls: "chart-bar--listen" })),
+      MSG_NO_LISTENINGS);
+    // Contador da biblioteca: conta só os livros do CATALOG (29). A tabela
+    // books pode ter linhas fora do catálogo (ex.: Amor por Hora, guardado
+    // de propósito) com files_ready = true — elas não entram na conta,
+    // senão o painel mostra "30 de 29".
+    const totalBooks = books.length || CATALOG.length;
+    const readyBooks = books.length
+      ? books.filter((b) => b.files_ready).length
+      : Math.min(s.booksReady ?? 0, totalBooks);
     $("stat-books-ready").textContent =
-      `Livros da biblioteca prontos para ler online: ${s.booksReady ?? 0} de 29 livros`;
+      `Livros da biblioteca prontos para ler online: ${readyBooks} de ${totalBooks} livros`;
   } catch (err) {
     if (err.message === MSG_SESSION_EXPIRED) return handleSessionExpired();
     $("admin-error").textContent =

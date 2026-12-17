@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Romance Gay+ — Área de membros</title>
 <meta name="description" content="Área de membros do clube Romance Gay+: um romance novo toda semana, para ler online.">
-<link rel="stylesheet" href="styles.css?v=20261217b">
+<link rel="stylesheet" href="styles.css?v=20261217d">
 <script src="config.js"></script>
 <!-- Supabase JS v2 (UMD, versão fixada; arquivo real do pacote, sem .min.js gerado) -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.43.4/dist/umd/supabase.js"></script>
@@ -281,6 +281,8 @@
           <div><dt>Crescimento vs mês passado</dt><dd id="stat-growth">—</dd></div>
           <div><dt>Total de leituras</dt><dd id="stat-total-readings">—</dd></div>
           <div><dt>Leituras neste mês</dt><dd id="stat-readings-month">—</dd></div>
+          <div><dt>Capítulos ouvidos (áudio)</dt><dd id="stat-total-listenings">—</dd></div>
+          <div><dt>Escutas neste mês</dt><dd id="stat-listenings-month">—</dd></div>
           <div><dt>Receita mensal estimada</dt><dd id="stat-revenue">—</dd></div>
         </dl>
         <p class="fineprint">A receita é uma estimativa: total de contas criadas × R$ 9,90 da assinatura. Quem está com o pagamento em dia se confere na aba 'Clientes' do Mercado Pago.</p>
@@ -288,6 +290,17 @@
         <p id="stat-most-read">Ainda não houve leituras. O romance mais lido aparece aqui assim que os membros começarem a ler os livros.</p>
         <h3>Ranking de leituras</h3>
         <ol class="ranking" id="stat-ranking"></ol>
+        <h3>Romance mais ouvido</h3>
+        <p id="stat-most-listened">Ainda não houve escutas. O romance mais ouvido aparece aqui assim que os membros começarem a ouvir os áudios.</p>
+        <h3>Ranking de áudio (capítulos ouvidos)</h3>
+        <ol class="ranking" id="stat-audio-ranking"></ol>
+        <h3>Gráfico: leituras × escutas (últimos 14 dias)</h3>
+        <div class="chart" id="chart-series" role="img" aria-label="Gráfico de barras de leituras e escutas por dia"></div>
+        <p class="fineprint"><span class="legend-dot legend-dot--read"></span> Leituras &nbsp; <span class="legend-dot legend-dot--listen"></span> Escutas (capítulos)</p>
+        <h3>Gráfico: livros mais lidos</h3>
+        <div class="chart" id="chart-reading" role="img" aria-label="Gráfico de barras dos livros mais lidos"></div>
+        <h3>Gráfico: livros mais ouvidos</h3>
+        <div class="chart" id="chart-audio" role="img" aria-label="Gráfico de barras dos livros mais ouvidos"></div>
         <p id="stat-books-ready">Livros da biblioteca prontos para ler online: — de 29 livros</p>
       </div>
 
@@ -342,6 +355,6 @@
   <a href="mailto:romancegayplus@gmail.com?subject=Romance%20Gay%2B%20%E2%80%94%20Fale%20conosco" style="color:var(--magenta); font-weight:600;">Fale conosco: romancegayplus@gmail.com</a>
 </footer>
 
-<script type="module" src="app.js?v=20261217b"></script>
+<script type="module" src="app.js?v=20261217d"></script>
 </body>
 </html>
