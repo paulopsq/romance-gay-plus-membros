@@ -347,3 +347,9 @@ a:hover { color: #ffa8d2; }
   background: rgba(123, 227, 168, .12); border-color: var(--ok);
   color: #d8f7e4;
 }
+
+.gsc-links { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 12px 0; }
+.gsc-link { display: block; background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; color: inherit; text-decoration: none; }
+.gsc-link strong { display: block; color: var(--magenta); font-size: 1.05rem; margin-bottom: 4px; }
+.gsc-link span { color: var(--muted); font-size: .9rem; }
+.gsc-link:hover, .gsc-link:focus { border-color: var(--magenta); }
