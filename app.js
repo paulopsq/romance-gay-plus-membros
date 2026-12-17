@@ -66,7 +66,7 @@ const LAST_SYNC_KEY = "rgplus_last_sync";
 
 // ---- Mensagens exatas do briefing ----
 const MSG_UNPAID =
-  "Este e-mail ainda não consta como assinante pago do clube. Para criar sua conta, primeiro assine o Romance Gay+ no Mercado Pago (R$ 9,90 por mês) usando este mesmo e-mail. Depois que o pagamento for confirmado, a liberação da conta é automática — a confirmação pode levar até 15 minutos, então, se você acabou de assinar, aguarde um pouco e tente de novo.";
+  "Este e-mail ainda não consta como assinante pago do clube. Para criar sua conta, primeiro assine o Romance Gay+ no Mercado Pago (R$ 9,90 por mês) usando este mesmo e-mail. Depois que o pagamento for confirmado, a liberação da conta é automática — a liberação do acesso leva de 15 a 20 minutos depois do pagamento, então, se você acabou de assinar, aguarde esse prazo e tente de novo.";
 const MSG_ALREADY_REGISTERED =
   "Este e-mail já tem uma conta. Entre com sua senha ou use outro e-mail.";
 const MSG_WRONG_LOGIN = "E-mail ou senha incorretos.";
