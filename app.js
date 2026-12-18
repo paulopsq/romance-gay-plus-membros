@@ -1589,6 +1589,7 @@ async function openBook(slug) {
   $("reader-status").textContent = "Carregando o livro…";
   $("reader-status").hidden = false;
   $("reader-page").textContent = "Página — de —";
+  $("btn-first-page").disabled = true;
   $("btn-prev-page").disabled = true;
   $("btn-next-page").disabled = true;
   showView("reader");
@@ -1639,6 +1640,7 @@ async function renderReaderPage({ save = false } = {}) {
   if (!readerDoc) return;
   readerPage = Math.min(Math.max(readerPage, 1), readerNumPages);
   $("reader-page").textContent = `Página ${readerPage} de ${readerNumPages}`;
+  $("btn-first-page").disabled = readerPage <= 1;
   $("btn-prev-page").disabled = readerPage <= 1;
   $("btn-next-page").disabled = readerPage >= readerNumPages;
   if (save) saveReadingProgress();
@@ -1738,6 +1740,15 @@ $("btn-zoom-out").addEventListener("click", () => {
   document.addEventListener("visibilitychange",()=>{ if(document.hidden&&tocando) parar(); });
 })();
 
+$("btn-first-page").addEventListener("click", () => {
+  if (readerDoc && readerPage > 1) {
+    readerPage = 1;
+    $("reader-resume").hidden = true;
+    // save: true grava a página 1 na conta (user_progress) e neste
+    // aparelho, então o livro não reabre onde estava antes.
+    renderReaderPage({ save: true });
+  }
+});
 $("btn-prev-page").addEventListener("click", () => {
   if (readerDoc && readerPage > 1) {
     readerPage -= 1;
