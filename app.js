@@ -494,6 +494,28 @@ const CATALOG = [
       ],
     },
   },
+  { slug: "o-namorado-do-meu-irmao", title: "O Namorado do Meu Irmão", author: "Milo Andrade", tagline: "O Natal deveria reunir a família. Ninguém imaginava que também mudaria para sempre a maneira de amar.", synopsis: "Leonardo volta à casa dos pais, em Natal, para passar as festas de fim de ano com a família. Seu irmão mais novo, André, apresenta à família o novo namorado, Marcelo — e, para surpresa de Leonardo, ele é o homem com quem viveu uma intensa paixão alguns anos antes, uma história que terminou sem explicações. A convivência reacende antigas emoções, e André começa a perceber que existe algo entre o namorado e o irmão. Quando a verdade vier à tona, o que vai sobrar dessa família...?",
+    // Áudio via Backblaze B2 (narração pronta em 20/12/2026; voz
+    // romântica 1, 12 arquivos, total 2h16). Mesmo contrato
+    // open-audio (slug+chapter) dos demais.
+    audio: {
+      bucket: "b2",
+      chapters: [
+        { id: "prologo", label: "Prólogo — A volta", path: "o-namorado-do-meu-irmao/prologo.mp3", duration: 230 },
+        { id: "capitulo-01", label: "Capítulo 1 — A ceia", path: "o-namorado-do-meu-irmao/capitulo-01.mp3", duration: 957 },
+        { id: "capitulo-02", label: "Capítulo 2 — O passado", path: "o-namorado-do-meu-irmao/capitulo-02.mp3", duration: 708 },
+        { id: "capitulo-03", label: "Capítulo 3 — Olhares", path: "o-namorado-do-meu-irmao/capitulo-03.mp3", duration: 713 },
+        { id: "capitulo-04", label: "Capítulo 4 — A conversa", path: "o-namorado-do-meu-irmao/capitulo-04.mp3", duration: 820 },
+        { id: "capitulo-05", label: "Capítulo 5 — O segredo", path: "o-namorado-do-meu-irmao/capitulo-05.mp3", duration: 699 },
+        { id: "capitulo-06", label: "Capítulo 6 — A descoberta", path: "o-namorado-do-meu-irmao/capitulo-06.mp3", duration: 722 },
+        { id: "capitulo-07", label: "Capítulo 7 — A escolha de André", path: "o-namorado-do-meu-irmao/capitulo-07.mp3", duration: 664 },
+        { id: "capitulo-08", label: "Capítulo 8 — Os três", path: "o-namorado-do-meu-irmao/capitulo-08.mp3", duration: 656 },
+        { id: "capitulo-09", label: "Capítulo 9 — A família", path: "o-namorado-do-meu-irmao/capitulo-09.mp3", duration: 819 },
+        { id: "capitulo-10", label: "Capítulo 10 — O ano novo", path: "o-namorado-do-meu-irmao/capitulo-10.mp3", duration: 740 },
+        { id: "epilogo", label: "Epílogo — Um ano depois", path: "o-namorado-do-meu-irmao/epilogo.mp3", duration: 467 },
+      ],
+    },
+  },
   { slug: "o-preco-da-lealdade", title: "O Preço da Lealdade", author: "Dante Ribeiro", tagline: "A lealdade tem um preço. O amor não tem.", synopsis: "Brasil, 1867, em plena Guerra do Paraguai. Leonardo Vasconcelos, 34 anos, capitão disciplinado e respeitado, recebe a missão de capturar Rafael, 26 anos, desertor acusado de traição. Durante uma travessia por território hostil, os dois ficam isolados de suas tropas e precisam cooperar para sobreviver. A hostilidade inicial transforma-se em cumplicidade, atração e paixão. Mas Rafael guarda um segredo que pode mudar tudo — e, ao descobri-lo, Leonardo percebe que o homem que deveria prender pode ser o único em quem realmente pode confiar.",
     // Áudio via Backblaze B2 (preparado em 15/12/2026; voz
     // romântica 1, 13 arquivos, total 2h13). Mesmo contrato
@@ -1391,8 +1413,8 @@ async function loadBooks() {
     return row ? { ...b, ...row } : { ...b, files_ready: false };
   });
   const exclusiveCount = books.filter((b) => b.exclusive).length;
-  // Contagem real (17/12/2026): 29 = 3 exclusivos + 26 demais romances.
-  // O Reino dos Três Reis (livro 1 da trilogia) já está dentro dos 26 —
+  // Contagem real (20/12/2026): 30 = 3 exclusivos + 27 demais romances.
+  // O Reino dos Três Reis (livro 1 da trilogia) já está dentro dos 27 —
   // a seção Trilogias é só vitrine dele + livros 2 e 3 "em breve", que
   // não entram na conta. Não somar a trilogia de novo.
   $("library-count").textContent =
@@ -2437,10 +2459,10 @@ async function loadAdminStats() {
     renderBarChart($("chart-audio"),
       audioItems.slice(0, 10).map((i) => ({ label: i.title, value: i.listenings, cls: "chart-bar--listen" })),
       MSG_NO_LISTENINGS);
-    // Contador da biblioteca: conta só os livros do CATALOG (29). A tabela
+    // Contador da biblioteca: conta só os livros do CATALOG (30). A tabela
     // books pode ter linhas fora do catálogo (ex.: Amor por Hora, guardado
     // de propósito) com files_ready = true — elas não entram na conta,
-    // senão o painel mostra "30 de 29".
+    // senão o painel mostra "31 de 30".
     const totalBooks = books.length || CATALOG.length;
     const readyBooks = books.length
       ? books.filter((b) => b.files_ready).length
