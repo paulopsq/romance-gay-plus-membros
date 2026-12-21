@@ -496,7 +496,7 @@ const CATALOG = [
   },
   { slug: "o-namorado-do-meu-irmao", title: "O Namorado do Meu Irmão", author: "Milo Andrade", tagline: "Ele voltou para o Natal. O passado já estava sentado à mesa.", synopsis: "Leonardo, 34 anos, arquiteto, volta de São Paulo para a casa dos pais, em Natal, para passar o Natal e o Ano-Novo com a família. Seu irmão mais novo, André, 30, publicitário, apresenta à família o namorado que escondeu por meses: Marcelo, 39, professor universitário, simpático, atraente e sedutor. Para surpresa de Leonardo, Marcelo é o homem com quem ele viveu uma intensa paixão seis anos antes — uma história de quatro meses que terminou com uma fuga, sem explicações, e que a família nunca soube que existiu. A convivência nas festas reacende antigas emoções, e André começa a perceber que existe algo entre o namorado e o irmão. Até a noite em que André, sem ser visto, descobre o que acontece entre os dois — e percebe que o que sente não é só raiva.",
     // Áudio via Backblaze B2 (versão corrigida 20/12/2026; voz
-    // romântica 1, 13 arquivos, total 2h29). Mesmo contrato
+    // romântica 1, 13 arquivos, total 2h34). Mesmo contrato
     // open-audio (slug+chapter) dos demais.
     audio: {
       bucket: "b2",
@@ -510,7 +510,7 @@ const CATALOG = [
         { id: "capitulo-06", label: "Capítulo 6 — A descoberta", path: "o-namorado-do-meu-irmao/capitulo-06.mp3", duration: 785 },
         { id: "capitulo-07", label: "Capítulo 7 — A escolha de André", path: "o-namorado-do-meu-irmao/capitulo-07.mp3", duration: 723 },
         { id: "capitulo-08", label: "Capítulo 8 — Os irmãos", path: "o-namorado-do-meu-irmao/capitulo-08.mp3", duration: 750 },
-        { id: "capitulo-09", label: "Capítulo 9 — Os três", path: "o-namorado-do-meu-irmao/capitulo-09.mp3", duration: 665 },
+        { id: "capitulo-09", label: "Capítulo 9 — Os três", path: "o-namorado-do-meu-irmao/capitulo-09.mp3", duration: 991 },
         { id: "capitulo-10", label: "Capítulo 10 — A família", path: "o-namorado-do-meu-irmao/capitulo-10.mp3", duration: 717 },
         { id: "capitulo-11", label: "Capítulo 11 — O ano novo", path: "o-namorado-do-meu-irmao/capitulo-11.mp3", duration: 718 },
         { id: "epilogo", label: "Epílogo — Um ano depois", path: "o-namorado-do-meu-irmao/epilogo.mp3", duration: 489 },
