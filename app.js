@@ -494,25 +494,26 @@ const CATALOG = [
       ],
     },
   },
-  { slug: "o-namorado-do-meu-irmao", title: "O Namorado do Meu Irmão", author: "Milo Andrade", tagline: "O Natal deveria reunir a família. Ninguém imaginava que também mudaria para sempre a maneira de amar.", synopsis: "Leonardo volta à casa dos pais, em Natal, para passar as festas de fim de ano com a família. Seu irmão mais novo, André, apresenta à família o novo namorado, Marcelo — e, para surpresa de Leonardo, ele é o homem com quem viveu uma intensa paixão alguns anos antes, uma história que terminou sem explicações. A convivência reacende antigas emoções, e André começa a perceber que existe algo entre o namorado e o irmão. Quando a verdade vier à tona, o que vai sobrar dessa família...?",
-    // Áudio via Backblaze B2 (narração pronta em 20/12/2026; voz
-    // romântica 1, 12 arquivos, total 2h16). Mesmo contrato
+  { slug: "o-namorado-do-meu-irmao", title: "O Namorado do Meu Irmão", author: "Milo Andrade", tagline: "Ele voltou para o Natal. O passado já estava sentado à mesa.", synopsis: "Leonardo, 34 anos, arquiteto, volta de São Paulo para a casa dos pais, em Natal, para passar o Natal e o Ano-Novo com a família. Seu irmão mais novo, André, 30, publicitário, apresenta à família o namorado que escondeu por meses: Marcelo, 39, professor universitário, simpático, atraente e sedutor. Para surpresa de Leonardo, Marcelo é o homem com quem ele viveu uma intensa paixão seis anos antes — uma história de quatro meses que terminou com uma fuga, sem explicações, e que a família nunca soube que existiu. A convivência nas festas reacende antigas emoções, e André começa a perceber que existe algo entre o namorado e o irmão. Até a noite em que André, sem ser visto, descobre o que acontece entre os dois — e percebe que o que sente não é só raiva.",
+    // Áudio via Backblaze B2 (versão corrigida 20/12/2026; voz
+    // romântica 1, 13 arquivos, total 2h29). Mesmo contrato
     // open-audio (slug+chapter) dos demais.
     audio: {
       bucket: "b2",
       chapters: [
-        { id: "prologo", label: "Prólogo — A volta", path: "o-namorado-do-meu-irmao/prologo.mp3", duration: 230 },
-        { id: "capitulo-01", label: "Capítulo 1 — A ceia", path: "o-namorado-do-meu-irmao/capitulo-01.mp3", duration: 957 },
-        { id: "capitulo-02", label: "Capítulo 2 — O passado", path: "o-namorado-do-meu-irmao/capitulo-02.mp3", duration: 708 },
-        { id: "capitulo-03", label: "Capítulo 3 — Olhares", path: "o-namorado-do-meu-irmao/capitulo-03.mp3", duration: 713 },
-        { id: "capitulo-04", label: "Capítulo 4 — A conversa", path: "o-namorado-do-meu-irmao/capitulo-04.mp3", duration: 820 },
-        { id: "capitulo-05", label: "Capítulo 5 — O segredo", path: "o-namorado-do-meu-irmao/capitulo-05.mp3", duration: 699 },
-        { id: "capitulo-06", label: "Capítulo 6 — A descoberta", path: "o-namorado-do-meu-irmao/capitulo-06.mp3", duration: 722 },
-        { id: "capitulo-07", label: "Capítulo 7 — A escolha de André", path: "o-namorado-do-meu-irmao/capitulo-07.mp3", duration: 664 },
-        { id: "capitulo-08", label: "Capítulo 8 — Os três", path: "o-namorado-do-meu-irmao/capitulo-08.mp3", duration: 656 },
-        { id: "capitulo-09", label: "Capítulo 9 — A família", path: "o-namorado-do-meu-irmao/capitulo-09.mp3", duration: 819 },
-        { id: "capitulo-10", label: "Capítulo 10 — O ano novo", path: "o-namorado-do-meu-irmao/capitulo-10.mp3", duration: 740 },
-        { id: "epilogo", label: "Epílogo — Um ano depois", path: "o-namorado-do-meu-irmao/epilogo.mp3", duration: 467 },
+        { id: "prologo", label: "Prólogo — A volta", path: "o-namorado-do-meu-irmao/prologo.mp3", duration: 262 },
+        { id: "capitulo-01", label: "Capítulo 1 — A ceia", path: "o-namorado-do-meu-irmao/capitulo-01.mp3", duration: 920 },
+        { id: "capitulo-02", label: "Capítulo 2 — O passado", path: "o-namorado-do-meu-irmao/capitulo-02.mp3", duration: 699 },
+        { id: "capitulo-03", label: "Capítulo 3 — Olhares", path: "o-namorado-do-meu-irmao/capitulo-03.mp3", duration: 702 },
+        { id: "capitulo-04", label: "Capítulo 4 — A conversa", path: "o-namorado-do-meu-irmao/capitulo-04.mp3", duration: 831 },
+        { id: "capitulo-05", label: "Capítulo 5 — O segredo", path: "o-namorado-do-meu-irmao/capitulo-05.mp3", duration: 662 },
+        { id: "capitulo-06", label: "Capítulo 6 — A descoberta", path: "o-namorado-do-meu-irmao/capitulo-06.mp3", duration: 785 },
+        { id: "capitulo-07", label: "Capítulo 7 — A escolha de André", path: "o-namorado-do-meu-irmao/capitulo-07.mp3", duration: 723 },
+        { id: "capitulo-08", label: "Capítulo 8 — Os irmãos", path: "o-namorado-do-meu-irmao/capitulo-08.mp3", duration: 750 },
+        { id: "capitulo-09", label: "Capítulo 9 — Os três", path: "o-namorado-do-meu-irmao/capitulo-09.mp3", duration: 665 },
+        { id: "capitulo-10", label: "Capítulo 10 — A família", path: "o-namorado-do-meu-irmao/capitulo-10.mp3", duration: 717 },
+        { id: "capitulo-11", label: "Capítulo 11 — O ano novo", path: "o-namorado-do-meu-irmao/capitulo-11.mp3", duration: 718 },
+        { id: "epilogo", label: "Epílogo — Um ano depois", path: "o-namorado-do-meu-irmao/epilogo.mp3", duration: 489 },
       ],
     },
   },
