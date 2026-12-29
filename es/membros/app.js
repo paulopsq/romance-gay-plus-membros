@@ -60,13 +60,13 @@ function loadScript(src) {
   });
 }
 
-const MONTHLY_PRICE = 9.9;
+const MONTHLY_PRICE = 3.9; // US$ 3,90/mes (suscripción en español)
 const TZ = "America/Sao_Paulo";
 const LAST_SYNC_KEY = "rgplus_last_sync";
 
 // ---- Mensagens exatas do briefing ----
 const MSG_UNPAID =
-  "Este correo todavía no consta como suscriptor del club. Las suscripciones en español abren el 1 de febrero: suscríbete con este mismo correo y, después de confirmado el pago, la activación de la cuenta es automática (puede tardar de 15 a 20 minutos). Si acabas de suscribirte, espera ese plazo e inténtalo de nuevo.";
+  "Este correo todavía no consta como suscriptor del club. Las suscripciones en español abren el 1 de febrero, por US$ 3,90/mes: suscríbete con este mismo correo y, después de confirmado el pago, la activación de la cuenta es automática (puede tardar de 15 a 20 minutos). Si acabas de suscribirte, espera ese plazo e inténtalo de nuevo.";
 const MSG_ALREADY_REGISTERED =
   "Este correo ya tiene una cuenta. Entra con tu contraseña o usa otro correo.";
 const MSG_WRONG_LOGIN = "Correo o contraseña incorrectos.";
@@ -863,10 +863,10 @@ function fmtDateTime(iso) {
   }).format(d);
 }
 
-function fmtBRL(value) {
+function fmtUSD(value) {
   return Number(value || 0).toLocaleString("es-ES", {
     style: "currency",
-    currency: "BRL",
+    currency: "USD",
   });
 }
 
@@ -2418,7 +2418,7 @@ async function loadAdminStats() {
         : "—";
     $("stat-total-readings").textContent = s.totalReadings ?? 0;
     $("stat-readings-month").textContent = s.readingsThisMonth ?? 0;
-    $("stat-revenue").textContent = fmtBRL(
+    $("stat-revenue").textContent = fmtUSD(
       s.estimatedMonthlyRevenue ?? (s.totalMembers ?? 0) * MONTHLY_PRICE,
     );
     $("stat-most-read").textContent = s.mostRead
